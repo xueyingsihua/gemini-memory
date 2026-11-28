@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         信笺 · 初晴 | Gemini 官网免复制一键记忆库同步助手 (RAG)
 // @namespace    https://github.com/chuqing-gemini-rag
-// @version      1.8.4
+// @version      1.8.5
 // @description  在 gemini.google.com 官网页面挂载初晴信笺风悬浮岛：免复制一键抓取当前对话、生成 text-embedding-004 向量并归档至 GitHub 分支 JSON；支持一键检索 Top-K 记忆直接填入官网输入框！
 // @author       Antigravity & 夕颜(初晴主题)
 // @match        https://gemini.google.com/*
@@ -135,7 +135,7 @@
     const DEFAULT_TAGS = ['核心设定', '日常点滴', '重要事件', '偏好习惯', '约定待办', '剧情进度', '感情升温'];
     const PRESET_MODELS = {
         gemini: {
-            chat: ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+            chat: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
             embed: ['text-embedding-004', 'gemini-embedding-001'],
             rerank: ['BAAI/bge-reranker-v2-m3']
         },
@@ -145,7 +145,7 @@
             rerank: ['BAAI/bge-reranker-v2-m3', 'netease-youdao/bce-reranker-base_v1', 'Pro/BAAI/bge-reranker-v2-m3']
         },
         openai: {
-            chat: ['gpt-4o-mini', 'gpt-4o', 'deepseek-chat', 'deepseek-reasoner', 'claude-3-5-sonnet-20241022', 'gemini-3.5-flash-lite'],
+            chat: ['gpt-4o-mini', 'gpt-4o', 'deepseek-chat', 'deepseek-reasoner', 'claude-3-5-sonnet-20241022', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite'],
             embed: ['text-embedding-3-small', 'text-embedding-3-large', 'BAAI/bge-m3'],
             rerank: ['BAAI/bge-reranker-v2-m3', 'rerank-v3.5']
         }
@@ -254,7 +254,12 @@
         branchList: ['main', 'daily_life', 'story_branch'],
         customTags: [...DEFAULT_TAGS],
         persona: '',
+        userPersona: '',
+        aiName: '',
+        userName: '',
         branchPersonas: {},
+        branchUserPersonas: {},
+        branchSettings: {},
         selectedTags: new Set(),
         archiveMode: 'tag_only',
         panelOpen: false
@@ -269,8 +274,17 @@
             state.embedKey = state.embedKey || '';
             state.embedBase = state.embedBase || 'https://api.siliconflow.cn/v1';
             state.archiveMode = ['raw', 'tag_only', 'summarize'].includes(parsed.archiveMode) ? parsed.archiveMode : 'tag_only';
+            state.userPersona = typeof parsed.userPersona === 'string' ? parsed.userPersona : '';
+            state.aiName = typeof parsed.aiName === 'string' ? parsed.aiName : '';
+            state.userName = typeof parsed.userName === 'string' ? parsed.userName : '';
             state.branchPersonas = (parsed.branchPersonas && typeof parsed.branchPersonas === 'object' && !Array.isArray(parsed.branchPersonas))
                 ? parsed.branchPersonas
+                : {};
+            state.branchUserPersonas = (parsed.branchUserPersonas && typeof parsed.branchUserPersonas === 'object' && !Array.isArray(parsed.branchUserPersonas))
+                ? parsed.branchUserPersonas
+                : {};
+            state.branchSettings = (parsed.branchSettings && typeof parsed.branchSettings === 'object' && !Array.isArray(parsed.branchSettings))
+                ? parsed.branchSettings
                 : {};
             state.selectedTags = new Set(Array.isArray(parsed.selectedTagsArr) ? parsed.selectedTagsArr : []);
             ensureProviderProfiles(state);
@@ -303,7 +317,12 @@
             branchList: state.branchList,
             customTags: state.customTags,
             persona: state.persona,
+            userPersona: state.userPersona,
+            aiName: state.aiName,
+            userName: state.userName,
             branchPersonas: state.branchPersonas,
+            branchUserPersonas: state.branchUserPersonas,
+            branchSettings: state.branchSettings,
             selectedTagsArr: Array.from(state.selectedTags)
         };
         const str = JSON.stringify(toSave);
@@ -1862,8 +1881,17 @@
                     }
                     if (Array.isArray(remote.json.customTags)) state.customTags = remote.json.customTags;
                     if (typeof remote.json.persona === 'string') state.persona = remote.json.persona;
+                    if (typeof remote.json.userPersona === 'string') state.userPersona = remote.json.userPersona;
+                    if (typeof remote.json.aiName === 'string') state.aiName = remote.json.aiName;
+                    if (typeof remote.json.userName === 'string') state.userName = remote.json.userName;
                     if (remote.json.branchPersonas && typeof remote.json.branchPersonas === 'object' && !Array.isArray(remote.json.branchPersonas)) {
                         state.branchPersonas = remote.json.branchPersonas;
+                    }
+                    if (remote.json.branchUserPersonas && typeof remote.json.branchUserPersonas === 'object' && !Array.isArray(remote.json.branchUserPersonas)) {
+                        state.branchUserPersonas = remote.json.branchUserPersonas;
+                    }
+                    if (remote.json.branchSettings && typeof remote.json.branchSettings === 'object' && !Array.isArray(remote.json.branchSettings)) {
+                        state.branchSettings = remote.json.branchSettings;
                     }
                     saveConfig();
                     renderPanelState();
@@ -2005,8 +2033,14 @@
                         const gpJson = gpRemote?.json || {};
                         const mergedTags = Array.from(new Set([...(Array.isArray(gpJson.customTags) ? gpJson.customTags : []), ...state.customTags]));
                         await githubPutFile('global_profile.json', {
+                            ...gpJson,
                             persona: typeof gpJson.persona === 'string' ? gpJson.persona : state.persona,
-                            branchPersonas: (gpJson.branchPersonas && typeof gpJson.branchPersonas === 'object') ? gpJson.branchPersonas : state.branchPersonas,
+                            userPersona: typeof gpJson.userPersona === 'string' ? gpJson.userPersona : state.userPersona,
+                            aiName: typeof gpJson.aiName === 'string' ? gpJson.aiName : state.aiName,
+                            userName: typeof gpJson.userName === 'string' ? gpJson.userName : state.userName,
+                            branchPersonas: (gpJson.branchPersonas && typeof gpJson.branchPersonas === 'object' && !Array.isArray(gpJson.branchPersonas)) ? gpJson.branchPersonas : state.branchPersonas,
+                            branchUserPersonas: (gpJson.branchUserPersonas && typeof gpJson.branchUserPersonas === 'object' && !Array.isArray(gpJson.branchUserPersonas)) ? gpJson.branchUserPersonas : state.branchUserPersonas,
+                            branchSettings: (gpJson.branchSettings && typeof gpJson.branchSettings === 'object' && !Array.isArray(gpJson.branchSettings)) ? gpJson.branchSettings : state.branchSettings,
                             customTags: mergedTags,
                             branchList: Array.isArray(gpJson.branchList) ? gpJson.branchList : state.branchList,
                             updatedAt: new Date().toISOString()
@@ -2076,8 +2110,32 @@
                     return;
                 }
 
-                const branchPersona = (state.branchPersonas && state.branchPersonas[state.currentBranch]) || '';
-                const effectivePersona = [state.persona, branchPersona].map(s => (s || '').trim()).filter(Boolean).join('\n\n');
+                const rawBs = (state.branchSettings && state.branchSettings[state.currentBranch]) || {};
+                const ignoreGlobal = Boolean(rawBs.ignoreGlobal);
+                const effAiName = (typeof rawBs.aiName === 'string' && rawBs.aiName.trim())
+                    || (!ignoreGlobal && typeof state.aiName === 'string' ? state.aiName.trim() : '')
+                    || 'Gemini';
+                const effUserName = (typeof rawBs.userName === 'string' && rawBs.userName.trim())
+                    || (!ignoreGlobal && typeof state.userName === 'string' ? state.userName.trim() : '')
+                    || 'You';
+                const gAiPersona = ignoreGlobal ? '' : (state.persona || '').trim();
+                const bAiPersona = ((state.branchPersonas && state.branchPersonas[state.currentBranch]) || '').trim();
+                const gUserPersona = ignoreGlobal ? '' : (state.userPersona || '').trim();
+                const bUserPersona = ((state.branchUserPersonas && state.branchUserPersonas[state.currentBranch]) || '').trim();
+                const effAiPersona = [gAiPersona, bAiPersona].filter(Boolean).join('\n\n');
+                const effUserPersona = [gUserPersona, bUserPersona].filter(Boolean).join('\n\n');
+                const personaBlocks = [];
+                if (effAiPersona) {
+                    personaBlocks.push(`【AI 角色设定（角色名：${effAiName}）】\n${effAiPersona}`);
+                } else if (effAiName !== 'Gemini') {
+                    personaBlocks.push(`【AI 角色名】：你在本次对话中的名称为「${effAiName}」。`);
+                }
+                if (effUserPersona) {
+                    personaBlocks.push(`【用户 (User) 设定（称呼：${effUserName}）】\n${effUserPersona}`);
+                } else if (effUserName !== 'You') {
+                    personaBlocks.push(`【用户称呼】：与你对话的用户称呼为「${effUserName}」。`);
+                }
+                const effectivePersona = personaBlocks.join('\n\n');
                 const header = `【✉️ 初晴 · 唤醒记忆档案 (${state.currentBranch})】\n` +
                     (effectivePersona ? `▸ 核心设定：\n${effectivePersona}\n` : '') +
                     scored.map((r, i) => `${i + 1}. [${r.slice.date} | #${(r.slice.tags || []).join(' #')} | 相关度 ${(r.score * 100).toFixed(0)}%]: ${r.slice.text}`).join('\n') +
