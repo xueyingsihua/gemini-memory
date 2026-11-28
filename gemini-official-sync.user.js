@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         信笺 · 初晴 | Gemini 官网免复制一键记忆库同步助手 (RAG)
 // @namespace    https://github.com/chuqing-gemini-rag
-// @version      1.8.5
+// @version      1.8.6
 // @description  在 gemini.google.com 官网页面挂载初晴信笺风悬浮岛：免复制一键抓取当前对话、生成 text-embedding-004 向量并归档至 GitHub 分支 JSON；支持一键检索 Top-K 记忆直接填入官网输入框！
 // @author       Antigravity & 夕颜(初晴主题)
 // @match        https://gemini.google.com/*
@@ -2136,10 +2136,17 @@
                     personaBlocks.push(`【用户称呼】：与你对话的用户称呼为「${effUserName}」。`);
                 }
                 const effectivePersona = personaBlocks.join('\n\n');
-                const header = `【✉️ 初晴 · 唤醒记忆档案 (${state.currentBranch})】\n` +
-                    (effectivePersona ? `▸ 核心设定：\n${effectivePersona}\n` : '') +
-                    scored.map((r, i) => `${i + 1}. [${r.slice.date} | #${(r.slice.tags || []).join(' #')} | 相关度 ${(r.score * 100).toFixed(0)}%]: ${r.slice.text}`).join('\n') +
-                    `\n---\n`;
+                const memLines = scored
+                    .map(r => {
+                        const date = (r?.slice?.date || '').trim();
+                        const text = (r?.slice?.text || '').trim();
+                        if (!text) return '';
+                        return date ? `[${date}] ${text}` : text;
+                    })
+                    .filter(Boolean)
+                    .join('\n');
+                const memoryBlock = memLines ? `<!-- 过往记忆 -->\n${memLines}\n<!-- /过往记忆 -->` : '';
+                const header = [effectivePersona, memoryBlock].filter(Boolean).join('\n\n') + '\n';
 
                 const ok = fillOfficialGeminiInput(header);
                 if (ok) {

@@ -4962,30 +4962,24 @@ function setBranchPersonaFields(branch, { aiPersona, userPersona, aiName, userNa
     }
 }
 
-// 格式化「一键复制回官方 Gemini App」的记忆唤醒包
+function formatRecalledMemoriesBlock(recalledList) {
+    if (!Array.isArray(recalledList) || recalledList.length === 0) return '';
+    const body = recalledList
+        .map(r => {
+            const date = (r?.slice?.date || '').trim();
+            const text = (r?.slice?.text || '').trim();
+            if (!text) return '';
+            return date ? `[${date}] ${text}` : text;
+        })
+        .filter(Boolean)
+        .join('\n');
+    if (!body) return '';
+    return `<!-- 过往记忆 -->\n${body}\n<!-- /过往记忆 -->`;
+}
+
+// 格式化「一键复制回官方 Gemini App」的精简记忆唤醒包（省 Token）
 function buildRecallPromptPack(queryText, recalledList) {
-    const lines = [];
-    lines.push('【✉️ 初晴 · 长期记忆唤醒档案】');
-    const effPersona = getEffectivePersona();
-    if (effPersona) {
-        lines.push(`▸ 设定与人设：\n${effPersona}`);
-    }
-    lines.push(`▸ 当前记忆分支：${state.currentBranch}`);
-    if (recalledList && recalledList.length > 0) {
-        lines.push('▸ 关联过往记忆切片（按向量余弦相似度召回）：');
-        recalledList.forEach((r, idx) => {
-            const pct = (r.score * 100).toFixed(1) + '%';
-            const tagStr = (r.slice.tags || []).map(t => `#${t}`).join(' ');
-            lines.push(`  ${idx + 1}. [${r.slice.date || '过往'} | ${r.slice.event || '记录'} | ${tagStr} | 相关度 ${pct}] ${r.slice.text}`);
-        });
-    }
-    lines.push('---');
-    if (queryText && queryText.trim()) {
-        lines.push(queryText.trim());
-    } else {
-        lines.push('（请结合以上我们的过往记忆，自然地继续下面的对话：）');
-    }
-    return lines.join('\n');
+    return [getEffectivePersona(), formatRecalledMemoriesBlock(recalledList)].filter(Boolean).join('\n\n');
 }
 
 // 自动撑高底部输入框（手机端最高可扩展至半屏 50vh）
@@ -5052,16 +5046,10 @@ async function handleSendChatMessage() {
         const recallQuery = text || attachmentsToSend.map(a => a.name).join(' ').trim();
         const recalled = recallQuery ? await retrieveTopKMemories(recallQuery, filterTag, state.config.topK) : [];
 
-        // 2. 拼接 System Prompt (全局+隔间 AI/User 设定 + 称呼 + Top-K 记忆切片) + 构建标准多轮历史
-        const memoryBlock = recalled.length > 0
-            ? recalled.map((r, i) => `[记忆${i + 1} | ${r.slice.date} | #${(r.slice.tags || []).join(' #')}]: ${r.slice.text}`).join('\n')
-            : '（当前分支暂无命中记忆）';
-
+        // 2. 拼接 System Prompt (全局+隔间 AI/User 设定 + 精简版 Top-K 记忆) + 构建标准多轮历史
+        const memoryBlock = formatRecalledMemoriesBlock(recalled);
         const effPersona = getEffectivePersona();
-        const sysInstruction = [
-            effPersona,
-            `【当前分支 (${state.currentBranch}) 唤醒的长期记忆】：\n${memoryBlock}`
-        ].filter(Boolean).join('\n\n');
+        const sysInstruction = [effPersona, memoryBlock].filter(Boolean).join('\n\n');
 
         const recentTurns = selectContextMessages(history, state.config.contextTurns)
             .map(m => ({
