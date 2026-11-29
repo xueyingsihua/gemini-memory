@@ -1132,6 +1132,16 @@
             flex-wrap: wrap;
         }
 
+        .dock-txt-short {
+            display: none;
+        }
+
+        .dock-tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
         #chat-tag-filter {
             height: 26px;
             padding: 0 8px;
@@ -1901,23 +1911,56 @@
                 bottom: 36px;
             }
 
+            .dock-txt-full {
+                display: none;
+            }
+
+            .dock-txt-short {
+                display: inline;
+            }
+
             .bottom-dock {
-                margin: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)) 10px;
-                padding: 10px 12px;
+                margin: 0 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
+                padding: 8px 10px;
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                column-gap: 5px;
+                row-gap: 6px;
+                align-items: center;
             }
 
-            .dock-toolbar {
-                flex-wrap: wrap;
-                gap: 6px 8px;
-                overflow: visible;
+            .dock-toolbar,
+            .dock-input-row,
+            .input-expand-wrap {
+                display: contents;
             }
 
-            .dock-toolbar-left,
-            .dock-toolbar-right {
+            .dock-toolbar-left {
+                order: 1;
+                grid-column: 1 / -1;
                 width: 100%;
+                display: flex;
+                align-items: center;
                 justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 4px 8px;
+                flex-wrap: nowrap;
+                gap: 6px;
+                font-size: 11.5px;
+                color: var(--color-text-light);
+            }
+
+            .dock-toolbar-left input[type="checkbox"] {
+                width: 15px;
+                height: 15px;
+                flex-shrink: 0;
+            }
+
+            .dock-toolbar-left input[type="checkbox"]:checked::after {
+                font-size: 11px;
+            }
+
+            .dock-filter-wrap {
+                flex: 0 1 auto;
+                min-width: 0;
             }
 
             .mes-hidden-bar {
@@ -1929,47 +1972,95 @@
             }
 
             #chat-tag-filter {
-                max-width: 120px;
-                font-size: 12px !important;
+                height: 24px;
+                padding: 0 6px;
+                max-width: 112px;
+                min-width: 70px;
+                font-size: 11.5px !important;
             }
 
-            .dock-input-row {
-                display: grid;
-                grid-template-columns: 1fr auto;
-                align-items: center;
-                gap: 8px;
-            }
-
-            .input-expand-wrap {
-                display: contents;
+            #chat-attachment-bar {
+                order: 2;
+                grid-column: 1 / -1;
             }
 
             #user-input,
             #user-input.has-text {
+                order: 3;
                 grid-column: 1 / -1;
                 width: 100%;
-                padding: 9px 12px !important;
+                min-height: 36px;
+                padding: 7px 10px !important;
                 font-size: 13.5px !important;
-                line-height: 1.5;
+                line-height: 1.45;
                 max-height: 50vh;
             }
 
             .input-corner-actions {
+                order: 4;
+                grid-column: 1;
                 position: static;
                 justify-self: start;
-                gap: 8px;
+                gap: 5px;
             }
 
-            .btn-expand-input {
-                width: 30px;
-                height: 30px;
+            .dock-toolbar-right {
+                order: 5;
+                grid-column: 2;
+                width: auto;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                gap: 5px;
+            }
+
+            .btn-expand-input,
+            .dock-tool-btn {
+                width: 28px;
+                height: 28px;
+                padding: 0;
+                border-radius: var(--radius-xs);
+                border: 1px solid rgba(var(--rgb-brown-light), 0.25);
+                background: rgba(var(--rgb-bg-paper), 0.72);
+                color: var(--color-text-light);
                 font-size: 12.5px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                position: relative;
+            }
+
+            .dock-tool-btn .dock-btn-label,
+            .dock-tool-btn .floor-toolbar-badge {
+                display: none;
+            }
+
+            #btn-floor-manager[data-hidden-count]:not([data-hidden-count=""])::after {
+                content: attr(data-hidden-count);
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                border-radius: 99px;
+                background: var(--color-accent);
+                color: #fff;
+                font-family: var(--font-mono);
+                font-size: 9.5px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
             }
 
             #btn-send-msg {
+                order: 6;
+                grid-column: 3;
                 justify-self: end;
-                height: 32px !important;
-                padding: 0 16px !important;
+                height: 30px !important;
+                padding: 0 13px !important;
                 font-size: 12.5px;
             }
 
@@ -2201,13 +2292,13 @@
     <footer class="bottom-dock">
         <div class="dock-toolbar">
             <div class="dock-toolbar-left">
-                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;" title="开启后，每达到设定轮数自动将近期对话提炼为100字摘要并向量化存入GitHub">
+                <label class="dock-auto-label" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="开启后，每达到设定轮数自动将近期对话提炼为100字摘要并向量化存入GitHub">
                     <input type="checkbox" id="chk-auto-archive">
-                    <span>每 <strong id="lbl-auto-turns">5</strong> 轮自动总结入库</span>
+                    <span>每 <strong id="lbl-auto-turns">5</strong> 轮自动<span class="dock-txt-full">总结入库</span><span class="dock-txt-short">总结</span></span>
                 </label>
                 <span class="toolbar-sep" style="opacity:0.4;">|</span>
-                <div style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">
-                    <span style="white-space:nowrap;">召回过滤:</span>
+                <div class="dock-filter-wrap" style="display:inline-flex;align-items:center;gap:4px;min-width:0;">
+                    <span style="white-space:nowrap;"><span class="dock-txt-full">召回</span>过滤:</span>
                     <select id="chat-tag-filter" class="chuqing-input">
                         <option value="">全部标签 (Top-5)</option>
                     </select>
@@ -2215,14 +2306,14 @@
             </div>
 
             <div class="dock-toolbar-right">
-                <button class="mes-action-link" id="btn-floor-manager" title="酒馆式楼层隐藏/显示与上下文轮数管理">
-                    👁️ 楼层管理 <span id="lbl-floor-badge" class="floor-toolbar-badge"></span>
+                <button type="button" class="mes-action-link dock-tool-btn" id="btn-floor-manager" title="酒馆式楼层隐藏/显示与上下文轮数管理">
+                    <span class="dock-btn-icon">👁️</span><span class="dock-btn-label">楼层管理</span><span id="lbl-floor-badge" class="floor-toolbar-badge"></span>
                 </button>
-                <button class="mes-action-link" id="btn-extract-round" title="将最近对话提炼为 100 字摘要 + 向量化入库 GitHub">
-                    ✨ 手动提取当前回合记忆
+                <button type="button" class="mes-action-link dock-tool-btn" id="btn-extract-round" title="将最近对话提炼为 100 字摘要 + 向量化入库 GitHub">
+                    <span class="dock-btn-icon">✨</span><span class="dock-btn-label">手动提取当前回合记忆</span>
                 </button>
-                <button class="mes-action-link" id="btn-clear-chat" title="清空当前屏幕对话（不影响已入库的 GitHub 长期记忆）">
-                    🧹 清空屏幕对话
+                <button type="button" class="mes-action-link dock-tool-btn" id="btn-clear-chat" title="清空当前屏幕对话（不影响已入库的 GitHub 长期记忆）">
+                    <span class="dock-btn-icon">🧹</span><span class="dock-btn-label">清空屏幕对话</span>
                 </button>
             </div>
         </div>
@@ -2231,7 +2322,7 @@
         <div id="chat-attachment-bar" class="chat-attachment-bar"></div>
         <div class="dock-input-row">
             <div class="input-expand-wrap">
-                <textarea id="user-input" class="chuqing-textarea" rows="1" placeholder="在信笺上写下你的话（支持上传/粘贴图片或文本，发送前自动唤醒记忆）..."></textarea>
+                <textarea id="user-input" class="chuqing-textarea" rows="1" placeholder="写下你的话（支持粘贴图片/文件）..."></textarea>
                 <div class="input-corner-actions">
                     <button type="button" class="btn-expand-input" id="btn-attach-file" title="上传图片或文件（支持拖拽与 Ctrl+V 粘贴）">
                         <i class="fa-solid fa-paperclip"></i>
@@ -4556,8 +4647,12 @@ function selectContextMessages(history, contextTurns = state.config.contextTurns
 
 function updateFloorToolbarBadge() {
     const badgeEl = document.getElementById('lbl-floor-badge');
-    if (!badgeEl) return;
+    const btnFloor = document.getElementById('btn-floor-manager');
     const stats = getFloorStats(getChatHistory());
+    if (btnFloor) {
+        btnFloor.dataset.hiddenCount = stats.hiddenCount > 0 ? String(stats.hiddenCount) : '';
+    }
+    if (!badgeEl) return;
     if (stats.total === 0) {
         badgeEl.textContent = '';
     } else if (stats.hiddenCount > 0) {
@@ -4992,9 +5087,10 @@ function autoResizeUserInput() {
     if (clearBtn) clearBtn.classList.toggle('visible', hasText);
     el.style.height = 'auto';
     const isMobile = window.innerWidth <= 768;
+    const minH = isMobile ? 36 : 42;
     const maxH = isMobile ? Math.max(180, Math.floor(window.innerHeight * 0.5)) : 140;
     const nextH = Math.min(el.scrollHeight, maxH);
-    el.style.height = `${Math.max(42, nextH)}px`;
+    el.style.height = `${Math.max(minH, nextH)}px`;
     el.style.overflowY = el.scrollHeight > maxH ? 'auto' : 'hidden';
 }
 
