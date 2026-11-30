@@ -972,6 +972,21 @@
             color: var(--color-accent);
         }
 
+        .mes-action-tail {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 4px;
+            padding-left: 10px;
+            border-left: 1px dashed rgba(var(--rgb-brown-light), 0.42);
+        }
+
+        .mes.mes-reroll-tail-dim {
+            opacity: 0.42;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
         /* 思维链 (CoT) 折叠胶囊与实时生成状态条 */
         #chat .mes_cot_header {
             background-color: rgba(var(--rgb-accent), 0.1);
@@ -3190,10 +3205,14 @@
                 <label class="form-label">消息正文</label>
                 <textarea id="edit-floor-textarea" class="chuqing-textarea" rows="8" placeholder="修改该楼层的对话正文..."></textarea>
             </div>
+            <span class="form-hint" id="edit-floor-hint" style="display:none;line-height:1.55;"></span>
         </div>
-        <div class="modal-footer">
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <button class="btn-chuqing" id="btn-cancel-edit-floor">取消</button>
-            <button class="btn-chuqing primary" id="btn-save-edit-floor">💾 保存并同步</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-chuqing primary" id="btn-save-edit-floor">💾 保存并同步</button>
+                <button class="btn-chuqing primary" id="btn-save-edit-floor-branch" style="display:none;">🌿 存为新版本并重发</button>
+            </div>
         </div>
     </div>
 </div>
@@ -4202,8 +4221,8 @@ async function syncGlobalProfileFromGithub({ applyRemoteConfig = true } = {}) {
     }
 }
 
-function sanitizeChatHistoryForCloud(messages) {
-    if (!Array.isArray(messages)) return [];
+function sanitizeChatHistoryForCloud(messages, depth = 0) {
+    if (!Array.isArray(messages) || depth > 30) return [];
     const sanitizeAttachments = (atts) => {
         if (!Array.isArray(atts) || atts.length === 0) return undefined;
         return atts.map(att => {
@@ -4251,14 +4270,23 @@ function sanitizeChatHistoryForCloud(messages) {
         const cleanAtts = sanitizeAttachments(m.attachments);
         if (cleanAtts) clean.attachments = cleanAtts;
         if (Array.isArray(m.swipes) && m.swipes.length > 0) {
-            clean.swipes = m.swipes.map(sw => ({
-                text: typeof sw?.text === 'string' ? sw.text : '',
-                thinking: typeof sw?.thinking === 'string' ? sw.thinking : '',
-                cotLabel: typeof sw?.cotLabel === 'string' ? sw.cotLabel : '',
-                time: sw?.time || '',
-                ...(typeof sw?.sentAt === 'string' && sw.sentAt ? { sentAt: sw.sentAt } : {}),
-                recalled: sanitizeRecalled(sw?.recalled)
-            }));
+            clean.swipes = m.swipes.map(sw => {
+                const cleanSw = {
+                    text: typeof sw?.text === 'string' ? sw.text : '',
+                    thinking: typeof sw?.thinking === 'string' ? sw.thinking : '',
+                    cotLabel: typeof sw?.cotLabel === 'string' ? sw.cotLabel : '',
+                    time: sw?.time || '',
+                    ...(typeof sw?.sentAt === 'string' && sw.sentAt ? { sentAt: sw.sentAt } : {}),
+                    recalled: sanitizeRecalled(sw?.recalled)
+                };
+                const swAtts = sanitizeAttachments(sw?.attachments);
+                if (swAtts) cleanSw.attachments = swAtts;
+                if (Array.isArray(sw?.tail) && sw.tail.length > 0) {
+                    const cleanTail = sanitizeChatHistoryForCloud(sw.tail, depth + 1);
+                    if (cleanTail.length > 0) cleanSw.tail = cleanTail;
+                }
+                return cleanSw;
+            });
             clean.activeSwipe = Number.isFinite(Number(m.activeSwipe)) ? parseInt(m.activeSwipe, 10) : 0;
         }
         return clean;
@@ -5566,14 +5594,19 @@ function selectContextMessages(history, contextTurns = state.config.contextTurns
 function ensureMessageSwipes(m) {
     if (!m || typeof m !== 'object') return m;
     if (!Array.isArray(m.swipes) || m.swipes.length === 0) {
-        m.swipes = [{
+        const baseSwipe = {
             text: typeof m.text === 'string' ? m.text : '',
             thinking: typeof m.thinking === 'string' ? m.thinking : '',
             cotLabel: typeof m.cotLabel === 'string' ? m.cotLabel : '',
             time: m.time || '',
             sentAt: m.sentAt || '',
-            recalled: Array.isArray(m.recalled) ? m.recalled : []
-        }];
+            recalled: Array.isArray(m.recalled) ? m.recalled : [],
+            tail: []
+        };
+        if (Array.isArray(m.attachments) && m.attachments.length > 0) {
+            baseSwipe.attachments = m.attachments;
+        }
+        m.swipes = [baseSwipe];
         m.activeSwipe = 0;
     } else {
         const idx = parseInt(m.activeSwipe, 10);
@@ -5592,20 +5625,30 @@ function applyActiveSwipeToMessage(m) {
     if (sw.time) m.time = sw.time;
     if (sw.sentAt) m.sentAt = sw.sentAt;
     if (Array.isArray(sw.recalled)) m.recalled = sw.recalled;
+    if (Array.isArray(sw.attachments) && sw.attachments.length > 0) {
+        m.attachments = sw.attachments;
+    } else if ('attachments' in sw || m.swipes.some(x => Array.isArray(x?.attachments) && x.attachments.length > 0)) {
+        delete m.attachments;
+    }
     return m;
 }
 
 function appendMessageSwipe(m, swipeObj) {
     ensureMessageSwipes(m);
     const swNow = new Date();
-    m.swipes.push({
+    const nextSwipe = {
         text: typeof swipeObj?.text === 'string' ? swipeObj.text : '',
         thinking: typeof swipeObj?.thinking === 'string' ? swipeObj.thinking : '',
         cotLabel: typeof swipeObj?.cotLabel === 'string' ? swipeObj.cotLabel : '',
         time: swipeObj?.time || getTimeStr(swNow),
         sentAt: swipeObj?.sentAt || getFullTimestampStr(swNow),
-        recalled: Array.isArray(swipeObj?.recalled) ? swipeObj.recalled : []
-    });
+        recalled: Array.isArray(swipeObj?.recalled) ? swipeObj.recalled : [],
+        tail: []
+    };
+    if (Array.isArray(swipeObj?.attachments) && swipeObj.attachments.length > 0) {
+        nextSwipe.attachments = swipeObj.attachments;
+    }
+    m.swipes.push(nextSwipe);
     m.activeSwipe = m.swipes.length - 1;
     return applyActiveSwipeToMessage(m);
 }
@@ -5617,6 +5660,61 @@ function switchMessageSwipe(m, delta) {
     const nextIdx = ((m.activeSwipe + (delta || 0)) % len + len) % len;
     m.activeSwipe = nextIdx;
     return applyActiveSwipeToMessage(m);
+}
+
+function appendMessageSwipeInHistory(history, idx, swipeObj) {
+    if (!Array.isArray(history) || idx < 0 || idx >= history.length || !history[idx]) return null;
+    const m = history[idx];
+    ensureMessageSwipes(m);
+    const oldTail = history.slice(idx + 1);
+    if (m.swipes[m.activeSwipe]) {
+        m.swipes[m.activeSwipe].tail = oldTail.length > 0 ? oldTail : [];
+    }
+    history.length = idx + 1;
+
+    const swNow = new Date();
+    const nextSwipe = {
+        text: typeof swipeObj?.text === 'string' ? swipeObj.text : '',
+        thinking: typeof swipeObj?.thinking === 'string' ? swipeObj.thinking : '',
+        cotLabel: typeof swipeObj?.cotLabel === 'string' ? swipeObj.cotLabel : '',
+        time: swipeObj?.time || getTimeStr(swNow),
+        sentAt: swipeObj?.sentAt || getFullTimestampStr(swNow),
+        recalled: Array.isArray(swipeObj?.recalled) ? swipeObj.recalled : [],
+        tail: []
+    };
+    if (Array.isArray(swipeObj?.attachments) && swipeObj.attachments.length > 0) {
+        nextSwipe.attachments = swipeObj.attachments;
+    }
+    m.swipes.push(nextSwipe);
+    m.activeSwipe = m.swipes.length - 1;
+    applyActiveSwipeToMessage(m);
+    renumberChatHistory(history);
+    return m;
+}
+
+function switchMessageSwipeInHistory(history, idx, delta) {
+    if (!Array.isArray(history) || idx < 0 || idx >= history.length || !history[idx]) return history;
+    const m = history[idx];
+    ensureMessageSwipes(m);
+    if (m.swipes.length <= 1) return history;
+
+    const curTail = history.slice(idx + 1);
+    if (m.swipes[m.activeSwipe]) {
+        m.swipes[m.activeSwipe].tail = curTail.length > 0 ? curTail : [];
+    }
+
+    const len = m.swipes.length;
+    const nextIdx = ((m.activeSwipe + (delta || 0)) % len + len) % len;
+    m.activeSwipe = nextIdx;
+
+    const nextSwipe = m.swipes[nextIdx];
+    const restoredTail = Array.isArray(nextSwipe?.tail) ? nextSwipe.tail : [];
+    if (nextSwipe) nextSwipe.tail = [];
+
+    history.splice(idx + 1, history.length - (idx + 1), ...restoredTail);
+    applyActiveSwipeToMessage(m);
+    renumberChatHistory(history);
+    return history;
 }
 
 function renumberChatHistory(history) {
@@ -5681,8 +5779,11 @@ function openDeleteFloorModal(floorIdx) {
     const floorNum = floorIdx + 1;
     const tailCount = history.length - floorIdx;
     const snippet = (target.text || '').replace(/\s+/g, ' ').trim().slice(0, 36);
+    const swipeNote = (Array.isArray(target.swipes) && target.swipes.length > 1)
+        ? `（该楼含 ${target.swipes.length} 个分支版本，删除将一并移除）`
+        : '';
     document.getElementById('delete-floor-hint').textContent =
-        `准备操作 #${floorNum} 楼${snippet ? `（「${snippet}${snippet.length >= 36 ? '…' : ''}」）` : ''}：可仅删除这一楼，或连同之后共 ${tailCount} 楼一并删除回档。`;
+        `准备操作 #${floorNum} 楼${snippet ? `（「${snippet}${snippet.length >= 36 ? '…' : ''}」）` : ''}${swipeNote}：可仅删除这一楼，或连同之后共 ${tailCount} 楼一并删除回档。`;
     document.getElementById('delete-floor-modal').classList.add('open');
 }
 
@@ -5696,9 +5797,33 @@ function openEditFloorModal(floorIdx) {
     if (!target) return;
     pendingEditFloorIdx = floorIdx;
     const floorNum = floorIdx + 1;
+    const isUser = Boolean(target.isUser);
+    const hasTail = floorIdx < history.length - 1;
     document.getElementById('edit-floor-title').textContent = `✏️ 编辑 #${floorNum} 楼内容`;
     const ta = document.getElementById('edit-floor-textarea');
     ta.value = target.text || '';
+
+    const saveInlineBtn = document.getElementById('btn-save-edit-floor');
+    const saveBranchBtn = document.getElementById('btn-save-edit-floor-branch');
+    const hintEl = document.getElementById('edit-floor-hint');
+    if (saveInlineBtn) {
+        saveInlineBtn.classList.toggle('primary', !isUser);
+        saveInlineBtn.textContent = isUser ? '💾 仅原地保存' : '💾 保存并同步';
+    }
+    if (saveBranchBtn) {
+        saveBranchBtn.style.display = isUser ? '' : 'none';
+    }
+    if (hintEl) {
+        if (isUser) {
+            hintEl.style.display = 'block';
+            hintEl.textContent = hasTail
+                ? '💡 「存为新版本并重发」会先把旧提问和之后的对话收到版本历史里（可用 ◀ ▶ 随时切回），再按修改后的话重新生成。'
+                : '💡 如果这是最后一条消息，也可以「仅原地保存」后直接空框点发送或点「🔄 重试回复」。';
+        } else {
+            hintEl.style.display = 'none';
+        }
+    }
+
     document.getElementById('edit-floor-modal').classList.add('open');
     setTimeout(() => ta.focus(), 40);
 }
@@ -5802,6 +5927,7 @@ function renderChatMessages(preserveScroll = false) {
         mesDiv.className = 'mes';
         mesDiv.setAttribute('is_user', m.isUser ? 'true' : 'false');
         mesDiv.setAttribute('mesid', m.id || `#${String(floorNum).padStart(2, '0')}`);
+        if (!m.isSystemNotice) mesDiv.dataset.floorIdx = String(idx);
 
         let recallHtml = '';
         if (Array.isArray(m.recalled) && m.recalled.length > 0) {
@@ -5865,29 +5991,33 @@ function renderChatMessages(preserveScroll = false) {
         if (m.isSystemNotice) {
             actionsHtml = `<span style="font-size:11px;color:var(--color-text-faded);">🔒 系统导览卡片 · 不会发送给模型</span>`;
         } else {
-            const swipeHtml = (!m.isUser && Array.isArray(m.swipes) && m.swipes.length > 1)
-                ? `<span class="swipe-pager" title="切换历史重 Roll 版本">
+            const swipeHtml = (Array.isArray(m.swipes) && m.swipes.length > 1)
+                ? `<span class="swipe-pager" title="切换历史分支版本（会自动保存/恢复后续对话）">
                        <button type="button" class="swipe-btn btn-swipe-prev" title="上一版">◀</button>
                        <span>${(m.activeSwipe || 0) + 1}/${m.swipes.length}</span>
                        <button type="button" class="swipe-btn btn-swipe-next" title="下一版">▶</button>
                    </span>`
                 : '';
             const rerollBtn = !m.isUser
-                ? `<button type="button" class="mes-action-link btn-card-reroll" title="重新生成本楼 AI 回复（保留旧版本可切换）">🎲 重Roll</button>`
+                ? `<button type="button" class="mes-action-link btn-card-reroll" title="重新生成本楼 AI 回复（保留旧版本与后续分支可切换）">🎲 重Roll</button>`
                 : '';
             const retryBtn = (m.isUser && idx === lastNonSystemIdx)
                 ? `<button type="button" class="mes-action-link btn-card-retry" style="color:var(--color-accent);font-weight:700;" title="上一轮未收到回复时点此重试（也可直接空框点发送）">🔄 重试回复</button>`
                 : '';
+            const tailInner = m.isUser
+                ? `${retryBtn}${swipeHtml}`
+                : `${rerollBtn}${swipeHtml}`;
+            const tailHtml = tailInner.trim()
+                ? `<span class="mes-action-tail">${tailInner}</span>`
+                : '';
             actionsHtml = `
-                ${swipeHtml}
-                ${rerollBtn}
-                ${retryBtn}
                 <button type="button" class="mes-action-link btn-card-edit" title="编辑此楼文本内容">✏️ 编辑</button>
                 <button type="button" class="mes-action-link btn-card-fork" title="从此楼截断并开启新的剧情分支">🌿 开分支</button>
                 <button type="button" class="mes-action-link btn-card-toggle-hide" title="隐藏此楼（不发送给 AI，随时可恢复）">🙈 隐藏</button>
                 <button type="button" class="mes-action-link btn-card-delete" style="color:var(--color-danger);" title="删除此楼或截断回档">🗑️ 删除</button>
                 <button type="button" class="mes-action-link btn-card-archive" title="将本条消息直接提炼存入当前分支记忆库">📥 入库</button>
                 <button type="button" class="mes-action-link btn-card-copy" title="复制本条消息内容">📋 复制</button>
+                ${tailHtml}
             `;
         }
 
@@ -5945,7 +6075,7 @@ function renderChatMessages(preserveScroll = false) {
             if (activeChatGen) return;
             const latest = getChatHistory();
             if (latest[idx]) {
-                switchMessageSwipe(latest[idx], -1);
+                switchMessageSwipeInHistory(latest, idx, -1);
                 saveChatHistory(latest);
                 renderChatMessages(true);
             }
@@ -5954,7 +6084,7 @@ function renderChatMessages(preserveScroll = false) {
             if (activeChatGen) return;
             const latest = getChatHistory();
             if (latest[idx]) {
-                switchMessageSwipe(latest[idx], 1);
+                switchMessageSwipeInHistory(latest, idx, 1);
                 saveChatHistory(latest);
                 renderChatMessages(true);
             }
@@ -6328,9 +6458,19 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         </div>
     `;
 
-    const existingCard = isReroll ? chatEl.querySelector(`.mes[mesid="${CSS?.escape ? CSS.escape(history[targetAiIndex].id || floorIdStr) : floorIdStr}"]`) : null;
+    const existingCard = isReroll
+        ? (chatEl.querySelector(`.mes[data-floor-idx="${targetAiIndex}"]`) ||
+           chatEl.querySelector(`.mes[mesid="${CSS?.escape ? CSS.escape(history[targetAiIndex].id || floorIdStr) : floorIdStr}"]`))
+        : null;
     if (isReroll && existingCard && existingCard.parentNode === chatEl) {
         chatEl.replaceChild(liveCard, existingCard);
+        let sib = liveCard.nextElementSibling;
+        while (sib) {
+            if (sib.classList && (sib.classList.contains('mes') || sib.classList.contains('mes-hidden-bar'))) {
+                sib.classList.add('mes-reroll-tail-dim');
+            }
+            sib = sib.nextElementSibling;
+        }
     } else {
         chatEl.appendChild(liveCard);
         chatEl.scrollTop = chatEl.scrollHeight;
@@ -6457,7 +6597,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         const commitText = liveState.text || (liveState.thinking ? '（仅输出了思维过程，未返回正文内容）' : '（模型返回为空）');
 
         if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
-            appendMessageSwipe(latestHistory[targetAiIndex], {
+            appendMessageSwipeInHistory(latestHistory, targetAiIndex, {
                 text: commitText,
                 thinking: liveState.thinking,
                 cotLabel: liveState.cotLabel,
@@ -6503,7 +6643,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                 ? liveState.text.trim()
                 : '（已手动停止生成，以上为思维过程）';
             if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
-                appendMessageSwipe(latestHistory[targetAiIndex], {
+                appendMessageSwipeInHistory(latestHistory, targetAiIndex, {
                     text: partialText,
                     thinking: liveState.thinking.trim(),
                     cotLabel: liveState.cotLabel,
@@ -8765,6 +8905,41 @@ function bindEvents() {
         closeEditFloorModal();
         renderChatMessages(true);
         showToast('已保存修改', '该楼层正文已更新并同步', 'success');
+    });
+
+    document.getElementById('btn-save-edit-floor-branch').addEventListener('click', async () => {
+        if (pendingEditFloorIdx === null || activeChatGen) return;
+        const floorIdx = pendingEditFloorIdx;
+        const history = getChatHistory();
+        const target = history[floorIdx];
+        if (!target || !target.isUser) { closeEditFloorModal(); return; }
+        const newText = document.getElementById('edit-floor-textarea').value.trim();
+        if (!newText && (!Array.isArray(target.attachments) || target.attachments.length === 0)) {
+            showToast('内容不能为空', '请输入正文内容，或使用删除楼层功能移除', 'warning');
+            return;
+        }
+        const chatCfg = getChatApiConfig();
+        if (!chatCfg.key) {
+            showToast('请先配置 API Key', '请先点击右上角 ⚙️ 配置对话接口 API Key', 'warning');
+            return;
+        }
+        const now = new Date();
+        target.hidden = false;
+        const atts = (Array.isArray(target.attachments) && target.attachments.length > 0)
+            ? JSON.parse(JSON.stringify(target.attachments))
+            : [];
+        appendMessageSwipeInHistory(history, floorIdx, {
+            text: newText,
+            time: getTimeStr(now),
+            sentAt: getFullTimestampStr(now),
+            attachments: atts,
+            recalled: []
+        });
+        saveChatHistory(history);
+        closeEditFloorModal();
+        renderChatMessages(false);
+        const recallQuery = (newText || atts.map(a => a.name).join(' ')).trim();
+        await runAiReplyGeneration({ targetAiIndex: null, recallQuery });
     });
 
     document.getElementById('fm-before-floor').addEventListener('input', updateFloorBeforeHint);
