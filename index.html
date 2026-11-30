@@ -658,7 +658,7 @@
             border: none;
             border-radius: var(--radius-sm);
             margin-bottom: var(--space-lg);
-            padding: 26px 34px 52px 34px;
+            padding: 26px 34px 42px 34px;
             box-shadow: var(--shadow-card);
             transition: background-color var(--duration-normal) ease;
         }
@@ -935,14 +935,137 @@
             max-width: 100%;
         }
 
-        /* 卡片左下角快捷动作 */
+        /* 卡片底部快捷动作（流式文档流，不与右下角档案编号重叠） */
         .mes-card-actions {
-            position: absolute;
-            bottom: 18px;
-            left: 34px;
+            position: static;
+            margin-top: 10px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
+            gap: 4px 8px;
+        }
+
+        .swipe-pager {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 6px;
+            border-radius: var(--radius-full);
+            background: rgba(var(--rgb-brown-light), 0.14);
+            border: 1px solid rgba(var(--rgb-brown-light), 0.28);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-dark);
+        }
+
+        .swipe-btn {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: var(--color-text-light);
+            padding: 0 3px;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+
+        .swipe-btn:hover {
+            color: var(--color-accent);
+        }
+
+        /* 思维链 (CoT) 折叠胶囊与实时生成状态条 */
+        #chat .mes_cot_header {
+            background-color: rgba(var(--rgb-accent), 0.1);
+            border: 1px solid rgba(var(--rgb-accent), 0.32);
+            border-radius: var(--radius-full);
+            padding: 5px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            max-width: 100%;
+            margin-bottom: 10px;
+            cursor: pointer;
+            min-height: 28px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-accent);
+            transition: all var(--duration-normal) var(--ease-soft);
+            user-select: none;
+        }
+
+        #chat .mes_cot_header:hover {
+            background-color: rgba(var(--rgb-accent), 0.16);
+            border-color: var(--color-accent);
+        }
+
+        .mes_cot_dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        #chat .mes_cot_header.streaming .mes_cot_dot {
+            animation: pulse-soft 1.1s infinite ease-in-out;
+        }
+
+        .mes_cot_arrow {
+            font-size: 10.5px;
+            transition: transform var(--duration-normal) var(--ease-bounce);
+        }
+
+        #chat .mes_cot_header.open .mes_cot_arrow {
+            transform: rotate(180deg);
+        }
+
+        #chat .mes_cot_content {
+            display: none;
+            background-color: rgba(var(--rgb-bg-paper), 0.72);
+            border: 1px dashed rgba(var(--rgb-accent), 0.42);
+            border-left: 3px solid var(--color-accent);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--color-text-light);
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        #chat .mes_cot_content.open {
+            display: block;
+        }
+
+        .mes-live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            margin-bottom: 10px;
+            border-radius: var(--radius-full);
+            background: rgba(var(--rgb-bot-main), 0.14);
+            border: 1px solid rgba(var(--rgb-bot-main), 0.35);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--color-bot-text);
+            font-weight: 700;
+        }
+
+        #btn-send-msg.stopping {
+            background: var(--color-danger);
+            border-color: var(--color-danger);
+            color: #fff;
+        }
+
+        #btn-send-msg.stopping:hover {
+            background: var(--color-danger-hover);
+            border-color: var(--color-danger-hover);
         }
 
         .mes-action-link {
@@ -1896,19 +2019,19 @@
             }
 
             #chat .mes {
-                padding: 20px 18px 68px 18px;
-                margin-bottom: 18px;
+                padding: 18px 16px 38px 16px;
+                margin-bottom: 16px;
             }
 
             #chat .mes::after {
-                right: 18px;
-                bottom: 14px;
+                right: 16px;
+                bottom: 12px;
                 font-size: 10px;
             }
 
             .mes-card-actions {
-                left: 18px;
-                bottom: 36px;
+                margin-top: 8px;
+                gap: 4px 6px;
             }
 
             .dock-txt-full {
@@ -2537,6 +2660,53 @@
 
             <div class="form-group">
                 <label class="form-label">
+                    <span>1C. 对话流式输出、推理强度与思维链 (CoT)</span>
+                    <span style="font-weight:400;font-size:11px;color:var(--color-bot-text);">自动随仓库同步</span>
+                </label>
+                <div class="form-grid-2" style="align-items:end;margin-bottom:8px;">
+                    <div class="form-group">
+                        <label class="form-label checkbox-inline" style="justify-content:flex-start;gap:6px;cursor:pointer;">
+                            <input type="checkbox" id="cfg-streaming-enabled" checked>
+                            <span>开启流式输出（实时看见思考/打字）</span>
+                        </label>
+                        <span class="form-hint">可区分是在思考、出字还是卡住，并随时点停止。</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">推理强度 (Thinking Level)</label>
+                        <select id="cfg-thinking-level" class="chuqing-input">
+                            <option value="default">跟随模型默认</option>
+                            <option value="off">关闭 / 最小思考 (省耗时)</option>
+                            <option value="low">低 (Low)</option>
+                            <option value="medium">中 (Medium)</option>
+                            <option value="high">高 (High)</option>
+                            <option value="xhigh">极高 (XHigh · Gemini 4 适用)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">思维链显示模式 (CoT 折叠块)</label>
+                    <select id="cfg-cot-mode" class="chuqing-input">
+                        <option value="native">🧠 原生思维链（自动抓取 Gemini thoughts / reasoning_content）</option>
+                        <option value="custom">🏷️ 自定义标签 CoT（隐藏原生思考，按自定义标签写出并折叠）</option>
+                        <option value="off">🙈 关闭显示（不显示思维链折叠块）</option>
+                    </select>
+                </div>
+                <div id="cfg-custom-cot-box" style="display:none;margin-top:8px;padding:10px;border-radius:var(--radius-sm);background:rgba(var(--rgb-bg-paper),0.7);border:1px dashed var(--color-border);">
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label class="form-label" style="font-size:12px;">自定义标签名（不用带 &lt; &gt;）</label>
+                        <input type="text" id="cfg-custom-cot-tag" class="chuqing-input" placeholder="如: thinking / 心声 / plan">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="font-size:12px;">标签内容写作规则（自动拼入系统提示词）</label>
+                        <textarea id="cfg-custom-cot-prompt" class="chuqing-textarea" rows="2" placeholder="例如：回复前用一句话简要列出人物情绪与本轮剧情重心（可留空使用默认规则）..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border:none;border-top:1px dashed var(--color-border);margin:4px 0;">
+
+            <div class="form-group">
+                <label class="form-label">
                     <span>2. GitHub Personal Access Token (PAT)</span>
                     <span style="font-weight:400;font-size:11px;color:var(--color-bot-text);">需勾选 repo 读写权限</span>
                 </label>
@@ -2857,6 +3027,25 @@
                     <input type="checkbox" id="fm-collapse-hidden-bars">
                     <span>聊天区彻底收起隐藏细条（仅保留顶部汇总提示）</span>
                 </label>
+                <div class="floor-action-row" style="margin-top:6px;">
+                    <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:12.5px;">
+                        <input type="checkbox" id="fm-streaming-enabled">
+                        <span>流式输出</span>
+                    </label>
+                    <select id="fm-thinking-level" class="chuqing-input" style="width:auto;height:30px;padding:0 8px;font-size:12px;">
+                        <option value="default">推理: 默认</option>
+                        <option value="off">推理: 最小/关</option>
+                        <option value="low">推理: 低</option>
+                        <option value="medium">推理: 中</option>
+                        <option value="high">推理: 高</option>
+                        <option value="xhigh">推理: 极高</option>
+                    </select>
+                    <select id="fm-cot-mode" class="chuqing-input" style="width:auto;height:30px;padding:0 8px;font-size:12px;">
+                        <option value="native">CoT: 原生</option>
+                        <option value="custom">CoT: 自定义标签</option>
+                        <option value="off">CoT: 关闭显示</option>
+                    </select>
+                </div>
             </div>
 
             <hr style="border:none;border-top:1px dashed var(--color-border);margin:4px 0;">
@@ -2898,6 +3087,85 @@
         </div>
         <div class="modal-footer">
             <button class="btn-chuqing primary" id="btn-done-floor-manager">完成</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================
+     🌿 从指定楼层开新分支弹窗
+     ================================================ -->
+<div class="modal-overlay" id="fork-branch-modal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <span class="modal-title">🌿 从此楼开新分支</span>
+            <button class="btn-chuqing icon-only" id="btn-close-fork-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-hint" id="fork-floor-hint" style="font-size:13px;color:var(--color-text-dark);"></div>
+            <div class="form-group">
+                <label class="form-label">新分支隔间名称</label>
+                <input type="text" id="fork-branch-name" class="chuqing-input" placeholder="输入新分支名（支持中文/英文）">
+            </div>
+            <label class="form-label checkbox-inline" style="justify-content:flex-start;gap:6px;cursor:pointer;font-weight:400;font-size:13px;">
+                <input type="checkbox" id="fork-copy-memories" checked>
+                <span>同时克隆当前隔间的长期记忆切片（取消勾选则新分支从空记忆库开始）</span>
+            </label>
+            <span class="form-hint">会自动继承当前隔间的 AI / User 专属人设、自定义显示名及截断前的聊天历史。</span>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-chuqing" id="btn-cancel-fork-modal">取消</button>
+            <button class="btn-chuqing primary" id="btn-confirm-fork-branch">🌿 确认创建并切换</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================
+     🗑️ 删除楼层弹窗（支持单楼或回档截断）
+     ================================================ -->
+<div class="modal-overlay" id="delete-floor-modal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <span class="modal-title">🗑️ 删除对话楼层</span>
+            <button class="btn-chuqing icon-only" id="btn-close-delete-floor">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-hint" id="delete-floor-hint" style="font-size:13.5px;color:var(--color-text-dark);line-height:1.6;"></div>
+            <span class="form-hint">提示：仅删除对话历史并同步云端 `chats/*.json`，不会影响抽屉里已入库的长期记忆切片。</span>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <button class="btn-chuqing" id="btn-cancel-delete-floor">取消</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-chuqing" id="btn-delete-floor-single">仅删除此楼</button>
+                <button class="btn-chuqing" id="btn-delete-floor-truncate" style="color:var(--color-danger);border-color:rgba(var(--rgb-danger),0.4);">删除此楼及之后全部</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================
+     ✏️ 编辑楼层内容弹窗
+     ================================================ -->
+<div class="modal-overlay" id="edit-floor-modal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <span class="modal-title" id="edit-floor-title">✏️ 编辑楼层内容</span>
+            <button class="btn-chuqing icon-only" id="btn-close-edit-floor">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">消息正文</label>
+                <textarea id="edit-floor-textarea" class="chuqing-textarea" rows="8" placeholder="修改该楼层的对话正文..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-chuqing" id="btn-cancel-edit-floor">取消</button>
+            <button class="btn-chuqing primary" id="btn-save-edit-floor">💾 保存并同步</button>
         </div>
     </div>
 </div>
@@ -3058,6 +3326,11 @@ const state = {
         autoHideKeepFloors: 4,
         collapseHiddenBars: false,
         quickArchiveMode: 'tag_only',
+        streamingEnabled: true,
+        thinkingLevel: 'default',
+        cotMode: 'native',
+        customCotTag: 'thinking',
+        customCotPrompt: '',
         githubPat: '',
         githubRepo: ''
     },
@@ -3076,6 +3349,7 @@ const state = {
     currentBranch: 'main',
     // 分支记忆库缓存: { [branchName]: { slices: [], sha: null } }
     branchCache: {},
+    chatShaCache: {},
     selectedQuickTags: new Set(),
     drawerFilterTag: '',
     lastRecalledSlices: [],
@@ -3617,6 +3891,177 @@ async function githubListBranchFiles() {
     }
 }
 
+function buildSyncedConfigPayload() {
+    ensureProviderProfiles(state.config);
+    const chatProfileMeta = {};
+    for (const p of ['gemini', 'siliconflow', 'openai']) {
+        const cp = state.config.chatProfiles[p] || {};
+        chatProfileMeta[p] = {
+            base: typeof cp.base === 'string' ? cp.base : PROVIDER_DEFAULTS[p].base,
+            model: typeof cp.model === 'string' ? cp.model : PROVIDER_DEFAULTS[p].chatModel
+        };
+    }
+    const embedProfileMeta = {};
+    for (const p of ['gemini', 'siliconflow', 'openai']) {
+        const ep = state.config.embedProfiles[p] || {};
+        embedProfileMeta[p] = {
+            base: typeof ep.base === 'string' ? ep.base : PROVIDER_DEFAULTS[p].base,
+            model: typeof ep.model === 'string' ? ep.model : PROVIDER_DEFAULTS[p].embedModel,
+            rerankModel: typeof ep.rerankModel === 'string' ? ep.rerankModel : PROVIDER_DEFAULTS[p].rerankModel
+        };
+    }
+    return {
+        apiProvider: normalizeProvider(state.config.apiProvider),
+        geminiBase: state.config.geminiBase || PROVIDER_DEFAULTS.gemini.base,
+        chatModel: state.config.chatModel || PROVIDER_DEFAULTS.gemini.chatModel,
+        chatProfileMeta,
+        embedProvider: state.config.embedProvider === 'same' ? 'same' : normalizeProvider(state.config.embedProvider),
+        embedBase: state.config.embedBase || PROVIDER_DEFAULTS.siliconflow.base,
+        embedModel: state.config.embedModel || PROVIDER_DEFAULTS.gemini.embedModel,
+        embedProfileMeta,
+        rerankEnabled: Boolean(state.config.rerankEnabled),
+        rerankModel: state.config.rerankModel || 'BAAI/bge-reranker-v2-m3',
+        topK: Number.isFinite(Number(state.config.topK)) ? Math.max(1, parseInt(state.config.topK, 10)) : 5,
+        minScore: Number.isFinite(Number(state.config.minScore)) ? Number(state.config.minScore) : 0.38,
+        autoTurns: Number.isFinite(Number(state.config.autoTurns)) ? Math.max(2, parseInt(state.config.autoTurns, 10)) : 5,
+        contextTurns: (Number.isFinite(Number(state.config.contextTurns)) && Number(state.config.contextTurns) >= 0) ? parseInt(state.config.contextTurns, 10) : 6,
+        autoArchiveEnabled: Boolean(state.config.autoArchiveEnabled),
+        autoHideAfterArchive: Boolean(state.config.autoHideAfterArchive),
+        autoHideKeepFloors: (Number.isFinite(Number(state.config.autoHideKeepFloors)) && Number(state.config.autoHideKeepFloors) >= 0) ? parseInt(state.config.autoHideKeepFloors, 10) : 4,
+        collapseHiddenBars: Boolean(state.config.collapseHiddenBars),
+        quickArchiveMode: ['raw', 'tag_only', 'summarize'].includes(state.config.quickArchiveMode) ? state.config.quickArchiveMode : 'tag_only',
+        streamingEnabled: state.config.streamingEnabled !== false,
+        thinkingLevel: ['default', 'off', 'low', 'medium', 'high', 'xhigh'].includes(state.config.thinkingLevel) ? state.config.thinkingLevel : 'default',
+        cotMode: ['native', 'custom', 'off'].includes(state.config.cotMode) ? state.config.cotMode : 'native',
+        customCotTag: typeof state.config.customCotTag === 'string' && state.config.customCotTag.trim() ? state.config.customCotTag.trim() : 'thinking',
+        customCotPrompt: typeof state.config.customCotPrompt === 'string' ? state.config.customCotPrompt : ''
+    };
+}
+
+function applySyncedConfigFromRemote(remoteCfg) {
+    if (!remoteCfg || typeof remoteCfg !== 'object' || Array.isArray(remoteCfg)) return;
+    ensureProviderProfiles(state.config);
+
+    const prevChatProv = normalizeProvider(state.config.apiProvider);
+    if (state.config.geminiKey && !state.config.chatProfiles[prevChatProv].key) {
+        state.config.chatProfiles[prevChatProv].key = state.config.geminiKey;
+    }
+    const prevEmbedProv = state.config.embedProvider || 'same';
+    if (prevEmbedProv !== 'same') {
+        const epPrev = normalizeProvider(prevEmbedProv);
+        if (state.config.embedKey && !state.config.embedProfiles[epPrev].key) {
+            state.config.embedProfiles[epPrev].key = state.config.embedKey;
+        }
+    }
+
+    if (typeof remoteCfg.apiProvider === 'string') {
+        state.config.apiProvider = normalizeProvider(remoteCfg.apiProvider);
+    }
+    if (typeof remoteCfg.geminiBase === 'string' && remoteCfg.geminiBase.trim()) {
+        state.config.geminiBase = remoteCfg.geminiBase.trim();
+    }
+    if (typeof remoteCfg.chatModel === 'string' && remoteCfg.chatModel.trim()) {
+        state.config.chatModel = remoteCfg.chatModel.trim();
+    }
+    if (remoteCfg.chatProfileMeta && typeof remoteCfg.chatProfileMeta === 'object') {
+        for (const p of ['gemini', 'siliconflow', 'openai']) {
+            const meta = remoteCfg.chatProfileMeta[p];
+            if (meta && typeof meta === 'object') {
+                const existingKey = state.config.chatProfiles[p]?.key || '';
+                state.config.chatProfiles[p] = {
+                    key: existingKey,
+                    base: typeof meta.base === 'string' && meta.base.trim() ? meta.base.trim() : (state.config.chatProfiles[p]?.base || PROVIDER_DEFAULTS[p].base),
+                    model: typeof meta.model === 'string' && meta.model.trim() ? meta.model.trim() : (state.config.chatProfiles[p]?.model || PROVIDER_DEFAULTS[p].chatModel)
+                };
+            }
+        }
+    }
+    const activeChatProv = normalizeProvider(state.config.apiProvider);
+    state.config.chatProfiles[activeChatProv] = {
+        key: state.config.chatProfiles[activeChatProv]?.key || '',
+        base: state.config.geminiBase || state.config.chatProfiles[activeChatProv]?.base || PROVIDER_DEFAULTS[activeChatProv].base,
+        model: state.config.chatModel || state.config.chatProfiles[activeChatProv]?.model || PROVIDER_DEFAULTS[activeChatProv].chatModel
+    };
+    state.config.geminiKey = state.config.chatProfiles[activeChatProv].key || '';
+
+    if (typeof remoteCfg.embedProvider === 'string') {
+        state.config.embedProvider = remoteCfg.embedProvider === 'same' ? 'same' : normalizeProvider(remoteCfg.embedProvider);
+    }
+    if (typeof remoteCfg.embedBase === 'string' && remoteCfg.embedBase.trim()) {
+        state.config.embedBase = remoteCfg.embedBase.trim();
+    }
+    if (typeof remoteCfg.embedModel === 'string' && remoteCfg.embedModel.trim()) {
+        state.config.embedModel = remoteCfg.embedModel.trim();
+    }
+    if (typeof remoteCfg.rerankModel === 'string' && remoteCfg.rerankModel.trim()) {
+        state.config.rerankModel = remoteCfg.rerankModel.trim();
+    }
+    if (remoteCfg.embedProfileMeta && typeof remoteCfg.embedProfileMeta === 'object') {
+        for (const p of ['gemini', 'siliconflow', 'openai']) {
+            const meta = remoteCfg.embedProfileMeta[p];
+            if (meta && typeof meta === 'object') {
+                const existingKey = state.config.embedProfiles[p]?.key || '';
+                state.config.embedProfiles[p] = {
+                    key: existingKey,
+                    base: typeof meta.base === 'string' && meta.base.trim() ? meta.base.trim() : (state.config.embedProfiles[p]?.base || PROVIDER_DEFAULTS[p].base),
+                    model: typeof meta.model === 'string' && meta.model.trim() ? meta.model.trim() : (state.config.embedProfiles[p]?.model || PROVIDER_DEFAULTS[p].embedModel),
+                    rerankModel: typeof meta.rerankModel === 'string' && meta.rerankModel.trim() ? meta.rerankModel.trim() : (state.config.embedProfiles[p]?.rerankModel || PROVIDER_DEFAULTS[p].rerankModel)
+                };
+            }
+        }
+    }
+    if (state.config.embedProvider !== 'same') {
+        const ep = normalizeProvider(state.config.embedProvider);
+        state.config.embedProfiles[ep] = {
+            key: state.config.embedProfiles[ep]?.key || '',
+            base: state.config.embedBase || state.config.embedProfiles[ep]?.base || PROVIDER_DEFAULTS[ep].base,
+            model: state.config.embedModel || state.config.embedProfiles[ep]?.model || PROVIDER_DEFAULTS[ep].embedModel,
+            rerankModel: state.config.rerankModel || state.config.embedProfiles[ep]?.rerankModel || PROVIDER_DEFAULTS[ep].rerankModel
+        };
+        state.config.embedKey = state.config.embedProfiles[ep].key || '';
+    } else {
+        state.config.embedKey = '';
+    }
+
+    if (typeof remoteCfg.rerankEnabled === 'boolean') state.config.rerankEnabled = remoteCfg.rerankEnabled;
+    if (Number.isFinite(Number(remoteCfg.topK))) state.config.topK = Math.max(1, parseInt(remoteCfg.topK, 10));
+    if (Number.isFinite(Number(remoteCfg.minScore))) state.config.minScore = Math.min(0.95, Math.max(0, Number(remoteCfg.minScore)));
+    if (Number.isFinite(Number(remoteCfg.autoTurns))) state.config.autoTurns = Math.max(2, parseInt(remoteCfg.autoTurns, 10));
+    if (Number.isFinite(Number(remoteCfg.contextTurns)) && Number(remoteCfg.contextTurns) >= 0) {
+        state.config.contextTurns = Math.min(200, parseInt(remoteCfg.contextTurns, 10));
+    }
+    if (typeof remoteCfg.autoArchiveEnabled === 'boolean') state.config.autoArchiveEnabled = remoteCfg.autoArchiveEnabled;
+    if (typeof remoteCfg.autoHideAfterArchive === 'boolean') state.config.autoHideAfterArchive = remoteCfg.autoHideAfterArchive;
+    if (Number.isFinite(Number(remoteCfg.autoHideKeepFloors)) && Number(remoteCfg.autoHideKeepFloors) >= 0) {
+        state.config.autoHideKeepFloors = Math.min(100, parseInt(remoteCfg.autoHideKeepFloors, 10));
+    }
+    if (typeof remoteCfg.collapseHiddenBars === 'boolean') state.config.collapseHiddenBars = remoteCfg.collapseHiddenBars;
+    if (['raw', 'tag_only', 'summarize'].includes(remoteCfg.quickArchiveMode)) state.config.quickArchiveMode = remoteCfg.quickArchiveMode;
+    if (typeof remoteCfg.streamingEnabled === 'boolean') state.config.streamingEnabled = remoteCfg.streamingEnabled;
+    if (['default', 'off', 'low', 'medium', 'high', 'xhigh'].includes(remoteCfg.thinkingLevel)) state.config.thinkingLevel = remoteCfg.thinkingLevel;
+    if (['native', 'custom', 'off'].includes(remoteCfg.cotMode)) state.config.cotMode = remoteCfg.cotMode;
+    if (typeof remoteCfg.customCotTag === 'string' && remoteCfg.customCotTag.trim()) state.config.customCotTag = remoteCfg.customCotTag.trim();
+    if (typeof remoteCfg.customCotPrompt === 'string') state.config.customCotPrompt = remoteCfg.customCotPrompt;
+    ensureProviderProfiles(state.config);
+}
+
+let globalProfileSyncTimer = null;
+function scheduleGlobalProfileSync(commitMsg = 'Sync settings to global_profile.json') {
+    if (!isGithubConfigured()) return;
+    if (globalProfileSyncTimer) clearTimeout(globalProfileSyncTimer);
+    globalProfileSyncTimer = setTimeout(async () => {
+        globalProfileSyncTimer = null;
+        if (!isGithubConfigured()) return;
+        try {
+            const newSha = await githubPutFile('global_profile.json', buildGlobalProfilePayload(), state.globalProfile.sha, commitMsg);
+            state.globalProfile.sha = newSha;
+            saveLocalState();
+        } catch (err) {
+            console.warn('Background global_profile sync failed:', err);
+        }
+    }, 1200);
+}
+
 function buildGlobalProfilePayload() {
     return {
         persona: state.globalProfile.persona || '',
@@ -3628,13 +4073,15 @@ function buildGlobalProfilePayload() {
         branchSettings: state.globalProfile.branchSettings || {},
         customTags: state.globalProfile.customTags,
         branchList: state.globalProfile.branchList,
+        syncedConfig: buildSyncedConfigPayload(),
         updatedAt: new Date().toISOString()
     };
 }
 
-// 同步加载全局底座 global_profile.json（并扫描 branches/ 目录自动恢复已有隔间）
+// 同步加载全局底座 global_profile.json（并扫描 branches/ 目录自动恢复已有隔间 + 同步非密钥设置）
 async function syncGlobalProfileFromGithub() {
-    if (!isGithubConfigured()) return;
+    if (!isGithubConfigured()) return { ok: false, hadRemoteConfig: false };
+    let hadRemoteConfig = false;
     try {
         const [remote, discoveredBranches] = await Promise.all([
             githubGetFile('global_profile.json'),
@@ -3663,6 +4110,10 @@ async function syncGlobalProfileFromGithub() {
                 branchList: mergedBranches,
                 sha: remote.sha
             };
+            if (remote.json.syncedConfig && typeof remote.json.syncedConfig === 'object' && !Array.isArray(remote.json.syncedConfig)) {
+                applySyncedConfigFromRemote(remote.json.syncedConfig);
+                hadRemoteConfig = true;
+            }
             if (state.globalProfile.branchList.length > 0 && !state.globalProfile.branchList.includes(state.currentBranch)) {
                 state.currentBranch = state.globalProfile.branchList[0];
             }
@@ -3684,14 +4135,105 @@ async function syncGlobalProfileFromGithub() {
             saveLocalState();
         }
         updateGithubStatusUI(true, `已连接 GitHub: ${state.config.githubRepo}`);
+        return { ok: true, hadRemoteConfig };
     } catch (err) {
         console.error(err);
         updateGithubStatusUI(false, `GitHub 连接异常 (使用本地缓存)`);
         showToast('GitHub 同步提示', err.message, 'warning');
+        return { ok: false, hadRemoteConfig: false };
     }
 }
 
-// 同步加载指定分支 branches/{branch_name}.json
+function sanitizeChatHistoryForCloud(messages) {
+    if (!Array.isArray(messages)) return [];
+    const sanitizeAttachments = (atts) => {
+        if (!Array.isArray(atts) || atts.length === 0) return undefined;
+        return atts.map(att => {
+            const clean = {
+                id: att?.id || '',
+                name: att?.name || 'file',
+                size: Number(att?.size || 0),
+                mimeType: att?.mimeType || '',
+                kind: att?.kind || 'file',
+                textExcerpt: att?.textExcerpt || ''
+            };
+            if (typeof att?.thumbDataUrl === 'string' && att.thumbDataUrl.length <= 20000) {
+                clean.thumbDataUrl = att.thumbDataUrl;
+            }
+            return clean;
+        });
+    };
+    const sanitizeRecalled = (recalled) => {
+        if (!Array.isArray(recalled) || recalled.length === 0) return [];
+        return recalled.map(r => ({
+            score: Number(r?.score || 0),
+            slice: r?.slice ? {
+                id: r.slice.id || '',
+                date: r.slice.date || '',
+                event: r.slice.event || '',
+                tags: Array.isArray(r.slice.tags) ? r.slice.tags : [],
+                text: r.slice.text || ''
+            } : {}
+        }));
+    };
+    return messages.filter(Boolean).map(m => {
+        const clean = {
+            id: m.id || '',
+            isUser: Boolean(m.isUser),
+            name: m.name || '',
+            time: m.time || '',
+            text: typeof m.text === 'string' ? m.text : '',
+            recalled: sanitizeRecalled(m.recalled)
+        };
+        if (m.isSystemNotice) clean.isSystemNotice = true;
+        if (m.hidden) clean.hidden = true;
+        if (typeof m.thinking === 'string' && m.thinking) clean.thinking = m.thinking;
+        if (typeof m.cotLabel === 'string' && m.cotLabel) clean.cotLabel = m.cotLabel;
+        const cleanAtts = sanitizeAttachments(m.attachments);
+        if (cleanAtts) clean.attachments = cleanAtts;
+        if (Array.isArray(m.swipes) && m.swipes.length > 0) {
+            clean.swipes = m.swipes.map(sw => ({
+                text: typeof sw?.text === 'string' ? sw.text : '',
+                thinking: typeof sw?.thinking === 'string' ? sw.thinking : '',
+                cotLabel: typeof sw?.cotLabel === 'string' ? sw.cotLabel : '',
+                time: sw?.time || '',
+                recalled: sanitizeRecalled(sw?.recalled)
+            }));
+            clean.activeSwipe = Number.isFinite(Number(m.activeSwipe)) ? parseInt(m.activeSwipe, 10) : 0;
+        }
+        return clean;
+    });
+}
+
+const chatSyncTimers = {};
+const chatSyncLocks = {};
+
+async function pushChatHistoryToGithub(branchName = state.currentBranch, commitMsg = 'Sync chat history') {
+    if (!isGithubConfigured() || !branchName) return;
+    const prevLock = chatSyncLocks[branchName] || Promise.resolve();
+    const run = prevLock.then(async () => {
+        const payload = sanitizeChatHistoryForCloud(getChatHistory(branchName));
+        const path = `chats/${branchName}.json`;
+        const curSha = state.chatShaCache[branchName] || null;
+        const newSha = await githubPutFile(path, payload, curSha, commitMsg);
+        state.chatShaCache[branchName] = newSha;
+    });
+    chatSyncLocks[branchName] = run.catch(err => {
+        console.warn(`Background chat sync (${branchName}) failed:`, err);
+    });
+    return chatSyncLocks[branchName];
+}
+
+function scheduleChatSyncToGithub(branchName = state.currentBranch, commitMsg = 'Sync chat history') {
+    if (!isGithubConfigured() || !branchName) return;
+    if (chatSyncTimers[branchName]) clearTimeout(chatSyncTimers[branchName]);
+    chatSyncTimers[branchName] = setTimeout(() => {
+        delete chatSyncTimers[branchName];
+        pushChatHistoryToGithub(branchName, commitMsg);
+    }, 800);
+}
+
+// 同步加载指定分支 branches/{branch_name}.json 及云端对话记录 chats/{branch_name}.json
 async function loadBranchFromGithub(branchName, showLoader = false) {
     if (!state.branchCache[branchName]) {
         state.branchCache[branchName] = { slices: [], sha: null };
@@ -3700,10 +4242,14 @@ async function loadBranchFromGithub(branchName, showLoader = false) {
         renderAllUI();
         return;
     }
-    if (showLoader) showLoading('LOADING BRANCH', `正在从 GitHub 加载分支 [${branchName}] 记忆库...`);
+    if (showLoader) showLoading('LOADING BRANCH', `正在从 GitHub 加载分支 [${branchName}] 记忆库与历史对话...`);
     try {
         const path = `branches/${branchName}.json`;
-        const remote = await githubGetFile(path);
+        const chatPath = `chats/${branchName}.json`;
+        const [remote, remoteChat] = await Promise.all([
+            githubGetFile(path),
+            githubGetFile(chatPath).catch(() => null)
+        ]);
         if (remote && remote.json) {
             const slices = Array.isArray(remote.json) ? remote.json : (remote.json.slices || []);
             state.branchCache[branchName] = {
@@ -3714,6 +4260,16 @@ async function loadBranchFromGithub(branchName, showLoader = false) {
             // 远端还没有该分支文件，初始化空数组写入
             const newSha = await githubPutFile(path, [], null, `Init branch ${branchName}.json`);
             state.branchCache[branchName] = { slices: [], sha: newSha };
+        }
+        if (remoteChat && Array.isArray(remoteChat.json)) {
+            state.chatShaCache[branchName] = remoteChat.sha;
+            saveChatHistory(remoteChat.json, branchName, false);
+        } else if (!remoteChat) {
+            state.chatShaCache[branchName] = null;
+            const localChat = getChatHistory(branchName);
+            if (localChat.length > 0) {
+                scheduleChatSyncToGithub(branchName, `Init chat history for ${branchName}`);
+            }
         }
         saveLocalState();
         updateGithubStatusUI(true, `已同步分支: branches/${branchName}.json`);
@@ -4098,12 +4654,181 @@ function buildGeminiContents(turnMessages, includeBinaryAttachments = true) {
     return contents;
 }
 
-async function callGeminiChatMessages(turnMessages, systemInstruction = '') {
+function sanitizeCotTagName(rawTag) {
+    const clean = String(rawTag || '').replace(/[<>/\\\s]/g, '').trim();
+    return clean || 'thinking';
+}
+
+function getCustomCotInstruction() {
+    if (state.config.cotMode !== 'custom') return '';
+    const tag = sanitizeCotTagName(state.config.customCotTag);
+    const customRule = (state.config.customCotPrompt || '').trim();
+    if (customRule) {
+        return `【输出结构要求（思维链标签）】：在正式回复前，请先使用 <${tag}>...</${tag}> 包裹你的思维过程/规划内容，闭合 </${tag}> 后再输出正文（系统会自动折叠该标签）。\n具体要求：${customRule}`;
+    }
+    return `【输出结构要求（思维链标签）】：在正式回复前，请先使用 <${tag}>...</${tag}> 简要写出你的分析、思路与规划，闭合 </${tag}> 后再输出正式回复。`;
+}
+
+function buildThinkingParams(provider, useOpenAI, model, thinkingLevel = 'default', cotMode = 'native') {
+    const level = thinkingLevel || 'default';
+    const wantNative = (cotMode === 'native');
+
+    if (!useOpenAI) {
+        if (/gemini-(3|4)/i.test(model || '')) {
+            const levelMap = { off: 'minimal', low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh' };
+            const thinkingConfig = {};
+            if (levelMap[level]) thinkingConfig.thinkingLevel = levelMap[level];
+            if (wantNative && level !== 'off') thinkingConfig.includeThoughts = true;
+            return Object.keys(thinkingConfig).length ? { generationConfig: { thinkingConfig } } : {};
+        }
+        if (/gemini-2\.5/i.test(model || '')) {
+            const budgetMap = { off: 0, low: 1024, medium: 4096, high: 12288, xhigh: 24576 };
+            const thinkingConfig = {};
+            if (Object.prototype.hasOwnProperty.call(budgetMap, level)) thinkingConfig.thinkingBudget = budgetMap[level];
+            if (wantNative && level !== 'off') thinkingConfig.includeThoughts = true;
+            return Object.keys(thinkingConfig).length ? { generationConfig: { thinkingConfig } } : {};
+        }
+        return {};
+    }
+
+    if (level === 'low' || level === 'medium' || level === 'high') {
+        return { reasoning_effort: level };
+    }
+    if (level === 'xhigh') {
+        return { reasoning_effort: 'high' };
+    }
+    return {};
+}
+
+function parseTaggedCotText(rawText, tagName = 'thinking', isFinal = false) {
+    const src = String(rawText || '');
+    const tag = sanitizeCotTagName(tagName);
+    const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const openRe = new RegExp(`<${escaped}(?:\\s[^>]*)?>`, 'i');
+    const closeRe = new RegExp(`</${escaped}\\s*>`, 'i');
+
+    let pos = 0;
+    let inTag = false;
+    const thinkingParts = [];
+    const answerParts = [];
+
+    const partialOpenPrefixLen = (str) => {
+        const ltIdx = str.lastIndexOf('<');
+        if (ltIdx === -1) return 0;
+        const sub = str.slice(ltIdx);
+        if (sub.includes('>')) return 0;
+        if (`<${tag}>`.toLowerCase().startsWith(sub.toLowerCase())) return sub.length;
+        return 0;
+    };
+
+    const partialClosePrefixLen = (str) => {
+        const ltIdx = str.lastIndexOf('<');
+        if (ltIdx === -1) return 0;
+        const sub = str.slice(ltIdx);
+        if (sub.includes('>')) return 0;
+        if (`</${tag}>`.toLowerCase().startsWith(sub.toLowerCase())) return sub.length;
+        return 0;
+    };
+
+    while (pos < src.length) {
+        const slice = src.slice(pos);
+        if (!inTag) {
+            const m = openRe.exec(slice);
+            if (m) {
+                if (m.index > 0) answerParts.push(slice.slice(0, m.index));
+                pos += m.index + m[0].length;
+                inTag = true;
+            } else {
+                const hold = isFinal ? 0 : partialOpenPrefixLen(slice);
+                answerParts.push(hold > 0 ? slice.slice(0, slice.length - hold) : slice);
+                break;
+            }
+        } else {
+            const m = closeRe.exec(slice);
+            if (m) {
+                if (m.index > 0) thinkingParts.push(slice.slice(0, m.index));
+                pos += m.index + m[0].length;
+                inTag = false;
+            } else {
+                const hold = isFinal ? 0 : partialClosePrefixLen(slice);
+                thinkingParts.push(hold > 0 ? slice.slice(0, slice.length - hold) : slice);
+                break;
+            }
+        }
+    }
+
+    const thinking = thinkingParts.join('\n').trim();
+    let answer = answerParts.join('');
+    if (thinkingParts.length > 0) {
+        answer = answer.replace(/^\s*\n+/, '');
+    }
+    if (isFinal) answer = answer.trim();
+    return { thinking, answer, inTag };
+}
+
+async function readSseStream(response, onDataJson) {
+    if (!response.body || typeof response.body.getReader !== 'function') {
+        const txt = await response.text();
+        for (const line of txt.split(/\r?\n/)) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            const data = trimmed.slice(5).trim();
+            if (!data || data === '[DONE]') continue;
+            try { onDataJson(JSON.parse(data)); } catch (_) {}
+        }
+        return;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let buffer = '';
+
+    const processLine = (line) => {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data:')) return;
+        const data = trimmed.slice(5).trim();
+        if (!data || data === '[DONE]') return;
+        try {
+            onDataJson(JSON.parse(data));
+        } catch (_) {}
+    };
+
+    try {
+        while (true) {
+            const { value, done } = await reader.read();
+            if (value) {
+                buffer += decoder.decode(value, { stream: !done });
+                const lines = buffer.split(/\r?\n/);
+                buffer = lines.pop() || '';
+                for (const line of lines) processLine(line);
+            }
+            if (done) break;
+        }
+        buffer += decoder.decode();
+        if (buffer.trim()) {
+            for (const line of buffer.split(/\r?\n/)) processLine(line);
+        }
+    } finally {
+        try { reader.releaseLock(); } catch (_) {}
+    }
+}
+
+async function callGeminiChatMessages(turnMessages, systemInstruction = '', options = {}) {
     const chatCfg = getChatApiConfig();
     const key = chatCfg.key;
     if (!key) {
         throw new Error('请先点击右上角 ⚙️ 配置对话接口 API Key');
     }
+
+    const {
+        stream = false,
+        signal = null,
+        thinkingLevel = 'default',
+        cotMode = 'off',
+        customCotTag = 'thinking',
+        onUpdate = null,
+        rawResult = false
+    } = options || {};
 
     const normalized = normalizeChatTurns(turnMessages);
     const binaryCutoff = Math.max(0, normalized.length - 4);
@@ -4114,6 +4839,45 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '') {
             attachments: (t.attachments || []).map(att => ({ ...att, _stripBinary: true }))
         });
 
+    let lastEmitAt = 0;
+    let lastPhase = '';
+    const resolveCotDisplay = (nativeThought, rawAnswer, isFinal = false) => {
+        if (cotMode === 'custom') {
+            const parsed = parseTaggedCotText(rawAnswer, customCotTag, isFinal);
+            const phase = parsed.inTag
+                ? 'thinking'
+                : (parsed.answer ? 'answering' : (parsed.thinking ? 'thinking' : 'waiting'));
+            return { thinking: parsed.thinking, text: parsed.answer, cotLabel: sanitizeCotTagName(customCotTag), phase };
+        }
+        if (cotMode === 'native') {
+            const trimmedNative = (nativeThought || '').trim();
+            if (trimmedNative || !/<think(?:\s[^>]*)?>/i.test(rawAnswer || '')) {
+                const ans = isFinal ? (rawAnswer || '').trim() : (rawAnswer || '');
+                const phase = ans ? 'answering' : (trimmedNative ? 'thinking' : 'waiting');
+                return { thinking: trimmedNative, text: ans, cotLabel: '思考过程', phase };
+            }
+            const parsed = parseTaggedCotText(rawAnswer, 'think', isFinal);
+            const phase = parsed.inTag
+                ? 'thinking'
+                : (parsed.answer ? 'answering' : (parsed.thinking ? 'thinking' : 'waiting'));
+            return { thinking: parsed.thinking, text: parsed.answer, cotLabel: '思考过程', phase };
+        }
+        const ans = isFinal ? (rawAnswer || '').trim() : (rawAnswer || '');
+        return { thinking: '', text: ans, cotLabel: '', phase: ans ? 'answering' : 'waiting' };
+    };
+
+    const emitProgress = (nativeThought, rawAnswer, force = false, isFinal = false) => {
+        if (typeof onUpdate !== 'function') return null;
+        const resolved = resolveCotDisplay(nativeThought, rawAnswer, isFinal);
+        const now = Date.now();
+        if (force || resolved.phase !== lastPhase || now - lastEmitAt >= 60) {
+            lastEmitAt = now;
+            lastPhase = resolved.phase;
+            onUpdate(resolved);
+        }
+        return resolved;
+    };
+
     if (chatCfg.useOpenAI) {
         const rawModel = (state.config.chatModel || '').trim();
         const model = chatCfg.provider === 'siliconflow'
@@ -4121,58 +4885,137 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '') {
             : (rawModel || 'gpt-4o-mini');
         const url = `${chatCfg.base}/chat/completions`;
         const messages = buildOpenAIMessages(windowedTurns, systemInstruction, true);
+        const thinkExtra = buildThinkingParams(chatCfg.provider, true, model, thinkingLevel, cotMode);
 
-        const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${key}`
-            },
-            body: JSON.stringify({ model, messages })
-        });
+        const doFetchOpenAI = async (useThinkExtra) => {
+            const bodyObj = { model, messages, ...(stream ? { stream: true } : {}), ...(useThinkExtra ? thinkExtra : {}) };
+            return fetch(url, {
+                method: 'POST',
+                ...(signal ? { signal } : {}),
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${key}`
+                },
+                body: JSON.stringify(bodyObj)
+            });
+        };
+
+        let res = await doFetchOpenAI(true);
+        if (!res.ok && res.status === 400 && Object.keys(thinkExtra).length > 0) {
+            const firstErrText = await res.text();
+            if (/reasoning_effort|unknown|invalid|unrecognized|unsupported/i.test(firstErrText)) {
+                res = await doFetchOpenAI(false);
+            } else {
+                throw new Error(`硅基流动/OpenAI 接口调用失败 (${res.status}): ${firstErrText}`);
+            }
+        }
         if (!res.ok) {
             const errText = await res.text();
             throw new Error(`硅基流动/OpenAI 接口调用失败 (${res.status}): ${errText}`);
         }
-        const data = await res.json();
-        return (data.choices?.[0]?.message?.content || data.choices?.[0]?.message?.reasoning_content || '').trim();
+
+        let nativeThought = '';
+        let rawAnswer = '';
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (stream && !ct.includes('application/json')) {
+            await readSseStream(res, (chunk) => {
+                const choice = chunk?.choices?.[0];
+                const delta = choice?.delta || choice?.message || {};
+                if (typeof delta.reasoning_content === 'string') nativeThought += delta.reasoning_content;
+                else if (typeof delta.reasoning === 'string') nativeThought += delta.reasoning;
+                if (typeof delta.content === 'string') rawAnswer += delta.content;
+                emitProgress(nativeThought, rawAnswer, false, false);
+            });
+        } else {
+            const data = await res.json();
+            const msg = data?.choices?.[0]?.message || {};
+            nativeThought = msg.reasoning_content || msg.reasoning || '';
+            rawAnswer = msg.content || '';
+        }
+        const finalObj = resolveCotDisplay(nativeThought, rawAnswer, true);
+        if (typeof onUpdate === 'function') onUpdate(finalObj);
+        return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel } : finalObj.text;
     }
 
     const base = chatCfg.base;
     const model = state.config.chatModel.trim() || 'gemini-3.5-flash-lite';
-    const url = `${base}/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+    const action = stream ? 'streamGenerateContent?alt=sse&' : 'generateContent?';
+    const url = `${base}/v1beta/models/${model}:${action}key=${encodeURIComponent(key)}`;
+    const thinkExtra = buildThinkingParams('gemini', false, model, thinkingLevel, cotMode);
 
-    const payload = {
-        contents: buildGeminiContents(windowedTurns, true),
-        safetySettings: [
-            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_CIVIC_INTEGRITY', threshold: 'BLOCK_NONE' }
-        ]
+    const doFetchGemini = async (useThinkExtra) => {
+        const payload = {
+            contents: buildGeminiContents(windowedTurns, true),
+            safetySettings: [
+                { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+                { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+                { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+                { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+                { category: 'HARM_CATEGORY_CIVIC_INTEGRITY', threshold: 'BLOCK_NONE' }
+            ]
+        };
+        if (useThinkExtra && thinkExtra.generationConfig) {
+            payload.generationConfig = thinkExtra.generationConfig;
+        }
+        if (systemInstruction) {
+            payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+        }
+        return fetch(url, {
+            method: 'POST',
+            ...(signal ? { signal } : {}),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
     };
-    if (systemInstruction) {
-        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
-    }
 
-    const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
+    let res = await doFetchGemini(true);
+    if (!res.ok && res.status === 400 && thinkExtra.generationConfig) {
+        const firstErrText = await res.text();
+        if (/thinking|thought|unknown|invalid/i.test(firstErrText)) {
+            res = await doFetchGemini(false);
+        } else {
+            throw new Error(`Gemini 调用失败 (${res.status}): ${firstErrText}`);
+        }
+    }
     if (!res.ok) {
         const errText = await res.text();
         throw new Error(`Gemini 调用失败 (${res.status}): ${errText}`);
     }
-    const data = await res.json();
-    const parts = data.candidates?.[0]?.content?.parts || [];
-    const text = parts.filter(p => !p.thought).map(p => p.text || '').join('') || parts.map(p => p.text || '').join('');
-    return text.trim();
+
+    let nativeThought = '';
+    let rawAnswer = '';
+    const consumeGeminiChunk = (chunk) => {
+        const parts = chunk?.candidates?.[0]?.content?.parts || [];
+        for (const p of parts) {
+            if (typeof p?.text !== 'string' || !p.text) continue;
+            if (p.thought) nativeThought += p.text;
+            else rawAnswer += p.text;
+        }
+    };
+
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (stream && !ct.includes('application/json')) {
+        await readSseStream(res, (chunk) => {
+            consumeGeminiChunk(chunk);
+            emitProgress(nativeThought, rawAnswer, false, false);
+        });
+    } else {
+        const data = await res.json();
+        consumeGeminiChunk(data);
+    }
+
+    const finalObj = resolveCotDisplay(nativeThought, rawAnswer, true);
+    if (typeof onUpdate === 'function') onUpdate(finalObj);
+    return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel } : finalObj.text;
 }
 
 async function callGeminiChat(promptText, systemInstruction = '') {
-    return callGeminiChatMessages([{ role: 'user', text: promptText }], systemInstruction);
+    return callGeminiChatMessages([{ role: 'user', text: promptText }], systemInstruction, {
+        stream: false,
+        thinkingLevel: 'off',
+        cotMode: 'off',
+        rawResult: false
+    });
 }
 
 function parseNormalizedTags(rawStr) {
@@ -4270,6 +5113,17 @@ function loadLocalState() {
             : 4;
         state.config.autoHideAfterArchive = Boolean(state.config.autoHideAfterArchive);
         state.config.collapseHiddenBars = Boolean(state.config.collapseHiddenBars);
+        state.config.streamingEnabled = state.config.streamingEnabled !== false;
+        state.config.thinkingLevel = ['default', 'off', 'low', 'medium', 'high', 'xhigh'].includes(state.config.thinkingLevel)
+            ? state.config.thinkingLevel
+            : 'default';
+        state.config.cotMode = ['native', 'custom', 'off'].includes(state.config.cotMode)
+            ? state.config.cotMode
+            : 'native';
+        state.config.customCotTag = typeof state.config.customCotTag === 'string' && state.config.customCotTag.trim()
+            ? state.config.customCotTag.trim()
+            : 'thinking';
+        state.config.customCotPrompt = typeof state.config.customCotPrompt === 'string' ? state.config.customCotPrompt : '';
 
         const gp = JSON.parse(localStorage.getItem(STORAGE_KEYS.GLOBAL_PROFILE) || '{}');
         if (typeof gp.persona === 'string') state.globalProfile.persona = gp.persona;
@@ -4542,20 +5396,23 @@ function renderDrawerSlices() {
 }
 
 // 渲染聊天区消息卡片 (带初晴 .mes_reasoning_header 记忆召回小胶囊)
-function getChatHistory() {
+function getChatHistory(branchName = state.currentBranch) {
     try {
         const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT_HISTORY) || '{}');
-        return all[state.currentBranch] || [];
+        return all[branchName] || [];
     } catch (e) {
         return [];
     }
 }
 
-function saveChatHistory(messages) {
+function saveChatHistory(messages, branchName = state.currentBranch, syncCloud = true) {
     try {
         const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT_HISTORY) || '{}');
-        all[state.currentBranch] = messages;
+        all[branchName] = messages;
         localStorage.setItem(STORAGE_KEYS.CHAT_HISTORY, JSON.stringify(all));
+        if (syncCloud) {
+            scheduleChatSyncToGithub(branchName, `Sync chat history (${branchName})`);
+        }
     } catch (e) {}
 }
 
@@ -4645,6 +5502,68 @@ function selectContextMessages(history, contextTurns = state.config.contextTurns
     return visible.slice(-(turns * 2));
 }
 
+function ensureMessageSwipes(m) {
+    if (!m || typeof m !== 'object') return m;
+    if (!Array.isArray(m.swipes) || m.swipes.length === 0) {
+        m.swipes = [{
+            text: typeof m.text === 'string' ? m.text : '',
+            thinking: typeof m.thinking === 'string' ? m.thinking : '',
+            cotLabel: typeof m.cotLabel === 'string' ? m.cotLabel : '',
+            time: m.time || '',
+            recalled: Array.isArray(m.recalled) ? m.recalled : []
+        }];
+        m.activeSwipe = 0;
+    } else {
+        const idx = parseInt(m.activeSwipe, 10);
+        m.activeSwipe = (Number.isFinite(idx) && idx >= 0 && idx < m.swipes.length) ? idx : 0;
+    }
+    return m;
+}
+
+function applyActiveSwipeToMessage(m) {
+    ensureMessageSwipes(m);
+    const sw = m.swipes[m.activeSwipe] || m.swipes[0];
+    if (!sw) return m;
+    m.text = typeof sw.text === 'string' ? sw.text : '';
+    m.thinking = typeof sw.thinking === 'string' ? sw.thinking : '';
+    m.cotLabel = typeof sw.cotLabel === 'string' ? sw.cotLabel : '';
+    if (sw.time) m.time = sw.time;
+    if (Array.isArray(sw.recalled)) m.recalled = sw.recalled;
+    return m;
+}
+
+function appendMessageSwipe(m, swipeObj) {
+    ensureMessageSwipes(m);
+    m.swipes.push({
+        text: typeof swipeObj?.text === 'string' ? swipeObj.text : '',
+        thinking: typeof swipeObj?.thinking === 'string' ? swipeObj.thinking : '',
+        cotLabel: typeof swipeObj?.cotLabel === 'string' ? swipeObj.cotLabel : '',
+        time: swipeObj?.time || getTimeStr(),
+        recalled: Array.isArray(swipeObj?.recalled) ? swipeObj.recalled : []
+    });
+    m.activeSwipe = m.swipes.length - 1;
+    return applyActiveSwipeToMessage(m);
+}
+
+function switchMessageSwipe(m, delta) {
+    ensureMessageSwipes(m);
+    if (m.swipes.length <= 1) return m;
+    const len = m.swipes.length;
+    const nextIdx = ((m.activeSwipe + (delta || 0)) % len + len) % len;
+    m.activeSwipe = nextIdx;
+    return applyActiveSwipeToMessage(m);
+}
+
+function renumberChatHistory(history) {
+    if (!Array.isArray(history)) return [];
+    history.forEach((m, idx) => {
+        if (m && !m.isSystemNotice) {
+            m.id = `#${String(idx + 1).padStart(2, '0')}`;
+        }
+    });
+    return history;
+}
+
 function updateFloorToolbarBadge() {
     const badgeEl = document.getElementById('lbl-floor-badge');
     const btnFloor = document.getElementById('btn-floor-manager');
@@ -4660,6 +5579,63 @@ function updateFloorToolbarBadge() {
     } else {
         badgeEl.textContent = `(${stats.total}楼)`;
     }
+}
+
+let pendingForkFloorIdx = null;
+let pendingDeleteFloorIdx = null;
+let pendingEditFloorIdx = null;
+
+function openForkBranchModal(floorIdx) {
+    if (activeChatGen) {
+        showToast('正在生成中', '请先停止或等待当前回复完成', 'info');
+        return;
+    }
+    const history = getChatHistory();
+    if (floorIdx < 0 || floorIdx >= history.length) return;
+    pendingForkFloorIdx = floorIdx;
+    const floorNum = floorIdx + 1;
+    const defaultName = `${state.currentBranch}_f${floorNum}`;
+    document.getElementById('fork-floor-hint').textContent =
+        `将从当前隔间「${state.currentBranch}」的 #1 ~ #${floorNum} 楼截断复制，独立开启一条新剧情分支。`;
+    const input = document.getElementById('fork-branch-name');
+    input.value = defaultName;
+    document.getElementById('fork-copy-memories').checked = true;
+    document.getElementById('fork-branch-modal').classList.add('open');
+    setTimeout(() => { input.focus(); input.select(); }, 40);
+}
+
+function openDeleteFloorModal(floorIdx) {
+    if (activeChatGen) {
+        showToast('正在生成中', '请先停止或等待当前回复完成', 'info');
+        return;
+    }
+    const history = getChatHistory();
+    const target = history[floorIdx];
+    if (!target) return;
+    pendingDeleteFloorIdx = floorIdx;
+    const floorNum = floorIdx + 1;
+    const tailCount = history.length - floorIdx;
+    const snippet = (target.text || '').replace(/\s+/g, ' ').trim().slice(0, 36);
+    document.getElementById('delete-floor-hint').textContent =
+        `准备操作 #${floorNum} 楼${snippet ? `（「${snippet}${snippet.length >= 36 ? '…' : ''}」）` : ''}：可仅删除这一楼，或连同之后共 ${tailCount} 楼一并删除回档。`;
+    document.getElementById('delete-floor-modal').classList.add('open');
+}
+
+function openEditFloorModal(floorIdx) {
+    if (activeChatGen) {
+        showToast('正在生成中', '请先停止或等待当前回复完成', 'info');
+        return;
+    }
+    const history = getChatHistory();
+    const target = history[floorIdx];
+    if (!target) return;
+    pendingEditFloorIdx = floorIdx;
+    const floorNum = floorIdx + 1;
+    document.getElementById('edit-floor-title').textContent = `✏️ 编辑 #${floorNum} 楼内容`;
+    const ta = document.getElementById('edit-floor-textarea');
+    ta.value = target.text || '';
+    document.getElementById('edit-floor-modal').classList.add('open');
+    setTimeout(() => ta.focus(), 40);
 }
 
 function renderChatMessages(preserveScroll = false) {
@@ -4679,6 +5655,14 @@ function renderChatMessages(preserveScroll = false) {
             text: `欢迎回到「${state.currentBranch}」分支记忆隔间。\n\n• 如果你平时主力用 官方 Gemini App 聊天：直接在上方「记忆伴侣台」粘贴内容一键向量化入库，或者输入话题点「唤醒」一键复制记忆包带回官方 App。\n• 如果你打开了电脑/手机浏览器上的 gemini.google.com 官网：配合同目录的油猴脚本即可免复制一键抓对话入库！\n• 当然，你也可以直接在下方信笺输入框里和我对话（支持上传/粘贴图片、PDF、文本等附件），每次发消息前我都会自动唤醒最相关的长期记忆。`,
             recalled: []
         }];
+    }
+
+    let lastNonSystemIdx = -1;
+    for (let i = messages.length - 1; i >= 0; i--) {
+        if (messages[i] && !messages[i].isSystemNotice) {
+            lastNonSystemIdx = i;
+            break;
+        }
     }
 
     chatEl.innerHTML = '';
@@ -4782,6 +5766,19 @@ function renderChatMessages(preserveScroll = false) {
             `;
         }
 
+        let cotHtml = '';
+        if (!m.isUser && typeof m.thinking === 'string' && m.thinking.trim() && state.config.cotMode !== 'off') {
+            const cotLabel = (m.cotLabel || '思考过程').trim();
+            cotHtml = `
+                <div class="mes_cot_header" title="点击展开/收起思维链内容">
+                    <span class="mes_cot_dot"></span>
+                    <span>🧠 ${escapeHtml(cotLabel)}（${m.thinking.trim().length} 字）</span>
+                    <span class="mes_cot_arrow">▼</span>
+                </div>
+                <div class="mes_cot_content">${escapeHtml(m.thinking.trim())}</div>
+            `;
+        }
+
         let attHtml = '';
         if (Array.isArray(m.attachments) && m.attachments.length > 0) {
             const itemsHtml = m.attachments.map((att, attIdx) => {
@@ -4799,11 +5796,35 @@ function renderChatMessages(preserveScroll = false) {
             attHtml = `<div class="mes-attachments">${itemsHtml}</div>`;
         }
 
-        const actionsHtml = m.isSystemNotice
-            ? `<span style="font-size:11px;color:var(--color-text-faded);">🔒 系统导览卡片 · 不会发送给模型</span>`
-            : `<button class="mes-action-link btn-card-archive" title="将本条消息直接提炼存入当前分支记忆库">📥 存入记忆库</button>
-               <button class="mes-action-link btn-card-copy" title="复制本条消息内容">📋 复制</button>
-               <button class="mes-action-link btn-card-toggle-hide" title="隐藏此楼（不发送给 AI，随时可恢复）">🙈 隐藏</button>`;
+        let actionsHtml = '';
+        if (m.isSystemNotice) {
+            actionsHtml = `<span style="font-size:11px;color:var(--color-text-faded);">🔒 系统导览卡片 · 不会发送给模型</span>`;
+        } else {
+            const swipeHtml = (!m.isUser && Array.isArray(m.swipes) && m.swipes.length > 1)
+                ? `<span class="swipe-pager" title="切换历史重 Roll 版本">
+                       <button type="button" class="swipe-btn btn-swipe-prev" title="上一版">◀</button>
+                       <span>${(m.activeSwipe || 0) + 1}/${m.swipes.length}</span>
+                       <button type="button" class="swipe-btn btn-swipe-next" title="下一版">▶</button>
+                   </span>`
+                : '';
+            const rerollBtn = !m.isUser
+                ? `<button type="button" class="mes-action-link btn-card-reroll" title="重新生成本楼 AI 回复（保留旧版本可切换）">🎲 重Roll</button>`
+                : '';
+            const retryBtn = (m.isUser && idx === lastNonSystemIdx)
+                ? `<button type="button" class="mes-action-link btn-card-retry" style="color:var(--color-accent);font-weight:700;" title="上一轮未收到回复时点此重试（也可直接空框点发送）">🔄 重试回复</button>`
+                : '';
+            actionsHtml = `
+                ${swipeHtml}
+                ${rerollBtn}
+                ${retryBtn}
+                <button type="button" class="mes-action-link btn-card-edit" title="编辑此楼文本内容">✏️ 编辑</button>
+                <button type="button" class="mes-action-link btn-card-fork" title="从此楼截断并开启新的剧情分支">🌿 开分支</button>
+                <button type="button" class="mes-action-link btn-card-toggle-hide" title="隐藏此楼（不发送给 AI，随时可恢复）">🙈 隐藏</button>
+                <button type="button" class="mes-action-link btn-card-delete" style="color:var(--color-danger);" title="删除此楼或截断回档">🗑️ 删除</button>
+                <button type="button" class="mes-action-link btn-card-archive" title="将本条消息直接提炼存入当前分支记忆库">📥 入库</button>
+                <button type="button" class="mes-action-link btn-card-copy" title="复制本条消息内容">📋 复制</button>
+            `;
+        }
 
         const nameLeftHtml = m.isSystemNotice
             ? `<span>${escapeHtml(displayName)}</span>`
@@ -4815,6 +5836,7 @@ function renderChatMessages(preserveScroll = false) {
                 <span class="timestamp">${escapeHtml(m.time || '')}</span>
             </div>
             ${recallHtml}
+            ${cotHtml}
             ${attHtml}
             <div class="mes_text">${escapeHtml(m.text || '')}</div>
             <div class="mes-card-actions">
@@ -4843,7 +5865,46 @@ function renderChatMessages(preserveScroll = false) {
             });
         }
 
-        // 绑定单条卡片快速入库、复制与隐藏楼层
+        // 绑定思维链 (CoT) 折叠展开
+        const cotHeaderEl = mesDiv.querySelector('.mes_cot_header');
+        const cotContentEl = mesDiv.querySelector('.mes_cot_content');
+        if (cotHeaderEl && cotContentEl) {
+            cotHeaderEl.addEventListener('click', () => {
+                cotHeaderEl.classList.toggle('open');
+                cotContentEl.classList.toggle('open');
+            });
+        }
+
+        // 多版本 Swipe 切换 & 重Roll / 重试 / 编辑 / 开分支 / 删除 / 隐藏 / 入库 / 复制
+        mesDiv.querySelector('.btn-swipe-prev')?.addEventListener('click', () => {
+            if (activeChatGen) return;
+            const latest = getChatHistory();
+            if (latest[idx]) {
+                switchMessageSwipe(latest[idx], -1);
+                saveChatHistory(latest);
+                renderChatMessages(true);
+            }
+        });
+        mesDiv.querySelector('.btn-swipe-next')?.addEventListener('click', () => {
+            if (activeChatGen) return;
+            const latest = getChatHistory();
+            if (latest[idx]) {
+                switchMessageSwipe(latest[idx], 1);
+                saveChatHistory(latest);
+                renderChatMessages(true);
+            }
+        });
+        mesDiv.querySelector('.btn-card-reroll')?.addEventListener('click', () => {
+            runAiReplyGeneration({ targetAiIndex: idx });
+        });
+        mesDiv.querySelector('.btn-card-retry')?.addEventListener('click', () => {
+            const rq = (m.text || (Array.isArray(m.attachments) ? m.attachments.map(a => a.name).join(' ') : '')).trim();
+            runAiReplyGeneration({ targetAiIndex: null, recallQuery: rq });
+        });
+        mesDiv.querySelector('.btn-card-edit')?.addEventListener('click', () => openEditFloorModal(idx));
+        mesDiv.querySelector('.btn-card-fork')?.addEventListener('click', () => openForkBranchModal(idx));
+        mesDiv.querySelector('.btn-card-delete')?.addEventListener('click', () => openDeleteFloorModal(idx));
+
         mesDiv.querySelector('.btn-card-copy')?.addEventListener('click', () => {
             const copyText = m.text || (Array.isArray(m.attachments) ? m.attachments.map(a => `[${a.name}]`).join(' ') : '');
             navigator.clipboard.writeText(copyText);
@@ -4860,6 +5921,10 @@ function renderChatMessages(preserveScroll = false) {
         });
 
         mesDiv.querySelector('.btn-card-toggle-hide')?.addEventListener('click', () => {
+            if (activeChatGen) {
+                showToast('正在生成中', '请先停止或等待当前回复完成', 'info');
+                return;
+            }
             const latest = getChatHistory();
             if (latest[idx]) {
                 latest[idx].hidden = true;
@@ -5094,11 +6159,317 @@ function autoResizeUserInput() {
     el.style.overflowY = el.scrollHeight > maxH ? 'auto' : 'hidden';
 }
 
-// 网页内直接发送消息 (发消息前向量检索 Top-K -> 拼入 System Prompt -> 标准多轮 user/model(assistant) + 附件调用)
+let activeChatGen = null;
+
+function setSendButtonGenerating(isGen) {
+    const btn = document.getElementById('btn-send-msg');
+    if (!btn) return;
+    btn.classList.toggle('stopping', Boolean(isGen));
+    if (isGen) {
+        btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>停止</span>';
+        btn.title = '点击立即停止当前生成（保留已生成的内容）';
+    } else {
+        btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i><span>发送</span>';
+        btn.title = '发送消息（若上一条为你发送的且未收到回复，空框点发送可直接重试）';
+    }
+}
+
+function stopActiveChatGeneration() {
+    if (!activeChatGen) return false;
+    activeChatGen.stoppedByUser = true;
+    activeChatGen.controller.abort();
+    return true;
+}
+
+// 共享的实时回复生成 / 重 Roll / 429 重试引擎（支持流式输出、实时 CoT 折叠、推理强度与随时停止）
+async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } = {}) {
+    if (activeChatGen) {
+        showToast('正在生成中', '请先停止或等待当前回复完成', 'info');
+        return;
+    }
+    const chatCfg = getChatApiConfig();
+    if (!chatCfg.key) {
+        showToast('请先配置 API Key', '请先点击右上角 ⚙️ 配置对话接口 API Key', 'warning');
+        return;
+    }
+
+    const branchAtStart = state.currentBranch;
+    const history = getChatHistory(branchAtStart);
+    const isReroll = (targetAiIndex !== null && history[targetAiIndex] && !history[targetAiIndex].isUser && !history[targetAiIndex].isSystemNotice);
+    const contextHistory = isReroll ? history.slice(0, targetAiIndex) : history;
+
+    let effectiveRecallQuery = (recallQuery || '').trim();
+    if (!effectiveRecallQuery) {
+        const lastVisibleUser = [...contextHistory].reverse().find(m => m && !m.isSystemNotice && m.isUser && !m.hidden);
+        if (lastVisibleUser) {
+            effectiveRecallQuery = (lastVisibleUser.text || (Array.isArray(lastVisibleUser.attachments) ? lastVisibleUser.attachments.map(a => a.name).join(' ') : '')).trim();
+        }
+    }
+
+    const names = getEffectiveDisplayNames(branchAtStart);
+    const floorNum = isReroll ? (targetAiIndex + 1) : (history.length + 1);
+    const floorIdStr = `#${String(floorNum).padStart(2, '0')}`;
+    const controller = new AbortController();
+    const myGen = {
+        controller,
+        stoppedByUser: false,
+        startTs: Date.now(),
+        timerId: null
+    };
+    activeChatGen = myGen;
+    setSendButtonGenerating(true);
+
+    // 构造原地实时气泡
+    const chatEl = document.getElementById('chat');
+    const liveCard = document.createElement('div');
+    liveCard.className = 'mes';
+    liveCard.setAttribute('is_user', 'false');
+    liveCard.setAttribute('mesid', floorIdStr);
+    liveCard.innerHTML = `
+        <div class="ch_name">
+            <span class="ch-name-left"><span class="floor-badge">#${floorNum}</span><span>${escapeHtml(names.aiName)}</span></span>
+            <span class="timestamp" id="live-gen-clock">0.0s</span>
+        </div>
+        <div class="mes-live-status" id="live-gen-status">🔍 正在唤醒长期记忆...</div>
+        <div class="mes_cot_header streaming" id="live-cot-header" style="display:none;" title="点击展开/收起思维链内容">
+            <span class="mes_cot_dot"></span>
+            <span id="live-cot-title">🧠 思考中...</span>
+            <span class="mes_cot_arrow">▼</span>
+        </div>
+        <div class="mes_cot_content" id="live-cot-body"></div>
+        <div class="mes_text" id="live-gen-text"></div>
+        <div class="mes-card-actions">
+            <button type="button" class="mes-action-link" id="btn-live-stop-card" style="color:var(--color-danger);font-weight:700;">⏹️ 停止生成</button>
+        </div>
+    `;
+
+    const existingCard = isReroll ? chatEl.querySelector(`.mes[mesid="${CSS?.escape ? CSS.escape(history[targetAiIndex].id || floorIdStr) : floorIdStr}"]`) : null;
+    if (isReroll && existingCard && existingCard.parentNode === chatEl) {
+        chatEl.replaceChild(liveCard, existingCard);
+    } else {
+        chatEl.appendChild(liveCard);
+        chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    const clockEl = liveCard.querySelector('#live-gen-clock');
+    const statusEl = liveCard.querySelector('#live-gen-status');
+    const cotHeaderEl = liveCard.querySelector('#live-cot-header');
+    const cotTitleEl = liveCard.querySelector('#live-cot-title');
+    const cotBodyEl = liveCard.querySelector('#live-cot-body');
+    const textEl = liveCard.querySelector('#live-gen-text');
+
+    const liveState = {
+        phase: 'recalling',
+        thinking: '',
+        text: '',
+        cotLabel: state.config.cotMode === 'custom' ? sanitizeCotTagName(state.config.customCotTag) : '思考过程',
+        cotUserToggled: false,
+        cotAutoCollapsed: false
+    };
+
+    liveCard.querySelector('#btn-live-stop-card')?.addEventListener('click', () => stopActiveChatGeneration());
+    cotHeaderEl?.addEventListener('click', () => {
+        liveState.cotUserToggled = true;
+        cotHeaderEl.classList.toggle('open');
+        cotBodyEl.classList.toggle('open');
+    });
+
+    const refreshLiveStatus = () => {
+        const elapsed = ((Date.now() - myGen.startTs) / 1000).toFixed(1);
+        if (clockEl) clockEl.textContent = `${elapsed}s`;
+        if (!statusEl) return;
+        if (liveState.phase === 'recalling') {
+            statusEl.textContent = `🔍 正在唤醒长期记忆 (${elapsed}s)...`;
+        } else if (liveState.phase === 'waiting') {
+            statusEl.textContent = `⏳ 等待 ${names.aiName} 响应 (${elapsed}s)...`;
+        } else if (liveState.phase === 'thinking') {
+            statusEl.textContent = `🧠 ${liveState.cotLabel} · 已思考 ${liveState.thinking.length} 字 (${elapsed}s)`;
+        } else if (liveState.phase === 'answering') {
+            statusEl.textContent = `✍️ 正在输出 · ${liveState.text.length} 字 (${elapsed}s)`;
+        }
+    };
+    myGen.timerId = setInterval(refreshLiveStatus, 200);
+    refreshLiveStatus();
+
+    const filterTag = document.getElementById('chat-tag-filter').value;
+    let recalled = [];
+    try {
+        // 1. 向量检索 Top-K 记忆
+        recalled = effectiveRecallQuery
+            ? await retrieveTopKMemories(effectiveRecallQuery, filterTag, state.config.topK)
+            : [];
+        if (myGen.stoppedByUser || controller.signal.aborted) {
+            throw Object.assign(new Error('生成已中止'), { name: 'AbortError' });
+        }
+
+        // 2. 拼接 System Prompt + 构建标准多轮历史
+        liveState.phase = 'waiting';
+        refreshLiveStatus();
+
+        const sysInstruction = [
+            getEffectivePersona(branchAtStart),
+            getCustomCotInstruction(),
+            formatRecalledMemoriesBlock(recalled)
+        ].filter(Boolean).join('\n\n');
+
+        const recentTurns = selectContextMessages(contextHistory, state.config.contextTurns)
+            .map(m => ({
+                role: m.isUser ? 'user' : 'assistant',
+                text: m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : ''),
+                attachments: Array.isArray(m.attachments) ? m.attachments : []
+            }));
+
+        const wantShowCot = (state.config.cotMode !== 'off');
+        const resultObj = await callGeminiChatMessages(recentTurns, sysInstruction, {
+            stream: state.config.streamingEnabled !== false,
+            signal: controller.signal,
+            thinkingLevel: state.config.thinkingLevel || 'default',
+            cotMode: state.config.cotMode || 'native',
+            customCotTag: state.config.customCotTag || 'thinking',
+            rawResult: true,
+            onUpdate: (prog) => {
+                if (state.currentBranch !== branchAtStart) return;
+                const nearBottom = (chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight) < 140;
+                liveState.thinking = prog.thinking || '';
+                liveState.text = prog.text || '';
+                if (prog.cotLabel) liveState.cotLabel = prog.cotLabel;
+                liveState.phase = prog.phase || (liveState.text ? 'answering' : (liveState.thinking ? 'thinking' : 'waiting'));
+
+                if (wantShowCot && liveState.thinking.trim()) {
+                    cotHeaderEl.style.display = 'inline-flex';
+                    cotTitleEl.textContent = `🧠 ${liveState.cotLabel}（${liveState.thinking.trim().length} 字）`;
+                    cotBodyEl.textContent = liveState.thinking;
+                    if (!liveState.cotUserToggled && !liveState.text) {
+                        cotHeaderEl.classList.add('open');
+                        cotBodyEl.classList.add('open');
+                    } else if (liveState.text && !liveState.cotUserToggled && !liveState.cotAutoCollapsed) {
+                        liveState.cotAutoCollapsed = true;
+                        cotHeaderEl.classList.remove('open');
+                        cotBodyEl.classList.remove('open');
+                    }
+                    cotBodyEl.scrollTop = cotBodyEl.scrollHeight;
+                }
+                textEl.textContent = liveState.text;
+                refreshLiveStatus();
+                if (nearBottom) chatEl.scrollTop = chatEl.scrollHeight;
+            }
+        });
+
+        liveState.thinking = resultObj.thinking || liveState.thinking;
+        liveState.text = resultObj.text || liveState.text;
+        liveState.cotLabel = resultObj.cotLabel || liveState.cotLabel;
+
+        const latestHistory = getChatHistory(branchAtStart);
+        const commitTime = getTimeStr();
+        const commitText = liveState.text || (liveState.thinking ? '（仅输出了思维过程，未返回正文内容）' : '（模型返回为空）');
+
+        if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
+            appendMessageSwipe(latestHistory[targetAiIndex], {
+                text: commitText,
+                thinking: liveState.thinking,
+                cotLabel: liveState.cotLabel,
+                time: commitTime,
+                recalled
+            });
+        } else {
+            const botMsg = {
+                id: `#${String(latestHistory.length + 1).padStart(2, '0')}`,
+                isUser: false,
+                name: names.aiName,
+                time: commitTime,
+                text: commitText,
+                thinking: liveState.thinking,
+                cotLabel: liveState.cotLabel,
+                recalled
+            };
+            ensureMessageSwipes(botMsg);
+            latestHistory.push(botMsg);
+        }
+        saveChatHistory(latestHistory, branchAtStart, true);
+        if (state.currentBranch === branchAtStart) {
+            renderChatMessages(isReroll);
+        }
+
+        if (!isReroll) {
+            state.turnCounter += 1;
+            if (state.config.autoArchiveEnabled && state.turnCounter >= state.config.autoTurns) {
+                state.turnCounter = 0;
+                triggerRoundMemoryExtraction(true);
+            }
+        }
+    } catch (err) {
+        const isAbort = myGen.stoppedByUser || err?.name === 'AbortError';
+        if (isAbort && (liveState.text.trim() || liveState.thinking.trim())) {
+            const latestHistory = getChatHistory(branchAtStart);
+            const commitTime = getTimeStr();
+            const partialText = liveState.text.trim()
+                ? liveState.text.trim()
+                : '（已手动停止生成，以上为思维过程）';
+            if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
+                appendMessageSwipe(latestHistory[targetAiIndex], {
+                    text: partialText,
+                    thinking: liveState.thinking.trim(),
+                    cotLabel: liveState.cotLabel,
+                    time: commitTime,
+                    recalled
+                });
+            } else {
+                const botMsg = {
+                    id: `#${String(latestHistory.length + 1).padStart(2, '0')}`,
+                    isUser: false,
+                    name: names.aiName,
+                    time: commitTime,
+                    text: partialText,
+                    thinking: liveState.thinking.trim(),
+                    cotLabel: liveState.cotLabel,
+                    recalled
+                };
+                ensureMessageSwipes(botMsg);
+                latestHistory.push(botMsg);
+            }
+            saveChatHistory(latestHistory, branchAtStart, true);
+            if (state.currentBranch === branchAtStart) renderChatMessages(isReroll);
+            showToast('已停止生成', '已保留截至目前输出的内容', 'info');
+        } else if (isAbort) {
+            if (state.currentBranch === branchAtStart) renderChatMessages(isReroll);
+            showToast('已取消生成', '未保留空占位气泡', 'info');
+        } else {
+            console.error(err);
+            if (state.currentBranch === branchAtStart) renderChatMessages(isReroll);
+            showToast(
+                isReroll ? '重 Roll 失败' : '发送失败',
+                `${err.message}（若上一条为你发的消息，直接空框点发送或点「🔄 重试回复」即可重发）`,
+                'error',
+                5000
+            );
+        }
+    } finally {
+        clearInterval(myGen.timerId);
+        if (activeChatGen === myGen) {
+            activeChatGen = null;
+            setSendButtonGenerating(false);
+        }
+    }
+}
+
+// 网页内直接发送消息 (生成中点「停止」中止；空框点发送可重试上一条未获回复的 User 消息)
 async function handleSendChatMessage() {
+    if (activeChatGen) {
+        stopActiveChatGeneration();
+        return;
+    }
     const inputEl = document.getElementById('user-input');
     const text = inputEl.value.trim();
-    if (!text && state.pendingAttachments.length === 0) return;
+
+    if (!text && state.pendingAttachments.length === 0) {
+        const history = getChatHistory();
+        const lastNonSys = [...history].reverse().find(m => m && !m.isSystemNotice);
+        if (lastNonSys && lastNonSys.isUser && !lastNonSys.hidden) {
+            const rq = (lastNonSys.text || (Array.isArray(lastNonSys.attachments) ? lastNonSys.attachments.map(a => a.name).join(' ') : '')).trim();
+            await runAiReplyGeneration({ targetAiIndex: null, recallQuery: rq });
+        }
+        return;
+    }
 
     const chatCfg = getChatApiConfig();
     if (!chatCfg.key) {
@@ -5114,7 +6485,6 @@ async function handleSendChatMessage() {
         return;
     }
 
-    const filterTag = document.getElementById('chat-tag-filter').value;
     const attachmentsToSend = [...state.pendingAttachments];
     state.pendingAttachments = [];
     renderPendingAttachments();
@@ -5136,50 +6506,8 @@ async function handleSendChatMessage() {
     saveChatHistory(history);
     renderChatMessages();
 
-    showLoading('RECALLING MEMORY', `正在检索向量记忆库并呼叫 ${names.aiName}...`);
-    try {
-        // 1. 先调 Embedding 计算余弦相似度召回 Top-K（以文字或附件名做检索词）
-        const recallQuery = text || attachmentsToSend.map(a => a.name).join(' ').trim();
-        const recalled = recallQuery ? await retrieveTopKMemories(recallQuery, filterTag, state.config.topK) : [];
-
-        // 2. 拼接 System Prompt (全局+隔间 AI/User 设定 + 精简版 Top-K 记忆) + 构建标准多轮历史
-        const memoryBlock = formatRecalledMemoriesBlock(recalled);
-        const effPersona = getEffectivePersona();
-        const sysInstruction = [effPersona, memoryBlock].filter(Boolean).join('\n\n');
-
-        const recentTurns = selectContextMessages(history, state.config.contextTurns)
-            .map(m => ({
-                role: m.isUser ? 'user' : 'assistant',
-                text: m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : ''),
-                attachments: Array.isArray(m.attachments) ? m.attachments : []
-            }));
-
-        const replyText = await callGeminiChatMessages(recentTurns, sysInstruction);
-
-        const botMsgId = `#${String(history.length + 1).padStart(2, '0')}`;
-        history.push({
-            id: botMsgId,
-            isUser: false,
-            name: names.aiName,
-            time: getTimeStr(),
-            text: replyText,
-            recalled: recalled
-        });
-        saveChatHistory(history);
-        renderChatMessages();
-
-        // 3. 检查是否开启「每 N 轮自动后台总结」
-        state.turnCounter += 1;
-        if (state.config.autoArchiveEnabled && state.turnCounter >= state.config.autoTurns) {
-            state.turnCounter = 0;
-            triggerRoundMemoryExtraction(true);
-        }
-    } catch (err) {
-        console.error(err);
-        showToast('发送失败', err.message, 'error');
-    } finally {
-        hideLoading();
-    }
+    const recallQuery = text || attachmentsToSend.map(a => a.name).join(' ').trim();
+    await runAiReplyGeneration({ targetAiIndex: null, recallQuery });
 }
 
 // 提取当前回合/近期对话记忆入库
@@ -5376,9 +6704,11 @@ function bindEvents() {
                     delete state.branchCache[bName];
 
                     // 迁移本地聊天历史
+                    let migratedChat = [];
                     try {
                         const allChat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT_HISTORY) || '{}');
                         if (allChat[bName]) {
+                            migratedChat = allChat[bName];
                             allChat[newName] = allChat[bName];
                             delete allChat[bName];
                             localStorage.setItem(STORAGE_KEYS.CHAT_HISTORY, JSON.stringify(allChat));
@@ -5405,6 +6735,12 @@ function bindEvents() {
                         const newSha = await githubPutFile(`branches/${newName}.json`, state.branchCache[newName].slices, null, `Rename branch ${bName} to ${newName}`);
                         state.branchCache[newName].sha = newSha;
                         await githubDeleteFile(`branches/${bName}.json`, oldData.sha, `Delete old branch ${bName}`);
+                        if (Array.isArray(migratedChat) && migratedChat.length > 0) {
+                            const newChatSha = await githubPutFile(`chats/${newName}.json`, sanitizeChatHistoryForCloud(migratedChat), null, `Rename chat ${bName} to ${newName}`);
+                            state.chatShaCache[newName] = newChatSha;
+                        }
+                        await githubDeleteFile(`chats/${bName}.json`, state.chatShaCache[bName] || null, `Delete old chat ${bName}`).catch(() => {});
+                        delete state.chatShaCache[bName];
                     }
                     await saveGlobalProfileListToGithub(`Rename branch ${bName} to ${newName}`);
                     renderBranchManagerList();
@@ -5441,8 +6777,17 @@ function bindEvents() {
                     if (state.currentBranch === bName) {
                         state.currentBranch = state.globalProfile.branchList[0];
                     }
+                    try {
+                        const allChat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT_HISTORY) || '{}');
+                        if (allChat[bName] !== undefined) {
+                            delete allChat[bName];
+                            localStorage.setItem(STORAGE_KEYS.CHAT_HISTORY, JSON.stringify(allChat));
+                        }
+                    } catch (e) {}
                     if (isGithubConfigured()) {
                         await githubDeleteFile(`branches/${bName}.json`, oldSha, `Delete branch ${bName}`).catch(() => {});
+                        await githubDeleteFile(`chats/${bName}.json`, state.chatShaCache[bName] || null, `Delete chat ${bName}`).catch(() => {});
+                        delete state.chatShaCache[bName];
                     }
                     await saveGlobalProfileListToGithub(`Delete branch ${bName}`);
                     await loadBranchFromGithub(state.currentBranch, false);
@@ -6660,14 +8005,30 @@ function bindEvents() {
         loadDraftEmbedForm(activeEmbedProv);
     });
 
-    document.getElementById('btn-open-settings').addEventListener('click', () => {
+    function toggleCustomCotBox() {
+        const mode = document.getElementById('cfg-cot-mode')?.value || 'native';
+        const box = document.getElementById('cfg-custom-cot-box');
+        if (box) box.style.display = mode === 'custom' ? 'block' : 'none';
+    }
+    document.getElementById('cfg-cot-mode')?.addEventListener('change', toggleCustomCotBox);
+
+    function applyConfigToSettingsModal(preserveTypedKeys = false) {
         ensureProviderProfiles(state.config);
+        const oldDraftChat = draftChatProfiles || {};
+        const oldDraftEmbed = draftEmbedProfiles || {};
         draftChatProfiles = JSON.parse(JSON.stringify(state.config.chatProfiles));
         draftEmbedProfiles = JSON.parse(JSON.stringify(state.config.embedProfiles));
 
+        if (preserveTypedKeys) {
+            for (const p of ['gemini', 'siliconflow', 'openai']) {
+                if (oldDraftChat[p]?.key && !draftChatProfiles[p].key) draftChatProfiles[p].key = oldDraftChat[p].key;
+                if (oldDraftEmbed[p]?.key && !draftEmbedProfiles[p].key) draftEmbedProfiles[p].key = oldDraftEmbed[p].key;
+            }
+        }
+
         activeChatProv = normalizeProvider(state.config.apiProvider);
         draftChatProfiles[activeChatProv] = {
-            key: state.config.geminiKey || draftChatProfiles[activeChatProv].key || '',
+            key: (preserveTypedKeys ? oldDraftChat[activeChatProv]?.key : '') || state.config.geminiKey || draftChatProfiles[activeChatProv].key || '',
             base: state.config.geminiBase || draftChatProfiles[activeChatProv].base || PROVIDER_DEFAULTS[activeChatProv].base,
             model: state.config.chatModel || draftChatProfiles[activeChatProv].model || PROVIDER_DEFAULTS[activeChatProv].chatModel
         };
@@ -6676,7 +8037,7 @@ function bindEvents() {
         if (activeEmbedProv !== 'same') {
             const epKey = normalizeProvider(activeEmbedProv);
             draftEmbedProfiles[epKey] = {
-                key: state.config.embedKey || draftEmbedProfiles[epKey].key || '',
+                key: (preserveTypedKeys ? oldDraftEmbed[epKey]?.key : '') || state.config.embedKey || draftEmbedProfiles[epKey].key || '',
                 base: state.config.embedBase || draftEmbedProfiles[epKey].base || PROVIDER_DEFAULTS[epKey].base,
                 model: state.config.embedModel || draftEmbedProfiles[epKey].model || PROVIDER_DEFAULTS[epKey].embedModel,
                 rerankModel: state.config.rerankModel || draftEmbedProfiles[epKey].rerankModel || PROVIDER_DEFAULTS[epKey].rerankModel
@@ -6686,7 +8047,6 @@ function bindEvents() {
             draftEmbedProfiles[activeChatProv].rerankModel = state.config.rerankModel || draftEmbedProfiles[activeChatProv].rerankModel;
         }
 
-        resetSecretInputsVisibility();
         document.getElementById('cfg-api-provider').value = activeChatProv;
         loadDraftChatForm(activeChatProv);
 
@@ -6701,23 +8061,32 @@ function bindEvents() {
         document.getElementById('cfg-context-turns').value = state.config.contextTurns ?? 6;
         document.getElementById('cfg-auto-hide-archive').checked = Boolean(state.config.autoHideAfterArchive);
         document.getElementById('cfg-auto-hide-keep').value = state.config.autoHideKeepFloors ?? 4;
+        document.getElementById('cfg-streaming-enabled').checked = state.config.streamingEnabled !== false;
+        document.getElementById('cfg-thinking-level').value = state.config.thinkingLevel || 'default';
+        document.getElementById('cfg-cot-mode').value = state.config.cotMode || 'native';
+        document.getElementById('cfg-custom-cot-tag').value = state.config.customCotTag || 'thinking';
+        document.getElementById('cfg-custom-cot-prompt').value = state.config.customCotPrompt || '';
+        toggleCustomCotBox();
         document.getElementById('cfg-github-pat').value = state.config.githubPat;
         document.getElementById('cfg-github-repo').value = state.config.githubRepo;
-        const fillSettingsPersonaInputs = () => {
-            const curB = state.currentBranch;
-            const bs = getBranchSetting(curB);
-            document.getElementById('cfg-global-ai-name').value = state.globalProfile.aiName || '';
-            document.getElementById('cfg-global-user-name').value = state.globalProfile.userName || '';
-            document.getElementById('cfg-global-profile').value = state.globalProfile.persona || '';
-            document.getElementById('cfg-global-user-persona').value = state.globalProfile.userPersona || '';
-            document.getElementById('cfg-cur-branch-name').textContent = curB;
-            document.getElementById('cfg-branch-ignore-global').checked = Boolean(bs.ignoreGlobal);
-            document.getElementById('cfg-branch-ai-name').value = bs.aiName || '';
-            document.getElementById('cfg-branch-user-name').value = bs.userName || '';
-            document.getElementById('cfg-branch-persona').value = (state.globalProfile.branchPersonas && state.globalProfile.branchPersonas[curB]) || '';
-            document.getElementById('cfg-branch-user-persona').value = (state.globalProfile.branchUserPersonas && state.globalProfile.branchUserPersonas[curB]) || '';
-        };
-        fillSettingsPersonaInputs();
+
+        const curB = state.currentBranch;
+        const bs = getBranchSetting(curB);
+        document.getElementById('cfg-global-ai-name').value = state.globalProfile.aiName || '';
+        document.getElementById('cfg-global-user-name').value = state.globalProfile.userName || '';
+        document.getElementById('cfg-global-profile').value = state.globalProfile.persona || '';
+        document.getElementById('cfg-global-user-persona').value = state.globalProfile.userPersona || '';
+        document.getElementById('cfg-cur-branch-name').textContent = curB;
+        document.getElementById('cfg-branch-ignore-global').checked = Boolean(bs.ignoreGlobal);
+        document.getElementById('cfg-branch-ai-name').value = bs.aiName || '';
+        document.getElementById('cfg-branch-user-name').value = bs.userName || '';
+        document.getElementById('cfg-branch-persona').value = (state.globalProfile.branchPersonas && state.globalProfile.branchPersonas[curB]) || '';
+        document.getElementById('cfg-branch-user-persona').value = (state.globalProfile.branchUserPersonas && state.globalProfile.branchUserPersonas[curB]) || '';
+    }
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+        resetSecretInputsVisibility();
+        applyConfigToSettingsModal(false);
         settingsModal.classList.add('open');
     });
 
@@ -6737,23 +8106,22 @@ function bindEvents() {
             showToast('参数不完整', '请先填写 GitHub PAT 与 Owner/Repo', 'warning');
             return;
         }
-        showLoading('CONNECTING GITHUB', '正在验证仓库权限并同步云端隔间目录...');
+        const curFormChatProv = normalizeProvider(document.getElementById('cfg-api-provider').value);
+        const curFormEmbedProv = document.getElementById('cfg-embed-provider').value || 'same';
+        saveDraftChatForm(curFormChatProv);
+        if (curFormEmbedProv !== 'same') saveDraftEmbedForm(curFormEmbedProv);
+        showLoading('CONNECTING GITHUB', '正在验证仓库权限并同步云端配置、隔间与历史对话...');
         try {
-            await syncGlobalProfileFromGithub();
-            const curB = state.currentBranch;
-            const bs = getBranchSetting(curB);
-            document.getElementById('cfg-global-ai-name').value = state.globalProfile.aiName || '';
-            document.getElementById('cfg-global-user-name').value = state.globalProfile.userName || '';
-            document.getElementById('cfg-global-profile').value = state.globalProfile.persona || '';
-            document.getElementById('cfg-global-user-persona').value = state.globalProfile.userPersona || '';
-            document.getElementById('cfg-cur-branch-name').textContent = curB;
-            document.getElementById('cfg-branch-ignore-global').checked = Boolean(bs.ignoreGlobal);
-            document.getElementById('cfg-branch-ai-name').value = bs.aiName || '';
-            document.getElementById('cfg-branch-user-name').value = bs.userName || '';
-            document.getElementById('cfg-branch-persona').value = (state.globalProfile.branchPersonas && state.globalProfile.branchPersonas[curB]) || '';
-            document.getElementById('cfg-branch-user-persona').value = (state.globalProfile.branchUserPersonas && state.globalProfile.branchUserPersonas[curB]) || '';
+            const syncRes = await syncGlobalProfileFromGithub({ applyRemoteConfig: true });
+            applyConfigToSettingsModal(true);
             await loadBranchFromGithub(state.currentBranch, false);
-            showToast('GitHub 连接成功', `已同步 ${state.globalProfile.branchList.length} 个云端隔间`, 'success');
+            showToast(
+                'GitHub 连接成功',
+                syncRes?.hadRemoteConfig
+                    ? `已拉取云端设置、${state.globalProfile.branchList.length} 个隔间与历史对话（本地 Key 已保留）`
+                    : `已同步 ${state.globalProfile.branchList.length} 个云端隔间与历史对话`,
+                'success'
+            );
         } catch (err) {
             showToast('连接失败', err.message, 'error');
         } finally {
@@ -6797,41 +8165,50 @@ function bindEvents() {
             };
         }
 
-        state.config.apiProvider = provider;
-        state.config.chatProfiles = JSON.parse(JSON.stringify(draftChatProfiles));
-        state.config.geminiKey = draftChatProfiles[provider].key;
-        state.config.geminiBase = draftChatProfiles[provider].base || PROVIDER_DEFAULTS[provider].base;
-        state.config.chatModel = draftChatProfiles[provider].model || PROVIDER_DEFAULTS[provider].chatModel;
+        const applyFormNonKeySettingsToConfig = () => {
+            state.config.apiProvider = provider;
+            state.config.chatProfiles = JSON.parse(JSON.stringify(draftChatProfiles));
+            state.config.geminiKey = draftChatProfiles[provider].key;
+            state.config.geminiBase = draftChatProfiles[provider].base || PROVIDER_DEFAULTS[provider].base;
+            state.config.chatModel = draftChatProfiles[provider].model || PROVIDER_DEFAULTS[provider].chatModel;
 
-        state.config.embedProvider = embedProvider;
-        state.config.embedProfiles = JSON.parse(JSON.stringify(draftEmbedProfiles));
-        if (embedProvider !== 'same') {
-            state.config.embedKey = draftEmbedProfiles[effectiveEmbedProv].key;
-            state.config.embedBase = draftEmbedProfiles[effectiveEmbedProv].base || PROVIDER_DEFAULTS[effectiveEmbedProv].base;
-            state.config.embedModel = draftEmbedProfiles[effectiveEmbedProv].model || PROVIDER_DEFAULTS[effectiveEmbedProv].embedModel;
-            state.config.rerankModel = draftEmbedProfiles[effectiveEmbedProv].rerankModel || PROVIDER_DEFAULTS[effectiveEmbedProv].rerankModel;
-        } else {
-            state.config.embedKey = '';
-            state.config.embedBase = PROVIDER_DEFAULTS[provider].base;
-            state.config.embedModel = draftEmbedProfiles[provider].model || PROVIDER_DEFAULTS[provider].embedModel;
-            state.config.rerankModel = draftEmbedProfiles[provider].rerankModel || PROVIDER_DEFAULTS[provider].rerankModel;
-        }
+            state.config.embedProvider = embedProvider;
+            state.config.embedProfiles = JSON.parse(JSON.stringify(draftEmbedProfiles));
+            if (embedProvider !== 'same') {
+                state.config.embedKey = draftEmbedProfiles[effectiveEmbedProv].key;
+                state.config.embedBase = draftEmbedProfiles[effectiveEmbedProv].base || PROVIDER_DEFAULTS[effectiveEmbedProv].base;
+                state.config.embedModel = draftEmbedProfiles[effectiveEmbedProv].model || PROVIDER_DEFAULTS[effectiveEmbedProv].embedModel;
+                state.config.rerankModel = draftEmbedProfiles[effectiveEmbedProv].rerankModel || PROVIDER_DEFAULTS[effectiveEmbedProv].rerankModel;
+            } else {
+                state.config.embedKey = '';
+                state.config.embedBase = PROVIDER_DEFAULTS[provider].base;
+                state.config.embedModel = draftEmbedProfiles[provider].model || PROVIDER_DEFAULTS[provider].embedModel;
+                state.config.rerankModel = draftEmbedProfiles[provider].rerankModel || PROVIDER_DEFAULTS[provider].rerankModel;
+            }
 
-        state.config.rerankEnabled = document.getElementById('cfg-rerank-enabled').checked;
-        state.config.rerankModel = state.config.rerankModel || 'BAAI/bge-reranker-v2-m3';
-        state.config.topK = Math.max(1, parseInt(document.getElementById('cfg-top-k').value, 10) || 5);
-        const parsedMinScore = parseFloat(document.getElementById('cfg-min-score').value);
-        state.config.minScore = Number.isFinite(parsedMinScore) ? Math.min(0.95, Math.max(0, parsedMinScore)) : 0.38;
-        state.config.autoTurns = Math.max(2, parseInt(document.getElementById('cfg-auto-turns').value, 10) || 5);
-        const rawCtxTurns = parseInt(document.getElementById('cfg-context-turns').value, 10);
-        state.config.contextTurns = (Number.isFinite(rawCtxTurns) && rawCtxTurns >= 0) ? Math.min(200, rawCtxTurns) : 6;
-        state.config.autoHideAfterArchive = document.getElementById('cfg-auto-hide-archive').checked;
-        const rawAutoKeep = parseInt(document.getElementById('cfg-auto-hide-keep').value, 10);
-        state.config.autoHideKeepFloors = (Number.isFinite(rawAutoKeep) && rawAutoKeep >= 0) ? Math.min(100, rawAutoKeep) : 4;
+            state.config.rerankEnabled = document.getElementById('cfg-rerank-enabled').checked;
+            state.config.rerankModel = state.config.rerankModel || 'BAAI/bge-reranker-v2-m3';
+            state.config.topK = Math.max(1, parseInt(document.getElementById('cfg-top-k').value, 10) || 5);
+            const parsedMinScore = parseFloat(document.getElementById('cfg-min-score').value);
+            state.config.minScore = Number.isFinite(parsedMinScore) ? Math.min(0.95, Math.max(0, parsedMinScore)) : 0.38;
+            state.config.autoTurns = Math.max(2, parseInt(document.getElementById('cfg-auto-turns').value, 10) || 5);
+            const rawCtxTurns = parseInt(document.getElementById('cfg-context-turns').value, 10);
+            state.config.contextTurns = (Number.isFinite(rawCtxTurns) && rawCtxTurns >= 0) ? Math.min(200, rawCtxTurns) : 6;
+            state.config.autoHideAfterArchive = document.getElementById('cfg-auto-hide-archive').checked;
+            const rawAutoKeep = parseInt(document.getElementById('cfg-auto-hide-keep').value, 10);
+            state.config.autoHideKeepFloors = (Number.isFinite(rawAutoKeep) && rawAutoKeep >= 0) ? Math.min(100, rawAutoKeep) : 4;
+            state.config.streamingEnabled = document.getElementById('cfg-streaming-enabled').checked;
+            state.config.thinkingLevel = document.getElementById('cfg-thinking-level').value || 'default';
+            state.config.cotMode = document.getElementById('cfg-cot-mode').value || 'native';
+            state.config.customCotTag = sanitizeCotTagName(document.getElementById('cfg-custom-cot-tag').value);
+            state.config.customCotPrompt = document.getElementById('cfg-custom-cot-prompt').value.trim();
+        };
+
         state.config.githubPat = document.getElementById('cfg-github-pat').value.trim();
         state.config.githubRepo = document.getElementById('cfg-github-repo').value.trim();
 
         if (!isGithubConfigured()) {
+            applyFormNonKeySettingsToConfig();
             state.globalProfile.persona = inputPersona;
             state.globalProfile.userPersona = inputUserPersona;
             state.globalProfile.aiName = inputAiName;
@@ -6850,12 +8227,39 @@ function bindEvents() {
             return;
         }
 
+        // 先保存本端填写的 API Key，确保即使拉取云端 syncedConfig 也绝不丢本地密钥
+        ensureProviderProfiles(state.config);
+        for (const p of ['gemini', 'siliconflow', 'openai']) {
+            if (draftChatProfiles[p]?.key) state.config.chatProfiles[p].key = draftChatProfiles[p].key;
+            if (draftEmbedProfiles[p]?.key) state.config.embedProfiles[p].key = draftEmbedProfiles[p].key;
+        }
+        state.config.geminiKey = draftChatProfiles[provider]?.key || '';
+        state.config.embedKey = embedProvider !== 'same' ? (draftEmbedProfiles[effectiveEmbedProv]?.key || '') : '';
+        if (wasAlreadySynced) {
+            applyFormNonKeySettingsToConfig();
+        }
         saveLocalState();
         closeSettings();
-        showLoading('SYNCING PROFILE', '正在从 GitHub 拉取并同步最新隔间与配置...');
+        showLoading('SYNCING PROFILE', '正在从 GitHub 拉取并同步最新配置、隔间与历史对话...');
         try {
-            // 先从 GitHub 拉取云端已有隔间列表、标签与人设，绝不用新设备的默认隔间覆盖云端
-            await syncGlobalProfileFromGithub();
+            // 未曾同步过的新设备：允许同步拉取云端 syncedConfig；已连设备修改后保存：只拉取 SHA 与分支列表而不覆盖刚修改的表单
+            const syncRes = await syncGlobalProfileFromGithub({ applyRemoteConfig: !wasAlreadySynced });
+            const pulledRemoteOnFreshDevice = !wasAlreadySynced && syncRes?.hadRemoteConfig;
+
+            if (pulledRemoteOnFreshDevice) {
+                // 云端已有配置，保留本地填写的 API Key 并对齐当前 active provider 的 key 引用
+                const pulledChatProv = normalizeProvider(state.config.apiProvider);
+                state.config.geminiKey = state.config.chatProfiles[pulledChatProv]?.key || state.config.geminiKey || '';
+                if (state.config.embedProvider !== 'same') {
+                    const pulledEp = normalizeProvider(state.config.embedProvider);
+                    state.config.embedKey = state.config.embedProfiles[pulledEp]?.key || state.config.embedKey || '';
+                } else {
+                    state.config.embedKey = '';
+                }
+            } else if (!wasAlreadySynced) {
+                // 云端尚无 syncedConfig，用当前表单设定作为初始云端配置
+                applyFormNonKeySettingsToConfig();
+            }
 
             const targetBranch = state.globalProfile.branchList.includes(curBranchAtSave) ? curBranchAtSave : state.currentBranch;
             const shouldPushField = (inputVal, remoteVal, prevVal) =>
@@ -6876,8 +8280,11 @@ function bindEvents() {
             const pushBranchIgnore = Boolean(inputBranchIgnoreGlobal && !remoteBs.ignoreGlobal)
                 || (wasAlreadySynced && inputBranchIgnoreGlobal !== prevBs.ignoreGlobal);
 
-            if (pushPersona || pushUserPersona || pushAiName || pushUserName
-                || pushBranchPersona || pushBranchUserPersona || pushBranchAiName || pushBranchUserName || pushBranchIgnore) {
+            const shouldPushGlobalFile = wasAlreadySynced || !pulledRemoteOnFreshDevice
+                || pushPersona || pushUserPersona || pushAiName || pushUserName
+                || pushBranchPersona || pushBranchUserPersona || pushBranchAiName || pushBranchUserName || pushBranchIgnore;
+
+            if (shouldPushGlobalFile) {
                 if (pushPersona) state.globalProfile.persona = inputPersona;
                 if (pushUserPersona) state.globalProfile.userPersona = inputUserPersona;
                 if (pushAiName) state.globalProfile.aiName = inputAiName;
@@ -6896,7 +8303,13 @@ function bindEvents() {
 
             await loadBranchFromGithub(state.currentBranch, false);
             renderAllUI();
-            showToast('配置已保存并同步', `已同步云端隔间 (${state.globalProfile.branchList.length} 个隔间)`, 'success');
+            showToast(
+                pulledRemoteOnFreshDevice ? '已拉取云端配置与历史对话' : '配置已保存并同步',
+                pulledRemoteOnFreshDevice
+                    ? `已自动还原云端设置与对话（${state.globalProfile.branchList.length} 个隔间），本地 Key 已保留`
+                    : `已同步云端设置与隔间 (${state.globalProfile.branchList.length} 个隔间)`,
+                'success'
+            );
         } catch (e) {
             renderAllUI();
             showToast('本地已保存', `GitHub 同步提示: ${e.message}`, 'warning');
@@ -6944,6 +8357,7 @@ function bindEvents() {
     document.getElementById('chk-auto-archive').addEventListener('change', e => {
         state.config.autoArchiveEnabled = e.target.checked;
         saveLocalState();
+        scheduleGlobalProfileSync('Toggle auto-archive');
         showToast(
             e.target.checked ? '已开启自动总结入库' : '已关闭自动总结入库',
             e.target.checked ? `每满 ${state.config.autoTurns} 轮对话将自动提炼摘要存入 GitHub` : '你可以随时手动点击提取记忆',
@@ -6988,6 +8402,9 @@ function bindEvents() {
         document.getElementById('fm-auto-hide-archive').checked = Boolean(state.config.autoHideAfterArchive);
         document.getElementById('fm-auto-hide-keep').value = state.config.autoHideKeepFloors ?? 4;
         document.getElementById('fm-collapse-hidden-bars').checked = Boolean(state.config.collapseHiddenBars);
+        document.getElementById('fm-streaming-enabled').checked = state.config.streamingEnabled !== false;
+        document.getElementById('fm-thinking-level').value = state.config.thinkingLevel || 'default';
+        document.getElementById('fm-cot-mode').value = state.config.cotMode || 'native';
         refreshFloorModalStats();
         floorModal.classList.add('open');
     };
@@ -7006,6 +8423,7 @@ function bindEvents() {
         const cfgInput = document.getElementById('cfg-context-turns');
         if (cfgInput) cfgInput.value = state.config.contextTurns;
         saveLocalState();
+        scheduleGlobalProfileSync('Update contextTurns');
     };
     document.getElementById('fm-context-turns').addEventListener('change', syncFmContextTurns);
     document.getElementById('fm-context-turns').addEventListener('input', syncFmContextTurns);
@@ -7015,6 +8433,7 @@ function bindEvents() {
         const cfgChk = document.getElementById('cfg-auto-hide-archive');
         if (cfgChk) cfgChk.checked = state.config.autoHideAfterArchive;
         saveLocalState();
+        scheduleGlobalProfileSync('Update autoHideAfterArchive');
     });
     const syncFmAutoKeep = () => {
         const raw = parseInt(document.getElementById('fm-auto-hide-keep').value, 10);
@@ -7023,6 +8442,7 @@ function bindEvents() {
         const cfgInput = document.getElementById('cfg-auto-hide-keep');
         if (cfgInput) cfgInput.value = state.config.autoHideKeepFloors;
         saveLocalState();
+        scheduleGlobalProfileSync('Update autoHideKeepFloors');
     };
     document.getElementById('fm-auto-hide-keep').addEventListener('change', syncFmAutoKeep);
     document.getElementById('fm-auto-hide-keep').addEventListener('input', syncFmAutoKeep);
@@ -7030,7 +8450,175 @@ function bindEvents() {
     document.getElementById('fm-collapse-hidden-bars').addEventListener('change', e => {
         state.config.collapseHiddenBars = e.target.checked;
         saveLocalState();
+        scheduleGlobalProfileSync('Update collapseHiddenBars');
         renderChatMessages(true);
+    });
+
+    document.getElementById('fm-streaming-enabled').addEventListener('change', e => {
+        state.config.streamingEnabled = e.target.checked;
+        const cfgChk = document.getElementById('cfg-streaming-enabled');
+        if (cfgChk) cfgChk.checked = state.config.streamingEnabled;
+        saveLocalState();
+        scheduleGlobalProfileSync('Update streamingEnabled');
+    });
+
+    document.getElementById('fm-thinking-level').addEventListener('change', e => {
+        state.config.thinkingLevel = e.target.value || 'default';
+        const cfgSel = document.getElementById('cfg-thinking-level');
+        if (cfgSel) cfgSel.value = state.config.thinkingLevel;
+        saveLocalState();
+        scheduleGlobalProfileSync('Update thinkingLevel');
+    });
+
+    document.getElementById('fm-cot-mode').addEventListener('change', e => {
+        state.config.cotMode = e.target.value || 'native';
+        const cfgSel = document.getElementById('cfg-cot-mode');
+        if (cfgSel) {
+            cfgSel.value = state.config.cotMode;
+            toggleCustomCotBox();
+        }
+        saveLocalState();
+        scheduleGlobalProfileSync('Update cotMode');
+        renderChatMessages(true);
+    });
+
+    // 🌿 从楼层开新分支弹窗逻辑
+    const forkModal = document.getElementById('fork-branch-modal');
+    const closeForkModal = () => {
+        forkModal.classList.remove('open');
+        pendingForkFloorIdx = null;
+    };
+    document.getElementById('btn-close-fork-modal').addEventListener('click', closeForkModal);
+    document.getElementById('btn-cancel-fork-modal').addEventListener('click', closeForkModal);
+    forkModal.addEventListener('click', e => { if (e.target === forkModal) closeForkModal(); });
+
+    document.getElementById('btn-confirm-fork-branch').addEventListener('click', async () => {
+        if (pendingForkFloorIdx === null) return;
+        const raw = document.getElementById('fork-branch-name').value.trim();
+        if (!raw) {
+            showToast('请输入新分支名称', '支持中文、英文、数字与下划线', 'warning');
+            return;
+        }
+        const newName = raw.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fa5]/g, '_');
+        if (state.globalProfile.branchList.includes(newName)) {
+            showToast('分支名已存在', `已经有叫「${newName}」的隔间了，请换个名字`, 'warning');
+            return;
+        }
+        const srcBranch = state.currentBranch;
+        const copyMemories = document.getElementById('fork-copy-memories').checked;
+        const slicedHistory = JSON.parse(JSON.stringify(getChatHistory(srcBranch).slice(0, pendingForkFloorIdx + 1)));
+        renumberChatHistory(slicedHistory);
+
+        showLoading('FORKING BRANCH', `正在从第 ${pendingForkFloorIdx + 1} 楼创建新分支 [${newName}]...`);
+        closeForkModal();
+        try {
+            state.globalProfile.branchList.push(newName);
+            const srcAiP = state.globalProfile.branchPersonas?.[srcBranch];
+            const srcUserP = state.globalProfile.branchUserPersonas?.[srcBranch];
+            const srcBs = state.globalProfile.branchSettings?.[srcBranch];
+            if (srcAiP !== undefined) {
+                state.globalProfile.branchPersonas = state.globalProfile.branchPersonas || {};
+                state.globalProfile.branchPersonas[newName] = srcAiP;
+            }
+            if (srcUserP !== undefined) {
+                state.globalProfile.branchUserPersonas = state.globalProfile.branchUserPersonas || {};
+                state.globalProfile.branchUserPersonas[newName] = srcUserP;
+            }
+            if (srcBs !== undefined) {
+                state.globalProfile.branchSettings = state.globalProfile.branchSettings || {};
+                state.globalProfile.branchSettings[newName] = JSON.parse(JSON.stringify(srcBs));
+            }
+            const clonedSlices = copyMemories
+                ? JSON.parse(JSON.stringify(getCurrentBranchData().slices || []))
+                : [];
+            state.branchCache[newName] = { slices: clonedSlices, sha: null };
+            state.currentBranch = newName;
+            saveChatHistory(slicedHistory, newName, false);
+            saveLocalState();
+
+            if (isGithubConfigured()) {
+                const [branchSha, chatSha] = await Promise.all([
+                    githubPutFile(`branches/${newName}.json`, clonedSlices, null, `Fork branch ${newName} from ${srcBranch}`),
+                    githubPutFile(`chats/${newName}.json`, sanitizeChatHistoryForCloud(slicedHistory), null, `Fork chat ${newName} from ${srcBranch}`)
+                ]);
+                state.branchCache[newName].sha = branchSha;
+                state.chatShaCache[newName] = chatSha;
+                await saveGlobalProfileListToGithub(`Fork branch ${newName} from ${srcBranch}`);
+            } else {
+                renderAllUI();
+            }
+            showToast('分支创建成功', `已切换到新分支「${newName}」（保留前 ${slicedHistory.length} 楼）`, 'success');
+        } catch (err) {
+            renderAllUI();
+            showToast('开分支提示', err.message, 'error');
+        } finally {
+            hideLoading();
+        }
+    });
+
+    // 🗑️ 删除楼层弹窗逻辑
+    const deleteFloorModal = document.getElementById('delete-floor-modal');
+    const closeDeleteFloorModal = () => {
+        deleteFloorModal.classList.remove('open');
+        pendingDeleteFloorIdx = null;
+    };
+    document.getElementById('btn-close-delete-floor').addEventListener('click', closeDeleteFloorModal);
+    document.getElementById('btn-cancel-delete-floor').addEventListener('click', closeDeleteFloorModal);
+    deleteFloorModal.addEventListener('click', e => { if (e.target === deleteFloorModal) closeDeleteFloorModal(); });
+
+    document.getElementById('btn-delete-floor-single').addEventListener('click', () => {
+        if (pendingDeleteFloorIdx === null) return;
+        const history = getChatHistory();
+        const floorNum = pendingDeleteFloorIdx + 1;
+        history.splice(pendingDeleteFloorIdx, 1);
+        renumberChatHistory(history);
+        saveChatHistory(history);
+        closeDeleteFloorModal();
+        renderChatMessages(true);
+        showToast('已删除楼层', `已删除原 #${floorNum} 楼并自动同步`, 'info');
+    });
+
+    document.getElementById('btn-delete-floor-truncate').addEventListener('click', () => {
+        if (pendingDeleteFloorIdx === null) return;
+        const history = getChatHistory();
+        const floorNum = pendingDeleteFloorIdx + 1;
+        const removedCount = history.length - pendingDeleteFloorIdx;
+        const nextHistory = history.slice(0, pendingDeleteFloorIdx);
+        renumberChatHistory(nextHistory);
+        saveChatHistory(nextHistory);
+        closeDeleteFloorModal();
+        renderChatMessages(true);
+        showToast('已回档删除', `已删除 #${floorNum} 楼及之后的 ${removedCount} 条对话`, 'info');
+    });
+
+    // ✏️ 编辑楼层内容弹窗逻辑
+    const editFloorModal = document.getElementById('edit-floor-modal');
+    const closeEditFloorModal = () => {
+        editFloorModal.classList.remove('open');
+        pendingEditFloorIdx = null;
+    };
+    document.getElementById('btn-close-edit-floor').addEventListener('click', closeEditFloorModal);
+    document.getElementById('btn-cancel-edit-floor').addEventListener('click', closeEditFloorModal);
+    editFloorModal.addEventListener('click', e => { if (e.target === editFloorModal) closeEditFloorModal(); });
+
+    document.getElementById('btn-save-edit-floor').addEventListener('click', () => {
+        if (pendingEditFloorIdx === null) return;
+        const history = getChatHistory();
+        const target = history[pendingEditFloorIdx];
+        if (!target) { closeEditFloorModal(); return; }
+        const newText = document.getElementById('edit-floor-textarea').value.trim();
+        if (!newText && (!Array.isArray(target.attachments) || target.attachments.length === 0)) {
+            showToast('内容不能为空', '请输入正文内容，或使用删除楼层功能移除', 'warning');
+            return;
+        }
+        target.text = newText;
+        if (Array.isArray(target.swipes) && target.swipes[target.activeSwipe || 0]) {
+            target.swipes[target.activeSwipe || 0].text = newText;
+        }
+        saveChatHistory(history);
+        closeEditFloorModal();
+        renderChatMessages(true);
+        showToast('已保存修改', '该楼层正文已更新并同步', 'success');
     });
 
     document.getElementById('fm-before-floor').addEventListener('input', updateFloorBeforeHint);
