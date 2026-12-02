@@ -12,7 +12,8 @@
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lato:wght@400;700;900&family=Playfair+Display:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@300;400;500;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lato:wght@400;700;900&family=Playfair+Display:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Sans+Math&family=Noto+Sans+Tai+Viet&family=Noto+Sans+Canadian+Aboriginal&family=Noto+Sans+Tai+Tham&family=Noto+Sans+Tagalog&family=Noto+Sans+Batak&family=Noto+Sans+Cham&family=Noto+Serif+Tibetan&family=Noto+Sans+Myanmar&family=Noto+Sans+Khmer&family=Noto+Sans+Balinese&family=Noto+Sans+Yi&family=Noto+Sans+Cherokee&family=Noto+Sans+Linear+A&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -119,9 +120,9 @@
             --color-cot-text: #6a7b8c;
 
             /* --- 4. 排版與圆角 --- */
-            --font-serif: 'Playfair Display', 'Noto Serif SC', 'Source Han Serif SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', 'Leelawadee UI', 'Nirmala UI', 'Gadugi', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', serif;
-            --font-sans: 'Lato', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', sans-serif;
-            --font-mono: 'Courier Prime', 'Consolas', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', 'Noto Sans Symbols 2', monospace;
+            --font-serif: 'Playfair Display', 'Noto Serif SC', 'Source Han Serif SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', 'Leelawadee UI', 'Nirmala UI', 'Gadugi', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Noto Sans', 'Noto Sans Tai Viet', 'Noto Sans Canadian Aboriginal', 'Noto Sans Tai Tham', 'Noto Sans Tagalog', 'Noto Sans Batak', 'Noto Sans Cham', 'Noto Serif Tibetan', 'Noto Sans Myanmar', 'Noto Sans Khmer', 'Noto Sans Balinese', 'Noto Sans Yi', 'Noto Sans Cherokee', 'Noto Sans Linear A', 'Noto Sans Math', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif;
+            --font-sans: 'Lato', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Noto Sans', 'Noto Sans Tai Viet', 'Noto Sans Canadian Aboriginal', 'Noto Sans Tai Tham', 'Noto Sans Tagalog', 'Noto Sans Batak', 'Noto Sans Cham', 'Noto Serif Tibetan', 'Noto Sans Myanmar', 'Noto Sans Khmer', 'Noto Sans Balinese', 'Noto Sans Yi', 'Noto Sans Cherokee', 'Noto Sans Linear A', 'Noto Sans Math', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+            --font-mono: 'Courier Prime', 'Consolas', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Noto Sans', 'Noto Sans Tai Viet', 'Noto Sans Canadian Aboriginal', 'Noto Sans Tai Tham', 'Noto Sans Tagalog', 'Noto Sans Batak', 'Noto Sans Cham', 'Noto Serif Tibetan', 'Noto Sans Myanmar', 'Noto Sans Khmer', 'Noto Sans Balinese', 'Noto Sans Yi', 'Noto Sans Cherokee', 'Noto Sans Linear A', 'Noto Sans Math', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', monospace;
 
             --space-md: 15px;
             --space-lg: 26px;
@@ -3703,7 +3704,7 @@ function renderMarkdownSafe(rawText = '') {
     });
 
     const escaped = escapeHtml(working);
-    const kaomojiGlyphRe = /[\^▽∇ω∀дД･・￣︶◡‿≧≦ಥ◕ᴗﻌ๑ˊˋ´`•\u0300\u0301°□зε益ー✿✧☆ฅづっﾉﾟ＞＜]|&gt;|&lt;/;
+    const kaomojiGlyphRe = /[\^▽∇ω∀дД･・￣︶◡‿≧≦ಥ◕ᴗﻌ๑ˊˋ´`•°□зε益ー✿✧☆ฅづっﾉﾟ＞＜∪⚈●○◌ᵥ\u0300-\u036F\u1DC0-\u1DFF\u1400-\u167F\uAA80-\uAADF\u1A20-\u1AAF\u1700-\u171F\u1BC0-\u1BFF\uAA00-\uAA5F\u0F00-\u0FFF\u1000-\u109F\u1780-\u17FF\u1B00-\u1B7F]|&gt;|&lt;/;
     const parenKaoFallbackRe = /^[(（]\s*[*_~oO×T;].{0,8}[_~oO×T;*]\s*[)）]$/;
     const bareKaoRe = /\b(?:T_T|o_O|O_o)\b|(?:&gt;|&lt;|[;^*×ಥ])[._~]+(?:&lt;|&gt;|[;^*×ಥ])|✧\*｡|ฅ\^[^\s<]*\^ฅ|\^[_▽ω∀.]+\^|\^_~/g;
 
