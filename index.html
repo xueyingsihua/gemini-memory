@@ -120,6 +120,11 @@
             --color-cot-border: var(--color-bot-main);
             --color-cot-text: #6a7b8c;
 
+            --color-code-bg: rgba(255, 255, 255, 0.6);
+            --color-code-bg-hover: rgba(255, 255, 255, 0.9);
+            --color-selection-bg: #edf1f2;
+            --color-selection-border: #7a8fa3;
+
             /* --- 4. 排版與圆角 --- */
             --font-serif: 'Playfair Display', 'Noto Serif SC', 'Source Han Serif SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Canadian Aboriginal', 'Noto Sans Tai Viet', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Sinhala', 'Noto Sans Thai', 'Noto Sans Lao', 'Noto Sans Tai Tham', 'Noto Sans Tagalog', 'Noto Sans Batak', 'Noto Sans Cham', 'Noto Serif Tibetan', 'Noto Sans Myanmar', 'Noto Sans Khmer', 'Noto Sans Balinese', 'Noto Sans Yi', 'Noto Sans Cherokee', 'Noto Sans Linear A', 'Noto Sans Math', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Leelawadee UI', 'Nirmala UI', 'Gadugi', 'Segoe UI Symbol', 'Apple Symbols', serif;
             --font-sans: 'Lato', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Canadian Aboriginal', 'Noto Sans Tai Viet', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Sinhala', 'Noto Sans Thai', 'Noto Sans Lao', 'Noto Sans Tai Tham', 'Noto Sans Tagalog', 'Noto Sans Batak', 'Noto Sans Cham', 'Noto Serif Tibetan', 'Noto Sans Myanmar', 'Noto Sans Khmer', 'Noto Sans Balinese', 'Noto Sans Yi', 'Noto Sans Cherokee', 'Noto Sans Linear A', 'Noto Sans Math', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Leelawadee UI', 'Nirmala UI', 'Gadugi', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
@@ -838,7 +843,7 @@
             font-family: var(--font-mono);
         }
 
-        /* 消息正文与 Markdown 排版 + 底部分割虚线 */
+        /* 消息正文与 Markdown 排版 (1:1 移植「信笺 · 初晴」双色美化) + 底部分割虚线 */
         #chat .mes_text {
             line-height: 1.85;
             font-size: 15px;
@@ -855,87 +860,374 @@
             margin-bottom: 0;
         }
 
-        #chat .mes_text strong {
-            font-weight: 700;
-            color: var(--color-text-strong);
+        /* 1. 下划线文本 - 双色票据虚线 */
+        #chat .mes_text u {
+            text-decoration: none;
+            display: inline;
+            padding-bottom: 2px;
+            font-weight: 600;
+            border-bottom-style: dashed;
+            border-bottom-width: 1px;
+            transition: border-color var(--duration-normal) ease;
         }
 
-        #chat .mes_text em {
+        #chat .mes:not([is_user="true"]) .mes_text u {
+            border-bottom-color: rgba(var(--rgb-blue-grey), 0.6);
+            color: var(--color-selection-border);
+        }
+
+        #chat .mes[is_user="true"] .mes_text u {
+            border-bottom-color: rgba(var(--rgb-brown-dark), 0.6);
+            color: var(--color-accent);
+        }
+
+        /* 2. 删除线文本 */
+        #chat .mes_text :is(del, s, strike) {
+            text-decoration: line-through;
+            text-decoration-color: var(--base-red-dark);
+            text-decoration-thickness: 2px;
+            background-color: rgba(var(--rgb-danger), 0.1);
+            border-radius: 2px;
+            padding: 0 2px;
+            color: var(--color-text-disabled);
             font-style: italic;
         }
 
-        #chat .mes_text del {
-            opacity: 0.72;
-            text-decoration: line-through;
+        /* 3. 斜体文本 - 双色半截荧光笔 */
+        #chat .mes_text :is(em, i) {
+            font-style: italic;
+            padding: 0 2px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            transition: background var(--duration-normal) ease;
         }
 
-        #chat .mes_text .md-h {
-            margin: 10px 0 6px 0;
-            font-family: var(--font-serif);
+        #chat .mes:not([is_user="true"]) .mes_text :is(em, i) {
+            color: var(--color-bot-text);
+            background: linear-gradient(to bottom, transparent 55%, rgba(var(--rgb-blue-grey), 0.3) 55%);
+        }
+
+        #chat .mes[is_user="true"] .mes_text :is(em, i) {
+            color: var(--color-accent);
+            background: linear-gradient(to bottom, transparent 55%, rgba(var(--rgb-accent), 0.2) 55%);
+        }
+
+        /* 4. 对话文本 - 双色虚线框 + 实色底 */
+        #chat .mes_text q {
+            border-radius: 4px;
+            border-style: dashed;
+            border-width: 1px;
+            padding: 1px 5px;
+            margin: 0 2px;
+            quotes: none;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            transition: var(--transition-base);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text q {
+            background-color: rgba(var(--rgb-bot-main), 0.15);
+            border-color: rgba(var(--rgb-bot-main), 0.5);
+            color: var(--color-bot-text);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text q:hover {
+            background-color: rgba(var(--rgb-bot-main), 0.25);
+            border-color: var(--color-bot-text);
+        }
+
+        #chat .mes[is_user="true"] .mes_text q {
+            background-color: rgba(var(--rgb-bg-app), 0.5);
+            border-color: rgba(var(--rgb-accent), 0.6);
+            color: var(--base-brown-light);
+        }
+
+        #chat .mes[is_user="true"] .mes_text q:hover {
+            background-color: rgba(var(--rgb-bg-app), 0.85);
+            border-color: var(--color-text-strong);
+        }
+
+        /* 5. 分割线 - 音符/花朵纹章 + 渐变横线 */
+        #chat .mes_text hr {
+            border: none;
+            background: none;
+            height: 30px;
+            margin: 22px 0;
+            position: relative;
+            text-align: center;
+            overflow: visible;
+            line-height: 30px;
+        }
+
+        #chat .mes_text hr::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: rgba(var(--rgb-brown-dark), 0.3);
+            z-index: 0;
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text hr::before {
+            content: "♪  ♪  ♪";
+            color: rgba(var(--rgb-blue-grey), 0.8);
+            font-size: 14px;
+            letter-spacing: 8px;
+            text-indent: 8px;
+            background-color: var(--base-bg-light);
+            padding: 0 15px;
+            display: inline-block;
+            vertical-align: middle;
+            position: relative;
+            top: -2px;
+            z-index: 1;
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text hr::after {
+            background: linear-gradient(to right,
+                    transparent,
+                    rgba(var(--rgb-blue-grey), 0.4) 20%,
+                    rgba(var(--rgb-blue-grey), 0.4) 80%,
+                    transparent);
+        }
+
+        #chat .mes[is_user="true"] .mes_text hr::before {
+            content: "✿  ✿  ✿";
+            color: rgba(var(--rgb-terracotta), 0.9);
+            font-size: 14px;
+            letter-spacing: 8px;
+            text-indent: 8px;
+            background-color: var(--base-bg-light);
+            padding: 0 15px;
+            display: inline-block;
+            vertical-align: middle;
+            position: relative;
+            top: -2px;
+            z-index: 1;
+        }
+
+        #chat .mes[is_user="true"] .mes_text hr::after {
+            background: linear-gradient(to right,
+                    transparent,
+                    rgba(var(--rgb-terracotta), 0.4) 20%,
+                    rgba(var(--rgb-terracotta), 0.4) 80%,
+                    transparent);
+        }
+
+        /* 6. 粗体文本 - 双色爱心着重号 */
+        #chat .mes_text strong {
+            font-weight: 700;
+            -webkit-text-emphasis-style: "\2764\FE0E";
+            -webkit-text-emphasis-position: under;
+            text-emphasis-style: "\2764\FE0E";
+            text-emphasis-position: under;
+            line-height: 1.6;
+            transition: color var(--duration-normal) ease, text-emphasis-color var(--duration-normal) ease;
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text strong {
+            color: var(--base-blue-dark);
+            text-emphasis-color: rgba(var(--rgb-blue-grey), 0.6);
+            -webkit-text-emphasis-color: rgba(var(--rgb-blue-grey), 0.6);
+        }
+
+        #chat .mes[is_user="true"] .mes_text strong {
+            color: var(--base-terracotta);
+            text-emphasis-color: rgba(var(--rgb-terracotta), 0.6);
+            -webkit-text-emphasis-color: rgba(var(--rgb-terracotta), 0.6);
+        }
+
+        /* 7. 引用文本 - 双色嵌套加深 */
+        #chat .mes_text blockquote {
+            margin: 10px 0;
+            padding: 6px 12px 6px 15px;
+            border: none;
+            border-left: 3px solid;
+            border-radius: 0 4px 4px 0;
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--color-text-dark);
+            display: block;
+        }
+
+        #chat .mes_text blockquote p {
+            margin: 0;
+        }
+
+        #chat .mes_text blockquote blockquote {
+            margin-top: 5px;
+            margin-bottom: 5px;
+            background-color: rgba(0, 0, 0, 0.08);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text blockquote {
+            border-left-color: rgba(var(--rgb-blue-grey), 0.7);
+            background-color: rgba(var(--rgb-blue-grey), 0.08);
+            color: var(--color-bot-text);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text blockquote p {
+            color: var(--color-bot-text);
+        }
+
+        #chat .mes[is_user="true"] .mes_text blockquote {
+            border-left-color: rgba(var(--rgb-terracotta), 0.7);
+            background-color: rgba(var(--rgb-terracotta), 0.08);
+            color: var(--base-terracotta);
+        }
+
+        #chat .mes[is_user="true"] .mes_text blockquote p {
+            color: var(--base-terracotta);
+        }
+
+        /* 8. 行内代码与多行代码块 (User 暖褐默认 + Bot 蓝灰专属) */
+        #chat .mes_text :not(pre) > code {
+            background-color: var(--color-code-bg);
+            border: 1px solid rgba(var(--rgb-accent), 0.4);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 13px;
             color: var(--color-text-strong);
-            line-height: 1.4;
+            font-weight: 700;
+            padding: 1px 7px;
+            margin: 0 2px;
+            line-height: 1.35;
+            box-shadow: var(--shadow-xs);
+            transition: var(--transition-base);
         }
 
-        #chat .mes_text h1.md-h { font-size: 18px; }
-        #chat .mes_text h2.md-h { font-size: 17px; }
-        #chat .mes_text h3.md-h,
-        #chat .mes_text h4.md-h { font-size: 15.5px; }
+        #chat .mes_text :not(pre) > code:hover {
+            background-color: var(--color-code-bg-hover);
+            border-color: var(--color-accent);
+            color: var(--color-text-dark);
+            box-shadow: var(--shadow-hover-md);
+        }
 
-        #chat .mes_text .md-quote {
-            margin: 8px 0;
-            padding: 4px 12px;
-            border-left: 3px solid rgba(var(--rgb-brown-light), 0.55);
-            background: rgba(var(--rgb-bg-paper), 0.52);
-            border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
-            color: var(--color-text-light);
+        #chat .mes:not([is_user="true"]) .mes_text :not(pre) > code {
+            background-color: rgba(var(--rgb-blue-grey), 0.15);
+            border-color: rgba(var(--rgb-blue-grey), 0.5);
+            color: var(--base-blue-dark);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text :not(pre) > code:hover {
+            background-color: rgba(var(--rgb-blue-grey), 0.24);
+            border-color: var(--color-bot-hover);
+            color: var(--color-bot-text);
+            box-shadow: var(--shadow-selected);
+        }
+
+        #chat .mes_text pre {
+            background-color: var(--color-input);
+            color: var(--color-text-dark);
+            border: 1px solid rgba(var(--rgb-accent), 0.2);
+            border-left: 3px solid var(--color-accent);
+            border-radius: var(--radius-md);
+            padding: 12px 15px;
+            margin: 10px 0;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 6px rgba(var(--rgb-black), 0.02);
+            font-family: var(--font-mono);
+            transition: var(--transition-base);
+        }
+
+        #chat .mes_text pre code {
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.6;
+            display: block;
+            color: inherit;
+            box-shadow: none;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text pre {
+            background-color: rgba(var(--rgb-blue-grey), 0.06);
+            border-color: rgba(var(--rgb-blue-grey), 0.3);
+            border-left-color: var(--color-bot-main);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text pre code {
+            color: var(--color-text-dark);
+            scrollbar-color: rgba(var(--rgb-blue-grey), 0.5) transparent;
+        }
+
+        /* 9. 标题、列表、链接 (协调双色) */
+        #chat .mes_text .md-h {
+            margin: 12px 0 6px 0;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--color-text-strong);
+            line-height: 1.45;
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text .md-h {
+            color: var(--base-blue-dark);
+        }
+
+        #chat .mes_text h1.md-h {
+            font-size: 18px;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed rgba(var(--rgb-accent), 0.35);
+        }
+
+        #chat .mes_text h2.md-h {
+            font-size: 17px;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed rgba(var(--rgb-accent), 0.25);
+        }
+
+        #chat .mes:not([is_user="true"]) .mes_text :is(h1, h2).md-h {
+            border-bottom-color: rgba(var(--rgb-blue-grey), 0.4);
+        }
+
+        #chat .mes_text h3.md-h,
+        #chat .mes_text h4.md-h {
+            font-size: 15.5px;
         }
 
         #chat .mes_text .md-list {
-            margin: 6px 0 8px 0;
-            padding-left: 20px;
+            margin: 6px 0 10px 0;
+            padding-left: 22px;
         }
 
         #chat .mes_text .md-list li {
-            margin: 2px 0;
+            margin: 3px 0;
         }
 
-        #chat .mes_text .md-inline-code {
-            font-family: var(--font-mono);
-            font-size: 13px;
-            padding: 1px 6px;
-            border-radius: var(--radius-xs);
-            background: rgba(var(--rgb-brown-light), 0.14);
-            color: var(--color-text-strong);
+        #chat .mes:not([is_user="true"]) .mes_text .md-list li::marker {
+            color: var(--color-bot-main);
         }
 
-        #chat .mes_text .md-pre {
-            margin: 8px 0;
-            padding: 10px 12px;
-            border-radius: var(--radius-sm);
-            background: rgba(var(--rgb-brown-dark), 0.07);
-            border: 1px solid rgba(var(--rgb-brown-light), 0.28);
-            overflow-x: auto;
-        }
-
-        #chat .mes_text .md-pre code {
-            font-family: var(--font-mono);
-            font-size: 12.5px;
-            line-height: 1.6;
-            white-space: pre-wrap;
-            word-break: break-word;
-            color: var(--color-text-dark);
-        }
-
-        #chat .mes_text .md-hr {
-            border: none;
-            border-top: 1px dashed rgba(var(--rgb-brown-light), 0.45);
-            margin: 10px 0;
+        #chat .mes[is_user="true"] .mes_text .md-list li::marker {
+            color: var(--color-accent);
         }
 
         #chat .mes_text .md-link {
             color: var(--color-bot-hover);
-            text-decoration: underline;
-            text-underline-offset: 2px;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(var(--rgb-blue-grey), 0.65);
+            padding-bottom: 1px;
+            transition: var(--transition-base);
+        }
+
+        #chat .mes_text .md-link:hover {
+            background-color: rgba(var(--rgb-blue-grey), 0.12);
+            border-bottom-style: solid;
+        }
+
+        #chat .mes[is_user="true"] .mes_text .md-link {
+            color: var(--base-terracotta);
+            border-bottom-color: rgba(var(--rgb-terracotta), 0.6);
+        }
+
+        #chat .mes[is_user="true"] .mes_text .md-link:hover {
+            background-color: rgba(var(--rgb-terracotta), 0.1);
         }
 
         #chat .mes_text::after {
@@ -3732,13 +4024,22 @@ function renderMarkdownSafe(rawText = '') {
             return `\uE000IC_${idx}\uE001`;
         });
 
-        s = s.replace(/\[([^\]\n]+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a class="md-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        const links = [];
+        s = s.replace(/\[([^\]\n]+?)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+            const idx = links.length;
+            links.push(`<a class="md-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+            return `\uE000LK_${idx}\uE001`;
+        });
+
+        s = s.replace(/&lt;u&gt;((?:(?!&lt;\/u&gt;)[^\n])+?)&lt;\/u&gt;/gi, '<u>$1</u>');
+        s = s.replace(/“([^“”\n]+)”|&quot;((?!\s)(?:(?!&quot;)[^\n])+?(?<!\s))&quot;/g, (m) => `<q>${m}</q>`);
         s = s.replace(/\*\*\*([^\s*\n](?:[^\n]*?[^\s*\n])?)\*\*\*/g, '<strong><em>$1</em></strong>');
         s = s.replace(/\*\*([^\s*\n](?:[^\n]*?[^\s*\n])?)\*\*/g, '<strong>$1</strong>');
         s = s.replace(/(^|[^*])\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*(?!\*)/g, '$1<em>$2</em>');
         s = s.replace(/~~([^\s~\n](?:[^\n]*?[^\s~\n])?)~~/g, '<del>$1</del>');
-        s = s.replace(/(^|[\s(>\[{"'“‘（【])_([^\s_\n](?:[^_\n]*?[^\s_\n])?)_(?=$|[\s).,!?;:'"”’）】])/g, '$1<em>$2</em>');
+        s = s.replace(/(^|[\s(>\[{"'“‘（【]|&quot;)_([^\s_\n](?:[^_\n]*?[^\s_\n])?)_(?=$|[\s).,!?;:'"”’）】]|&quot;)/g, '$1<em>$2</em>');
 
+        s = s.replace(/\uE000LK_(\d+)\uE001/g, (_, idx) => links[Number(idx)] ?? '');
         s = s.replace(/\uE000IC_(\d+)\uE001/g, (_, idx) => inlineCodes[Number(idx)] ?? '');
         s = s.replace(/\uE000KAO_(\d+)\uE001/g, (_, idx) => kaomojis[Number(idx)] ?? '');
         return s;
