@@ -12,7 +12,7 @@
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lato:wght@400;700;900&family=Playfair+Display:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lato:wght@400;700;900&family=Playfair+Display:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@300;400;500;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -119,9 +119,9 @@
             --color-cot-text: #6a7b8c;
 
             /* --- 4. 排版與圆角 --- */
-            --font-serif: 'Playfair Display', 'Noto Serif SC', 'Source Han Serif SC', 'Microsoft YaHei', 'SimSun', serif;
-            --font-sans: 'Lato', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'Courier Prime', 'Consolas', monospace;
+            --font-serif: 'Playfair Display', 'Noto Serif SC', 'Source Han Serif SC', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', 'Segoe UI Symbol', 'Leelawadee UI', 'Nirmala UI', 'Gadugi', 'Apple Symbols', 'Noto Sans Symbols 2', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', serif;
+            --font-sans: 'Lato', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Meiryo', 'Yu Gothic UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Segoe UI Symbol', 'Leelawadee UI', 'Nirmala UI', 'Gadugi', 'Apple Symbols', 'Noto Sans Symbols 2', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+            --font-mono: 'Courier Prime', 'Consolas', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', monospace;
 
             --space-md: 15px;
             --space-lg: 26px;
@@ -836,13 +836,104 @@
             font-family: var(--font-mono);
         }
 
-        /* 消息正文与底部分割虚线 */
+        /* 消息正文与 Markdown 排版 + 底部分割虚线 */
         #chat .mes_text {
             line-height: 1.85;
             font-size: 15px;
             color: var(--color-text-dark);
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        #chat .mes_text .md-p {
+            margin: 0 0 8px 0;
+        }
+
+        #chat .mes_text .md-p:last-child {
+            margin-bottom: 0;
+        }
+
+        #chat .mes_text strong {
+            font-weight: 700;
+            color: var(--color-text-strong);
+        }
+
+        #chat .mes_text em {
+            font-style: italic;
+        }
+
+        #chat .mes_text del {
+            opacity: 0.72;
+            text-decoration: line-through;
+        }
+
+        #chat .mes_text .md-h {
+            margin: 10px 0 6px 0;
+            font-family: var(--font-serif);
+            color: var(--color-text-strong);
+            line-height: 1.4;
+        }
+
+        #chat .mes_text h1.md-h { font-size: 18px; }
+        #chat .mes_text h2.md-h { font-size: 17px; }
+        #chat .mes_text h3.md-h,
+        #chat .mes_text h4.md-h { font-size: 15.5px; }
+
+        #chat .mes_text .md-quote {
+            margin: 8px 0;
+            padding: 4px 12px;
+            border-left: 3px solid rgba(var(--rgb-brown-light), 0.55);
+            background: rgba(var(--rgb-bg-paper), 0.52);
+            border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+            color: var(--color-text-light);
+        }
+
+        #chat .mes_text .md-list {
+            margin: 6px 0 8px 0;
+            padding-left: 20px;
+        }
+
+        #chat .mes_text .md-list li {
+            margin: 2px 0;
+        }
+
+        #chat .mes_text .md-inline-code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            padding: 1px 6px;
+            border-radius: var(--radius-xs);
+            background: rgba(var(--rgb-brown-light), 0.14);
+            color: var(--color-text-strong);
+        }
+
+        #chat .mes_text .md-pre {
+            margin: 8px 0;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(var(--rgb-brown-dark), 0.07);
+            border: 1px solid rgba(var(--rgb-brown-light), 0.28);
+            overflow-x: auto;
+        }
+
+        #chat .mes_text .md-pre code {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            line-height: 1.6;
             white-space: pre-wrap;
             word-break: break-word;
+            color: var(--color-text-dark);
+        }
+
+        #chat .mes_text .md-hr {
+            border: none;
+            border-top: 1px dashed rgba(var(--rgb-brown-light), 0.45);
+            margin: 10px 0;
+        }
+
+        #chat .mes_text .md-link {
+            color: var(--color-bot-hover);
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
         #chat .mes_text::after {
@@ -2555,7 +2646,7 @@
         <div class="modal-body">
             <div class="form-group">
                 <label class="form-label">
-                    <span>1A. 对话与总结接口 (Chat / Summary)</span>
+                    <span>1A. 主对话接口 (Chat)</span>
                     <span class="form-label-actions">
                         <button type="button" class="mes-action-link" id="btn-fetch-chat-models">🔄 拉取对话模型</button>
                         <button type="button" class="mes-action-link" id="btn-test-chat-api">🧪 测试对话</button>
@@ -2576,11 +2667,14 @@
 
             <div class="form-grid-2">
                 <div class="form-group">
-                    <label class="form-label">对话接口 Base URL (可选反代)</label>
+                    <label class="form-label">
+                        <span>对话接口 Base URL (可选反代)</span>
+                        <button type="button" class="mes-action-link" id="btn-reset-chat-base" title="一键恢复当前服务商默认地址">↩️ 默认地址</button>
+                    </label>
                     <input type="text" id="cfg-gemini-base" class="chuqing-input" placeholder="https://generativelanguage.googleapis.com">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">对话/总结模型</label>
+                    <label class="form-label">主对话模型</label>
                     <select id="cfg-chat-model" class="chuqing-input"></select>
                 </div>
             </div>
@@ -2590,7 +2684,51 @@
 
             <div class="form-group">
                 <label class="form-label">
-                    <span>1B. 向量与重排接口 (Embedding &amp; Rerank)</span>
+                    <span>1B. 总结与打标签接口 (Summary / Tagging)</span>
+                    <span class="form-label-actions">
+                        <button type="button" class="mes-action-link" id="btn-fetch-summary-models">🔄 拉取总结模型</button>
+                        <button type="button" class="mes-action-link" id="btn-test-summary-api">🧪 测试总结</button>
+                    </span>
+                </label>
+                <select id="cfg-summary-provider" class="chuqing-input">
+                    <option value="same">🔗 与主对话共用 Key（可单独挑选轻量小模型）</option>
+                    <option value="gemini">✨ 单独使用：Google Gemini (推荐：gemini-3.5-flash-lite)</option>
+                    <option value="siliconflow">🚀 单独使用：硅基流动 SiliconFlow (轻量小模型省钱/免费)</option>
+                    <option value="openai">🌐 单独使用：OpenAI 兼容接口 (自定义中转 / 轻量模型)</option>
+                </select>
+                <span class="form-hint">用于自动/手动提取记忆摘要与伴侣台归档打标签，拆成轻量小模型可大幅省钱且不影响主对话质量。</span>
+            </div>
+
+            <div id="cfg-summary-auth-box" class="form-grid-2" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label">总结专用 API Key</label>
+                    <div class="secret-input-wrap">
+                        <input type="password" id="cfg-summary-key" class="chuqing-input" placeholder="硅基流动 sk-... / OpenAI sk-... / Gemini AIzaSy...">
+                        <button type="button" class="btn-toggle-secret" data-target="cfg-summary-key" title="显示/隐藏密钥">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>总结接口 Base URL</span>
+                        <button type="button" class="mes-action-link" id="btn-reset-summary-base" title="一键恢复当前服务商默认地址">↩️ 默认地址</button>
+                    </label>
+                    <input type="text" id="cfg-summary-base" class="chuqing-input" placeholder="https://generativelanguage.googleapis.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">总结/打标签模型</label>
+                <select id="cfg-summary-model" class="chuqing-input"></select>
+            </div>
+            <div id="summary-api-test-status" class="api-test-status" style="display:none;"></div>
+
+            <hr style="border:none;border-top:1px dashed var(--color-border);margin:4px 0;">
+
+            <div class="form-group">
+                <label class="form-label">
+                    <span>1C. 向量与重排接口 (Embedding &amp; Rerank)</span>
                     <span class="form-label-actions">
                         <button type="button" class="mes-action-link" id="btn-fetch-embed-models">🔄 拉取向量/重排模型</button>
                         <button type="button" class="mes-action-link" id="btn-test-embed-api">🧪 测试向量</button>
@@ -2616,7 +2754,10 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">向量/重排 Base URL</label>
+                    <label class="form-label">
+                        <span>向量/重排 Base URL</span>
+                        <button type="button" class="mes-action-link" id="btn-reset-embed-base" title="一键恢复当前服务商默认地址">↩️ 默认地址</button>
+                    </label>
                     <input type="text" id="cfg-embed-base" class="chuqing-input" placeholder="https://api.siliconflow.cn/v1">
                 </div>
             </div>
@@ -2675,7 +2816,7 @@
 
             <div class="form-group">
                 <label class="form-label">
-                    <span>1C. 对话流式输出、推理强度、思维链 (CoT) 与时间戳</span>
+                    <span>1D. 流式输出、推理强度、思维链 (CoT)、缓存与时间戳</span>
                     <span style="font-weight:400;font-size:11px;color:var(--color-bot-text);">自动随仓库同步</span>
                 </label>
                 <div class="form-grid-2" style="align-items:end;margin-bottom:8px;">
@@ -2722,6 +2863,13 @@
                         <span>发送本地时间戳给 AI（系统当前时间 + 每条消息时间）</span>
                     </label>
                     <span class="form-hint">默认全局开启，自动随仓库同步；各隔间可在下方、🎭 隔间设定或 👁️ 楼层管理中单独覆盖。时间以轻量注释标签附在请求里，不会污染聊天正文。</span>
+                </div>
+                <div class="form-group" style="margin-top:8px;">
+                    <label class="form-label checkbox-inline" style="justify-content:flex-start;gap:6px;cursor:pointer;">
+                        <input type="checkbox" id="cfg-cache-optimized-prompt" checked>
+                        <span>⚡ 缓存优先排版（固定系统提示词前缀，省钱提速）</span>
+                    </label>
+                    <span class="form-hint">保持「全局+隔间人设与前序历史」前缀稳定不变，将每轮动态召回的过往记忆与当前时间下沉至末尾消息，最大化命中 Gemini / OpenAI / DeepSeek 隐式前缀缓存。</span>
                 </div>
             </div>
 
@@ -3306,6 +3454,14 @@ function createDefaultChatProfiles() {
     };
 }
 
+function createDefaultSummaryProfiles() {
+    return {
+        gemini: { key: '', base: PROVIDER_DEFAULTS.gemini.base, model: PROVIDER_DEFAULTS.gemini.chatModel },
+        siliconflow: { key: '', base: PROVIDER_DEFAULTS.siliconflow.base, model: PROVIDER_DEFAULTS.siliconflow.chatModel },
+        openai: { key: '', base: PROVIDER_DEFAULTS.openai.base, model: PROVIDER_DEFAULTS.openai.chatModel }
+    };
+}
+
 function createDefaultEmbedProfiles() {
     return {
         gemini: { key: '', base: PROVIDER_DEFAULTS.gemini.base, model: PROVIDER_DEFAULTS.gemini.embedModel, rerankModel: PROVIDER_DEFAULTS.gemini.rerankModel },
@@ -3327,6 +3483,22 @@ function ensureProviderProfiles(cfg) {
         cfg.chatProfiles[activeChat].key = cfg.geminiKey;
         if (cfg.geminiBase) cfg.chatProfiles[activeChat].base = cfg.geminiBase;
         if (cfg.chatModel) cfg.chatProfiles[activeChat].model = cfg.chatModel;
+    }
+
+    const defSum = createDefaultSummaryProfiles();
+    const savedSum = (cfg.summaryProfiles && typeof cfg.summaryProfiles === 'object') ? cfg.summaryProfiles : {};
+    cfg.summaryProfiles = {
+        gemini: { ...defSum.gemini, ...(savedSum.gemini || {}) },
+        siliconflow: { ...defSum.siliconflow, ...(savedSum.siliconflow || {}) },
+        openai: { ...defSum.openai, ...(savedSum.openai || {}) }
+    };
+    if (cfg.summaryProvider && cfg.summaryProvider !== 'same') {
+        const sp = normalizeProvider(cfg.summaryProvider);
+        if (cfg.summaryKey && !cfg.summaryProfiles[sp].key) {
+            cfg.summaryProfiles[sp].key = cfg.summaryKey;
+            if (cfg.summaryBase) cfg.summaryProfiles[sp].base = cfg.summaryBase;
+            if (cfg.summaryModel) cfg.summaryProfiles[sp].model = cfg.summaryModel;
+        }
     }
 
     const defEmbed = createDefaultEmbedProfiles();
@@ -3357,6 +3529,11 @@ const state = {
         geminiBase: 'https://generativelanguage.googleapis.com',
         chatModel: 'gemini-3.5-flash-lite',
         chatProfiles: createDefaultChatProfiles(),
+        summaryProvider: 'same',
+        summaryKey: '',
+        summaryBase: 'https://generativelanguage.googleapis.com',
+        summaryModel: 'gemini-3.5-flash-lite',
+        summaryProfiles: createDefaultSummaryProfiles(),
         embedProvider: 'same',
         embedKey: '',
         embedBase: 'https://api.siliconflow.cn/v1',
@@ -3379,6 +3556,7 @@ const state = {
         customCotTag: 'thinking',
         customCotPrompt: '',
         sendTimestamps: true,
+        cacheOptimizedPrompt: true,
         githubPat: '',
         githubRepo: ''
     },
@@ -3484,6 +3662,14 @@ function formatCurrentTimeLine(dateObj = new Date()) {
     return `<!-- 当前时间: ${datePart} ${weekNames[d.getDay()]} ${timePart} (仅作时间参考，回复勿输出时间标签) -->`;
 }
 
+function formatCurrentTimeTag(dateObj = new Date()) {
+    const d = (dateObj instanceof Date && !Number.isNaN(dateObj.getTime())) ? dateObj : new Date();
+    const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    const full = getFullTimestampStr(d);
+    const [datePart, timePart] = full.split(' ');
+    return `<!-- 当前时间: ${datePart} ${weekNames[d.getDay()]} ${timePart} -->`;
+}
+
 function formatTurnTextWithTimestamp(text, sentAt, fallbackTime) {
     const body = typeof text === 'string' ? text : '';
     const ts = String(sentAt || fallbackTime || '').trim();
@@ -3499,13 +3685,177 @@ function escapeHtml(str = '') {
         .replace(/"/g, '&quot;');
 }
 
-// Base64 UTF-8 安全编解码 (用于 GitHub REST API)
+// XSS 安全且保护颜文字 (*^▽^*)/(`･ω･´)/(>_<) 等不被误判为 Markdown 的轻量渲染器
+function renderMarkdownSafe(rawText = '') {
+    const src = String(rawText ?? '').replace(/\r\n?/g, '\n').replace(/[\uE000\uE001]/g, '');
+    if (!src) return '';
+
+    const codeBlocks = [];
+    let working = src.replace(/```[^\n`]*\n([\s\S]*?)```/g, (_, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre class="md-pre"><code>${escapeHtml(code.replace(/\n$/, ''))}</code></pre>`);
+        return `\n\uE000CB_${idx}\uE001\n`;
+    });
+    working = working.replace(/(^|\n)```[^\n`]*\n([\s\S]*)$/, (_, lead, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre class="md-pre"><code>${escapeHtml(code)}</code></pre>`);
+        return `${lead}\uE000CB_${idx}\uE001`;
+    });
+
+    const escaped = escapeHtml(working);
+    const kaomojiGlyphRe = /[\^▽∇ω∀дД･・￣︶◡‿≧≦ಥ◕ᴗﻌ๑ˊˋ´`•\u0300\u0301°□зε益ー✿✧☆ฅづっﾉﾟ＞＜]|&gt;|&lt;/;
+    const parenKaoFallbackRe = /^[(（]\s*[*_~oO×T;].{0,8}[_~oO×T;*]\s*[)）]$/;
+    const bareKaoRe = /\b(?:T_T|o_O|O_o)\b|(?:&gt;|&lt;|[;^*×ಥ])[._~]+(?:&lt;|&gt;|[;^*×ಥ])|✧\*｡|ฅ\^[^\s<]*\^ฅ|\^[_▽ω∀.]+\^|\^_~/g;
+
+    const formatInlineMd = (escapedLine) => {
+        const kaomojis = [];
+        const stashKao = (tok) => {
+            const idx = kaomojis.length;
+            kaomojis.push(tok);
+            return `\uE000KAO_${idx}\uE001`;
+        };
+
+        let s = escapedLine.replace(/[（(][^()\n（）]{1,28}[)）]/g, (tok) => {
+            if (kaomojiGlyphRe.test(tok) || parenKaoFallbackRe.test(tok)) {
+                return stashKao(tok);
+            }
+            return tok;
+        });
+        s = s.replace(bareKaoRe, (tok) => stashKao(tok));
+
+        const inlineCodes = [];
+        s = s.replace(/`([^`\n]+?)`/g, (_, code) => {
+            const idx = inlineCodes.length;
+            inlineCodes.push(`<code class="md-inline-code">${code}</code>`);
+            return `\uE000IC_${idx}\uE001`;
+        });
+
+        s = s.replace(/\[([^\]\n]+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a class="md-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        s = s.replace(/\*\*\*([^\s*\n](?:[^\n]*?[^\s*\n])?)\*\*\*/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/\*\*([^\s*\n](?:[^\n]*?[^\s*\n])?)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/(^|[^*])\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*(?!\*)/g, '$1<em>$2</em>');
+        s = s.replace(/~~([^\s~\n](?:[^\n]*?[^\s~\n])?)~~/g, '<del>$1</del>');
+        s = s.replace(/(^|[\s(>\[{"'“‘（【])_([^\s_\n](?:[^_\n]*?[^\s_\n])?)_(?=$|[\s).,!?;:'"”’）】])/g, '$1<em>$2</em>');
+
+        s = s.replace(/\uE000IC_(\d+)\uE001/g, (_, idx) => inlineCodes[Number(idx)] ?? '');
+        s = s.replace(/\uE000KAO_(\d+)\uE001/g, (_, idx) => kaomojis[Number(idx)] ?? '');
+        return s;
+    };
+
+    const lines = escaped.split('\n');
+    const chunks = [];
+    let paragraphLines = [];
+    let quoteLines = [];
+    let listType = '';
+    let listItems = [];
+
+    const flushParagraph = () => {
+        if (paragraphLines.length > 0) {
+            chunks.push(`<p class="md-p">${paragraphLines.join('<br>')}</p>`);
+            paragraphLines = [];
+        }
+    };
+    const flushQuote = () => {
+        if (quoteLines.length > 0) {
+            chunks.push(`<blockquote class="md-quote">${quoteLines.join('<br>')}</blockquote>`);
+            quoteLines = [];
+        }
+    };
+    const flushList = () => {
+        if (listItems.length > 0) {
+            chunks.push(`<${listType} class="md-list">${listItems.join('')}</${listType}>`);
+            listType = '';
+            listItems = [];
+        }
+    };
+    const flushAll = () => {
+        flushParagraph();
+        flushQuote();
+        flushList();
+    };
+
+    for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+            flushAll();
+            continue;
+        }
+        const cbMatch = trimmed.match(/^\uE000CB_(\d+)\uE001$/);
+        if (cbMatch) {
+            flushAll();
+            chunks.push(codeBlocks[Number(cbMatch[1])] || '');
+            continue;
+        }
+        if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+            flushAll();
+            chunks.push('<hr class="md-hr">');
+            continue;
+        }
+        const hMatch = rawLine.match(/^ {0,3}(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+            flushAll();
+            const level = hMatch[1].length;
+            chunks.push(`<h${level} class="md-h">${formatInlineMd(hMatch[2])}</h${level}>`);
+            continue;
+        }
+        const qMatch = rawLine.match(/^ {0,3}&gt;\s?(.*)$/);
+        if (qMatch) {
+            flushParagraph();
+            flushList();
+            quoteLines.push(formatInlineMd(qMatch[1]));
+            continue;
+        }
+        const ulMatch = rawLine.match(/^ {0,3}[-*+]\s+(.+)$/);
+        if (ulMatch) {
+            flushParagraph();
+            flushQuote();
+            if (listType !== 'ul') flushList();
+            listType = 'ul';
+            listItems.push(`<li>${formatInlineMd(ulMatch[1])}</li>`);
+            continue;
+        }
+        const olMatch = rawLine.match(/^ {0,3}\d+\.\s+(.+)$/);
+        if (olMatch) {
+            flushParagraph();
+            flushQuote();
+            if (listType !== 'ol') flushList();
+            listType = 'ol';
+            listItems.push(`<li>${formatInlineMd(olMatch[1])}</li>`);
+            continue;
+        }
+        flushQuote();
+        flushList();
+        paragraphLines.push(formatInlineMd(rawLine));
+    }
+    flushAll();
+    return chunks.join('');
+}
+
+// Base64 UTF-8 安全编解码 (用于 GitHub REST API，使用现代 TextEncoder/TextDecoder 防大文本及特殊颜文字异常)
 function utf8ToBase64(str) {
-    return btoa(unescape(encodeURIComponent(str)));
+    const s = String(str ?? '');
+    if (typeof TextEncoder !== 'undefined') {
+        const bytes = new TextEncoder().encode(s);
+        let binary = '';
+        const chunkSize = 0x4000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+    }
+    return btoa(unescape(encodeURIComponent(s)));
 }
 
 function base64ToUtf8(b64) {
-    return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+    const binary = atob(String(b64 || '').replace(/\s/g, ''));
+    if (typeof TextDecoder !== 'undefined') {
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+    }
+    return decodeURIComponent(escape(binary));
 }
 
 /* ============================================================================
@@ -3577,6 +3927,24 @@ function resolveApiEndpoint(provider, rawKey, rawBase) {
 
 function getChatApiConfig() {
     return resolveApiEndpoint(state.config.apiProvider || 'gemini', state.config.geminiKey, state.config.geminiBase);
+}
+
+function getSummaryApiConfig() {
+    const sp = state.config.summaryProvider || 'same';
+    if (sp === 'same') {
+        const baseCfg = getChatApiConfig();
+        const rawSummaryModel = (state.config.summaryModel || '').trim();
+        return {
+            ...baseCfg,
+            model: rawSummaryModel || (state.config.chatModel || '').trim() || PROVIDER_DEFAULTS[baseCfg.provider].chatModel
+        };
+    }
+    const prov = normalizeProvider(sp);
+    const ep = resolveApiEndpoint(prov, state.config.summaryKey, state.config.summaryBase);
+    return {
+        ...ep,
+        model: (state.config.summaryModel || '').trim() || PROVIDER_DEFAULTS[prov].chatModel
+    };
 }
 
 function getEmbedApiConfig() {
@@ -3974,6 +4342,14 @@ function buildSyncedConfigPayload() {
             model: typeof cp.model === 'string' ? cp.model : PROVIDER_DEFAULTS[p].chatModel
         };
     }
+    const summaryProfileMeta = {};
+    for (const p of ['gemini', 'siliconflow', 'openai']) {
+        const sp = state.config.summaryProfiles[p] || {};
+        summaryProfileMeta[p] = {
+            base: typeof sp.base === 'string' ? sp.base : PROVIDER_DEFAULTS[p].base,
+            model: typeof sp.model === 'string' ? sp.model : PROVIDER_DEFAULTS[p].chatModel
+        };
+    }
     const embedProfileMeta = {};
     for (const p of ['gemini', 'siliconflow', 'openai']) {
         const ep = state.config.embedProfiles[p] || {};
@@ -3988,6 +4364,10 @@ function buildSyncedConfigPayload() {
         geminiBase: state.config.geminiBase || PROVIDER_DEFAULTS.gemini.base,
         chatModel: state.config.chatModel || PROVIDER_DEFAULTS.gemini.chatModel,
         chatProfileMeta,
+        summaryProvider: state.config.summaryProvider === 'same' ? 'same' : normalizeProvider(state.config.summaryProvider),
+        summaryBase: state.config.summaryBase || PROVIDER_DEFAULTS.gemini.base,
+        summaryModel: state.config.summaryModel || PROVIDER_DEFAULTS.gemini.chatModel,
+        summaryProfileMeta,
         embedProvider: state.config.embedProvider === 'same' ? 'same' : normalizeProvider(state.config.embedProvider),
         embedBase: state.config.embedBase || PROVIDER_DEFAULTS.siliconflow.base,
         embedModel: state.config.embedModel || PROVIDER_DEFAULTS.gemini.embedModel,
@@ -4008,7 +4388,8 @@ function buildSyncedConfigPayload() {
         cotMode: ['native', 'custom', 'off'].includes(state.config.cotMode) ? state.config.cotMode : 'native',
         customCotTag: typeof state.config.customCotTag === 'string' && state.config.customCotTag.trim() ? state.config.customCotTag.trim() : 'thinking',
         customCotPrompt: typeof state.config.customCotPrompt === 'string' ? state.config.customCotPrompt : '',
-        sendTimestamps: state.config.sendTimestamps !== false
+        sendTimestamps: state.config.sendTimestamps !== false,
+        cacheOptimizedPrompt: state.config.cacheOptimizedPrompt !== false
     };
 }
 
@@ -4019,6 +4400,13 @@ function applySyncedConfigFromRemote(remoteCfg) {
     const prevChatProv = normalizeProvider(state.config.apiProvider);
     if (state.config.geminiKey && !state.config.chatProfiles[prevChatProv].key) {
         state.config.chatProfiles[prevChatProv].key = state.config.geminiKey;
+    }
+    const prevSumProv = state.config.summaryProvider || 'same';
+    if (prevSumProv !== 'same') {
+        const spPrev = normalizeProvider(prevSumProv);
+        if (state.config.summaryKey && !state.config.summaryProfiles[spPrev].key) {
+            state.config.summaryProfiles[spPrev].key = state.config.summaryKey;
+        }
     }
     const prevEmbedProv = state.config.embedProvider || 'same';
     if (prevEmbedProv !== 'same') {
@@ -4057,6 +4445,41 @@ function applySyncedConfigFromRemote(remoteCfg) {
         model: state.config.chatModel || state.config.chatProfiles[activeChatProv]?.model || PROVIDER_DEFAULTS[activeChatProv].chatModel
     };
     state.config.geminiKey = state.config.chatProfiles[activeChatProv].key || '';
+
+    if (typeof remoteCfg.summaryProvider === 'string') {
+        state.config.summaryProvider = remoteCfg.summaryProvider === 'same' ? 'same' : normalizeProvider(remoteCfg.summaryProvider);
+    }
+    if (typeof remoteCfg.summaryBase === 'string' && remoteCfg.summaryBase.trim()) {
+        state.config.summaryBase = remoteCfg.summaryBase.trim();
+    }
+    if (typeof remoteCfg.summaryModel === 'string' && remoteCfg.summaryModel.trim()) {
+        state.config.summaryModel = remoteCfg.summaryModel.trim();
+    }
+    if (remoteCfg.summaryProfileMeta && typeof remoteCfg.summaryProfileMeta === 'object') {
+        for (const p of ['gemini', 'siliconflow', 'openai']) {
+            const meta = remoteCfg.summaryProfileMeta[p];
+            if (meta && typeof meta === 'object') {
+                const existingKey = state.config.summaryProfiles[p]?.key || '';
+                state.config.summaryProfiles[p] = {
+                    key: existingKey,
+                    base: typeof meta.base === 'string' && meta.base.trim() ? meta.base.trim() : (state.config.summaryProfiles[p]?.base || PROVIDER_DEFAULTS[p].base),
+                    model: typeof meta.model === 'string' && meta.model.trim() ? meta.model.trim() : (state.config.summaryProfiles[p]?.model || PROVIDER_DEFAULTS[p].chatModel)
+                };
+            }
+        }
+    }
+    if (state.config.summaryProvider !== 'same') {
+        const sp = normalizeProvider(state.config.summaryProvider);
+        state.config.summaryProfiles[sp] = {
+            key: state.config.summaryProfiles[sp]?.key || '',
+            base: state.config.summaryBase || state.config.summaryProfiles[sp]?.base || PROVIDER_DEFAULTS[sp].base,
+            model: state.config.summaryModel || state.config.summaryProfiles[sp]?.model || PROVIDER_DEFAULTS[sp].chatModel
+        };
+        state.config.summaryKey = state.config.summaryProfiles[sp].key || '';
+    } else {
+        state.config.summaryProfiles[activeChatProv].model = state.config.summaryModel || state.config.summaryProfiles[activeChatProv]?.model || state.config.chatModel;
+        state.config.summaryKey = '';
+    }
 
     if (typeof remoteCfg.embedProvider === 'string') {
         state.config.embedProvider = remoteCfg.embedProvider === 'same' ? 'same' : normalizeProvider(remoteCfg.embedProvider);
@@ -4117,6 +4540,7 @@ function applySyncedConfigFromRemote(remoteCfg) {
     if (typeof remoteCfg.customCotTag === 'string' && remoteCfg.customCotTag.trim()) state.config.customCotTag = remoteCfg.customCotTag.trim();
     if (typeof remoteCfg.customCotPrompt === 'string') state.config.customCotPrompt = remoteCfg.customCotPrompt;
     if (typeof remoteCfg.sendTimestamps === 'boolean') state.config.sendTimestamps = remoteCfg.sendTimestamps;
+    if (typeof remoteCfg.cacheOptimizedPrompt === 'boolean') state.config.cacheOptimizedPrompt = remoteCfg.cacheOptimizedPrompt;
     ensureProviderProfiles(state.config);
 }
 
@@ -4902,13 +5326,9 @@ async function readSseStream(response, onDataJson) {
 }
 
 async function callGeminiChatMessages(turnMessages, systemInstruction = '', options = {}) {
-    const chatCfg = getChatApiConfig();
-    const key = chatCfg.key;
-    if (!key) {
-        throw new Error('请先点击右上角 ⚙️ 配置对话接口 API Key');
-    }
-
     const {
+        apiConfig = null,
+        modelOverride = '',
         stream = false,
         signal = null,
         thinkingLevel = 'default',
@@ -4917,6 +5337,12 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
         onUpdate = null,
         rawResult = false
     } = options || {};
+
+    const chatCfg = apiConfig || getChatApiConfig();
+    const key = chatCfg.key;
+    if (!key) {
+        throw new Error('请先点击右上角 ⚙️ 配置对话或总结接口 API Key');
+    }
 
     const normalized = normalizeChatTurns(turnMessages);
     const binaryCutoff = Math.max(0, normalized.length - 4);
@@ -4967,7 +5393,7 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
     };
 
     if (chatCfg.useOpenAI) {
-        const rawModel = (state.config.chatModel || '').trim();
+        const rawModel = (modelOverride || state.config.chatModel || '').trim();
         const model = chatCfg.provider === 'siliconflow'
             ? ((!rawModel || rawModel.startsWith('gemini-')) ? 'Qwen/Qwen2.5-7B-Instruct' : rawModel)
             : (rawModel || 'gpt-4o-mini');
@@ -5026,7 +5452,7 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
     }
 
     const base = chatCfg.base;
-    const model = state.config.chatModel.trim() || 'gemini-3.5-flash-lite';
+    const model = (modelOverride || state.config.chatModel || '').trim() || 'gemini-3.5-flash-lite';
     const action = stream ? 'streamGenerateContent?alt=sse&' : 'generateContent?';
     const url = `${base}/v1beta/models/${model}:${action}key=${encodeURIComponent(key)}`;
     const thinkExtra = buildThinkingParams('gemini', false, model, thinkingLevel, cotMode);
@@ -5098,7 +5524,13 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
 }
 
 async function callGeminiChat(promptText, systemInstruction = '') {
+    const sumCfg = getSummaryApiConfig();
+    if (!sumCfg.key) {
+        throw new Error('请先点击右上角 ⚙️ 配置总结或对话接口 API Key');
+    }
     return callGeminiChatMessages([{ role: 'user', text: promptText }], systemInstruction, {
+        apiConfig: sumCfg,
+        modelOverride: sumCfg.model,
         stream: false,
         thinkingLevel: 'off',
         cotMode: 'off',
@@ -5213,6 +5645,10 @@ function loadLocalState() {
             : 'thinking';
         state.config.customCotPrompt = typeof state.config.customCotPrompt === 'string' ? state.config.customCotPrompt : '';
         state.config.sendTimestamps = state.config.sendTimestamps !== false;
+        state.config.cacheOptimizedPrompt = state.config.cacheOptimizedPrompt !== false;
+        state.config.summaryProvider = state.config.summaryProvider === 'same'
+            ? 'same'
+            : (state.config.summaryProvider ? normalizeProvider(state.config.summaryProvider) : 'same');
 
         const gp = JSON.parse(localStorage.getItem(STORAGE_KEYS.GLOBAL_PROFILE) || '{}');
         if (typeof gp.persona === 'string') state.globalProfile.persona = gp.persona;
@@ -6033,7 +6469,7 @@ function renderChatMessages(preserveScroll = false) {
             ${recallHtml}
             ${cotHtml}
             ${attHtml}
-            <div class="mes_text">${escapeHtml(m.text || '')}</div>
+            <div class="mes_text">${renderMarkdownSafe(m.text || '')}</div>
             <div class="mes-card-actions">
                 ${actionsHtml}
             </div>
@@ -6396,6 +6832,74 @@ function stopActiveChatGeneration() {
     return true;
 }
 
+function buildChatRequestPayload({
+    personaText = '',
+    customCotText = '',
+    recalledBlock = '',
+    includeTimestamps = true,
+    nowDate = new Date(),
+    contextMessages = [],
+    cacheOptimized = true
+} = {}) {
+    const turns = Array.isArray(contextMessages) ? contextMessages : [];
+    const curFull = includeTimestamps ? getFullTimestampStr(nowDate) : '';
+    const curTag = includeTimestamps ? formatCurrentTimeTag(nowDate) : '';
+
+    if (cacheOptimized) {
+        const staticParts = [
+            personaText || '',
+            includeTimestamps ? '<!-- 对话消息可能附带本地时间戳注释，仅作时间参考，回复请勿输出时间标签 -->' : '',
+            customCotText || ''
+        ];
+        if (turns.length === 0) {
+            if (recalledBlock) staticParts.push(recalledBlock);
+            if (curTag) staticParts.push(curTag);
+        }
+        const sysInstruction = staticParts.filter(Boolean).join('\n\n');
+        const recentTurns = turns.map((m, idx) => {
+            const baseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
+            let turnText = baseText;
+            if (idx < turns.length - 1) {
+                turnText = includeTimestamps ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText;
+            } else {
+                const tailPrefixParts = [];
+                if (recalledBlock) tailPrefixParts.push(recalledBlock);
+                if (includeTimestamps) {
+                    if (curTag) tailPrefixParts.push(curTag);
+                    const origTs = String(m.sentAt || m.time || '').trim();
+                    if (origTs && origTs !== curFull) {
+                        tailPrefixParts.push(`<!-- ${origTs} -->`);
+                    }
+                }
+                turnText = [...tailPrefixParts, baseText].filter(Boolean).join('\n');
+            }
+            return {
+                role: m.isUser ? 'user' : 'assistant',
+                text: turnText,
+                attachments: Array.isArray(m.attachments) ? m.attachments : []
+            };
+        });
+        return { sysInstruction, recentTurns };
+    }
+
+    const sysInstruction = [
+        personaText || '',
+        includeTimestamps ? formatCurrentTimeLine(nowDate) : '',
+        customCotText || '',
+        recalledBlock || ''
+    ].filter(Boolean).join('\n\n');
+
+    const recentTurns = turns.map(m => {
+        const baseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
+        return {
+            role: m.isUser ? 'user' : 'assistant',
+            text: includeTimestamps ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText,
+            attachments: Array.isArray(m.attachments) ? m.attachments : []
+        };
+    });
+    return { sysInstruction, recentTurns };
+}
+
 // 共享的实时回复生成 / 重 Roll / 429 重试引擎（支持流式输出、实时 CoT 折叠、推理强度与随时停止）
 async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } = {}) {
     if (activeChatGen) {
@@ -6532,23 +7036,16 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         refreshLiveStatus();
 
         const includeTimestamps = isTimestampEnabledForBranch(branchAtStart);
-
-        const sysInstruction = [
-            getEffectivePersona(branchAtStart),
-            includeTimestamps ? formatCurrentTimeLine() : '',
-            getCustomCotInstruction(),
-            formatRecalledMemoriesBlock(recalled)
-        ].filter(Boolean).join('\n\n');
-
-        const recentTurns = selectContextMessages(contextHistory, state.config.contextTurns)
-            .map(m => {
-                const baseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
-                return {
-                    role: m.isUser ? 'user' : 'assistant',
-                    text: includeTimestamps ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText,
-                    attachments: Array.isArray(m.attachments) ? m.attachments : []
-                };
-            });
+        const selectedCtx = selectContextMessages(contextHistory, state.config.contextTurns);
+        const { sysInstruction, recentTurns } = buildChatRequestPayload({
+            personaText: getEffectivePersona(branchAtStart),
+            customCotText: getCustomCotInstruction(),
+            recalledBlock: formatRecalledMemoriesBlock(recalled),
+            includeTimestamps,
+            nowDate: new Date(),
+            contextMessages: selectedCtx,
+            cacheOptimized: state.config.cacheOptimizedPrompt !== false
+        });
 
         const wantShowCot = (state.config.cotMode !== 'off');
         const resultObj = await callGeminiChatMessages(recentTurns, sysInstruction, {
@@ -6580,7 +7077,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                     }
                     cotBodyEl.scrollTop = cotBodyEl.scrollHeight;
                 }
-                textEl.textContent = liveState.text;
+                textEl.innerHTML = renderMarkdownSafe(liveState.text);
                 refreshLiveStatus();
                 if (nearBottom) chatEl.scrollTop = chatEl.scrollHeight;
             }
@@ -7625,8 +8122,10 @@ function bindEvents() {
     // 配置弹窗与模型拉取（支持按提供商独立保存 Key + 明文切换 + OpenAI 兼容 + 真实连通性测试）
     const settingsModal = document.getElementById('settings-modal');
     let draftChatProfiles = createDefaultChatProfiles();
+    let draftSummaryProfiles = createDefaultSummaryProfiles();
     let draftEmbedProfiles = createDefaultEmbedProfiles();
     let activeChatProv = 'gemini';
+    let activeSummaryProv = 'same';
     let activeEmbedProv = 'same';
 
     function getCachedFetchedModels() {
@@ -7685,7 +8184,8 @@ function bindEvents() {
         });
     }
 
-    bindCustomModelSelect('cfg-chat-model', '对话/总结模型');
+    bindCustomModelSelect('cfg-chat-model', '主对话模型');
+    bindCustomModelSelect('cfg-summary-model', '总结/打标签模型');
     bindCustomModelSelect('cfg-embed-model', '向量模型');
     bindCustomModelSelect('cfg-rerank-model', '重排模型');
 
@@ -7694,6 +8194,16 @@ function bindEvents() {
         const cached = getCachedFetchedModels()[pKey] || {};
         const chatList = customChatList || cached.chat || PRESET_MODELS[pKey].chat;
         setSelectOptionsWithCustom(document.getElementById('cfg-chat-model'), chatList, selectedChat);
+    }
+
+    function populateSummaryModelSelect(summaryProvider, customChatList = null, selectedSummary = '') {
+        const effectiveProv = (!summaryProvider || summaryProvider === 'same')
+            ? (document.getElementById('cfg-api-provider').value || 'gemini')
+            : summaryProvider;
+        const pKey = normalizeProvider(effectiveProv);
+        const cached = getCachedFetchedModels()[pKey] || {};
+        const list = customChatList || cached.chat || PRESET_MODELS[pKey].chat;
+        setSelectOptionsWithCustom(document.getElementById('cfg-summary-model'), list, selectedSummary);
     }
 
     function populateEmbedRerankSelects(embedProvider, customEmbedList = null, selectedEmbed = '', customRerankList = null, selectedRerank = '') {
@@ -7788,6 +8298,47 @@ function bindEvents() {
         baseEl.placeholder = def.basePlaceholder;
         populateChatModelSelect(p, null, prof.model || def.chatModel);
         setApiTestStatus('chat-api-test-status', '', '');
+    }
+
+    function saveDraftSummaryForm(sp) {
+        const mode = sp || 'same';
+        if (mode === 'same') {
+            const chatP = normalizeProvider(activeChatProv);
+            const def = PROVIDER_DEFAULTS[chatP];
+            draftSummaryProfiles[chatP] = {
+                ...draftSummaryProfiles[chatP],
+                model: getSelectCleanValue('cfg-summary-model', def.chatModel)
+            };
+            return;
+        }
+        const p = normalizeProvider(mode);
+        const def = PROVIDER_DEFAULTS[p];
+        draftSummaryProfiles[p] = {
+            key: document.getElementById('cfg-summary-key').value.trim(),
+            base: document.getElementById('cfg-summary-base').value.trim() || def.base,
+            model: getSelectCleanValue('cfg-summary-model', def.chatModel)
+        };
+    }
+
+    function loadDraftSummaryForm(sp) {
+        const mode = sp || 'same';
+        const effP = mode === 'same' ? activeChatProv : normalizeProvider(mode);
+        const def = PROVIDER_DEFAULTS[effP];
+        if (mode !== 'same') {
+            const prof = draftSummaryProfiles[effP] || { key: '', base: def.base, model: def.chatModel };
+            const keyEl = document.getElementById('cfg-summary-key');
+            const baseEl = document.getElementById('cfg-summary-base');
+            keyEl.value = prof.key || '';
+            keyEl.placeholder = def.keyPlaceholder;
+            baseEl.value = prof.base || def.base;
+            baseEl.placeholder = def.basePlaceholder;
+            populateSummaryModelSelect(mode, null, prof.model || def.chatModel);
+        } else {
+            const prof = draftSummaryProfiles[effP];
+            const fallbackModel = getSelectCleanValue('cfg-chat-model', def.chatModel);
+            populateSummaryModelSelect('same', null, prof?.model || fallbackModel);
+        }
+        setApiTestStatus('summary-api-test-status', '', '');
     }
 
     function saveDraftEmbedForm(ep) {
@@ -7911,6 +8462,9 @@ function bindEvents() {
             const base = document.getElementById('cfg-gemini-base').value;
             const res = await fetchModelCatalog(provider, key, base);
             populateChatModelSelect(res.pKey, res.chatModels, getSelectCleanValue('cfg-chat-model', PROVIDER_DEFAULTS[res.pKey].chatModel));
+            if ((document.getElementById('cfg-summary-provider').value || 'same') === 'same') {
+                populateSummaryModelSelect('same', res.chatModels, getSelectCleanValue('cfg-summary-model', PROVIDER_DEFAULTS[res.pKey].chatModel));
+            }
             if ((document.getElementById('cfg-embed-provider').value || 'same') === 'same') {
                 populateEmbedRerankSelects('same', res.embedModels, getSelectCleanValue('cfg-embed-model', PROVIDER_DEFAULTS[res.pKey].embedModel), res.rerankModels, getSelectCleanValue('cfg-rerank-model', PROVIDER_DEFAULTS[res.pKey].rerankModel));
             }
@@ -7921,6 +8475,49 @@ function bindEvents() {
             btn.disabled = false;
             btn.textContent = '🔄 拉取对话模型';
         }
+    });
+
+    document.getElementById('btn-fetch-summary-models').addEventListener('click', async () => {
+        const btn = document.getElementById('btn-fetch-summary-models');
+        btn.disabled = true;
+        btn.textContent = '⏳ 拉取中...';
+        try {
+            const sp = document.getElementById('cfg-summary-provider').value || 'same';
+            const provider = sp === 'same' ? (document.getElementById('cfg-api-provider').value || 'gemini') : sp;
+            const key = sp === 'same'
+                ? document.getElementById('cfg-gemini-key').value
+                : document.getElementById('cfg-summary-key').value;
+            const base = sp === 'same'
+                ? document.getElementById('cfg-gemini-base').value
+                : document.getElementById('cfg-summary-base').value;
+            const res = await fetchModelCatalog(provider, key, base);
+            populateSummaryModelSelect(sp, res.chatModels, getSelectCleanValue('cfg-summary-model', PROVIDER_DEFAULTS[res.pKey].chatModel));
+            showToast('总结模型拉取成功', `共获取 ${res.chatModels.length} 个候选模型`, 'success');
+        } catch (err) {
+            showToast('拉取总结模型失败', err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '🔄 拉取总结模型';
+        }
+    });
+
+    function resetBaseUrlField(inputId, rawProvider, draftMap) {
+        const p = normalizeProvider(rawProvider);
+        const defBase = PROVIDER_DEFAULTS[p].base;
+        const inputEl = document.getElementById(inputId);
+        if (inputEl) inputEl.value = defBase;
+        if (draftMap && draftMap[p]) draftMap[p].base = defBase;
+        showToast('已恢复默认 Base URL', `默认地址：${defBase}`, 'info', 2400);
+    }
+
+    document.getElementById('btn-reset-chat-base')?.addEventListener('click', () => {
+        resetBaseUrlField('cfg-gemini-base', document.getElementById('cfg-api-provider').value, draftChatProfiles);
+    });
+    document.getElementById('btn-reset-summary-base')?.addEventListener('click', () => {
+        resetBaseUrlField('cfg-summary-base', document.getElementById('cfg-summary-provider').value, draftSummaryProfiles);
+    });
+    document.getElementById('btn-reset-embed-base')?.addEventListener('click', () => {
+        resetBaseUrlField('cfg-embed-base', document.getElementById('cfg-embed-provider').value, draftEmbedProfiles);
     });
 
     document.getElementById('btn-fetch-embed-models').addEventListener('click', async () => {
@@ -7948,6 +8545,7 @@ function bindEvents() {
     });
 
     let chatTestState = null;
+    let summaryTestState = null;
     let embedTestState = null;
 
     function abortApiTestState(cur, btnId, defaultBtnText, statusId, reasonMsg) {
@@ -7974,6 +8572,14 @@ function bindEvents() {
         return true;
     }
 
+    function abortSummaryApiTest(reasonMsg) {
+        const cur = summaryTestState;
+        if (!cur) return false;
+        summaryTestState = null;
+        abortApiTestState(cur, 'btn-test-summary-api', '🧪 测试总结', 'summary-api-test-status', reasonMsg);
+        return true;
+    }
+
     function abortEmbedApiTest(reasonMsg) {
         const cur = embedTestState;
         if (!cur) return false;
@@ -7982,20 +8588,18 @@ function bindEvents() {
         return true;
     }
 
-    // 1A 真实对话/总结接口测试
-    document.getElementById('btn-test-chat-api').addEventListener('click', async () => {
-        if (chatTestState) {
-            abortChatApiTest('⏹️ 已取消对话测试');
+    async function runChatOrSummaryEndpointTest({
+        getSlot, setSlot, abortFn, btnId, defaultBtnText, statusId,
+        cancelMsg, okLabel, okToastTitle, failToastTitle, emptyKeyMsg,
+        provider, rawKey, rawBase, model
+    }) {
+        if (getSlot()) {
+            abortFn(cancelMsg);
             return;
         }
-        const btn = document.getElementById('btn-test-chat-api');
-        const provider = normalizeProvider(document.getElementById('cfg-api-provider').value);
-        const rawKey = document.getElementById('cfg-gemini-key').value.trim();
-        const rawBase = document.getElementById('cfg-gemini-base').value.trim();
-        const model = getSelectCleanValue('cfg-chat-model', PROVIDER_DEFAULTS[provider].chatModel);
-
+        const btn = document.getElementById(btnId);
         if (!rawKey) {
-            setApiTestStatus('chat-api-test-status', 'warn', '⚠️ 请先填写对话接口 API Key');
+            setApiTestStatus(statusId, 'warn', emptyKeyMsg);
             return;
         }
         const mismatch = checkKeyProviderMismatch(provider, rawKey);
@@ -8003,7 +8607,7 @@ function bindEvents() {
 
         const controller = new AbortController();
         const curState = { controller, timer: null, manualAbort: false, timedOut: false };
-        chatTestState = curState;
+        setSlot(curState);
         curState.timer = setTimeout(() => {
             curState.timedOut = true;
             controller.abort();
@@ -8011,7 +8615,7 @@ function bindEvents() {
 
         btn.textContent = '⏹️ 取消测试';
         btn.style.color = 'var(--color-danger)';
-        setApiTestStatus('chat-api-test-status', 'warn', `⏳ 正在向 [${model}] 发送测试请求...（可点击右侧「取消测试」随时中断）${mismatch ? ` ｜ ⚠️ ${mismatch}` : ''}`);
+        setApiTestStatus(statusId, 'warn', `⏳ 正在向 [${model}] 发送测试请求...（可点击右侧「取消测试」随时中断）${mismatch ? ` ｜ ⚠️ ${mismatch}` : ''}`);
         const startMs = Date.now();
         try {
             let replyText = '';
@@ -8063,23 +8667,76 @@ function bindEvents() {
             }
             if (curState.manualAbort) return;
             const costMs = Date.now() - startMs;
-            const okMsg = `✅ 对话推理测试通过！模型 [${model}] 耗时 ${costMs}ms，回复：「${(replyText || 'OK').slice(0, 40)}」`;
-            setApiTestStatus('chat-api-test-status', mismatch ? 'warn' : 'ok', mismatch ? `${okMsg}（注：${mismatch}）` : okMsg);
-            showToast('对话接口可用', `[${model}] 真实响应成功 (${costMs}ms)`, 'success');
+            const okMsg = `✅ ${okLabel}通过！模型 [${model}] 耗时 ${costMs}ms，回复：「${(replyText || 'OK').slice(0, 40)}」`;
+            setApiTestStatus(statusId, mismatch ? 'warn' : 'ok', mismatch ? `${okMsg}（注：${mismatch}）` : okMsg);
+            showToast(okToastTitle, `[${model}] 真实响应成功 (${costMs}ms)`, 'success');
         } catch (err) {
             if (curState.manualAbort) return;
             const errMsg = (curState.timedOut || err.name === 'AbortError') ? '请求超时 (25s)，上游节点响应过慢或被墙' : err.message;
-            setApiTestStatus('chat-api-test-status', 'err', `❌ 测试失败 (${model})：${errMsg}`);
-            showToast('对话测试失败', errMsg, 'error');
+            setApiTestStatus(statusId, 'err', `❌ 测试失败 (${model})：${errMsg}`);
+            showToast(failToastTitle, errMsg, 'error');
         } finally {
             clearTimeout(curState.timer);
-            if (chatTestState === curState) {
-                chatTestState = null;
+            if (getSlot() === curState) {
+                setSlot(null);
                 btn.disabled = false;
-                btn.textContent = '🧪 测试对话';
+                btn.textContent = defaultBtnText;
                 btn.style.color = '';
             }
         }
+    }
+
+    // 1A 真实主对话接口测试
+    document.getElementById('btn-test-chat-api').addEventListener('click', () => {
+        const provider = normalizeProvider(document.getElementById('cfg-api-provider').value);
+        return runChatOrSummaryEndpointTest({
+            getSlot: () => chatTestState,
+            setSlot: (v) => { chatTestState = v; },
+            abortFn: abortChatApiTest,
+            btnId: 'btn-test-chat-api',
+            defaultBtnText: '🧪 测试对话',
+            statusId: 'chat-api-test-status',
+            cancelMsg: '⏹️ 已取消对话测试',
+            okLabel: '对话推理测试',
+            okToastTitle: '对话接口可用',
+            failToastTitle: '对话测试失败',
+            emptyKeyMsg: '⚠️ 请先填写对话接口 API Key',
+            provider,
+            rawKey: document.getElementById('cfg-gemini-key').value.trim(),
+            rawBase: document.getElementById('cfg-gemini-base').value.trim(),
+            model: getSelectCleanValue('cfg-chat-model', PROVIDER_DEFAULTS[provider].chatModel)
+        });
+    });
+
+    // 1B 真实总结/打标签接口测试
+    document.getElementById('btn-test-summary-api').addEventListener('click', () => {
+        const sp = document.getElementById('cfg-summary-provider').value || 'same';
+        const provider = sp === 'same'
+            ? normalizeProvider(document.getElementById('cfg-api-provider').value)
+            : normalizeProvider(sp);
+        const rawKey = sp === 'same'
+            ? document.getElementById('cfg-gemini-key').value.trim()
+            : document.getElementById('cfg-summary-key').value.trim();
+        const rawBase = sp === 'same'
+            ? document.getElementById('cfg-gemini-base').value.trim()
+            : document.getElementById('cfg-summary-base').value.trim();
+        return runChatOrSummaryEndpointTest({
+            getSlot: () => summaryTestState,
+            setSlot: (v) => { summaryTestState = v; },
+            abortFn: abortSummaryApiTest,
+            btnId: 'btn-test-summary-api',
+            defaultBtnText: '🧪 测试总结',
+            statusId: 'summary-api-test-status',
+            cancelMsg: '⏹️ 已取消总结测试',
+            okLabel: '总结推理测试',
+            okToastTitle: '总结接口可用',
+            failToastTitle: '总结测试失败',
+            emptyKeyMsg: `⚠️ 请先填写${sp === 'same' ? '对话(共用)' : '总结专用'} API Key`,
+            provider,
+            rawKey,
+            rawBase,
+            model: getSelectCleanValue('cfg-summary-model', PROVIDER_DEFAULTS[provider].chatModel)
+        });
     });
 
     // 1B 真实向量 / Rerank 接口测试
@@ -8230,6 +8887,10 @@ function bindEvents() {
         }
     });
 
+    function toggleSummaryAuthBox(sp) {
+        document.getElementById('cfg-summary-auth-box').style.display = (sp && sp !== 'same') ? 'grid' : 'none';
+    }
+
     function toggleEmbedAuthBox(ep) {
         document.getElementById('cfg-embed-auth-box').style.display = (ep && ep !== 'same') ? 'grid' : 'none';
     }
@@ -8239,10 +8900,22 @@ function bindEvents() {
         saveDraftChatForm(activeChatProv);
         activeChatProv = normalizeProvider(e.target.value);
         loadDraftChatForm(activeChatProv);
+        if ((document.getElementById('cfg-summary-provider').value || 'same') === 'same') {
+            abortSummaryApiTest();
+            loadDraftSummaryForm('same');
+        }
         if ((document.getElementById('cfg-embed-provider').value || 'same') === 'same') {
             abortEmbedApiTest();
             loadDraftEmbedForm('same');
         }
+    });
+
+    document.getElementById('cfg-summary-provider').addEventListener('change', e => {
+        abortSummaryApiTest();
+        saveDraftSummaryForm(activeSummaryProv);
+        activeSummaryProv = e.target.value || 'same';
+        toggleSummaryAuthBox(activeSummaryProv);
+        loadDraftSummaryForm(activeSummaryProv);
     });
 
     document.getElementById('cfg-embed-provider').addEventListener('change', e => {
@@ -8266,13 +8939,16 @@ function bindEvents() {
     function applyConfigToSettingsModal(preserveTypedKeys = false) {
         ensureProviderProfiles(state.config);
         const oldDraftChat = draftChatProfiles || {};
+        const oldDraftSummary = draftSummaryProfiles || {};
         const oldDraftEmbed = draftEmbedProfiles || {};
         draftChatProfiles = JSON.parse(JSON.stringify(state.config.chatProfiles));
+        draftSummaryProfiles = JSON.parse(JSON.stringify(state.config.summaryProfiles));
         draftEmbedProfiles = JSON.parse(JSON.stringify(state.config.embedProfiles));
 
         if (preserveTypedKeys) {
             for (const p of ['gemini', 'siliconflow', 'openai']) {
                 if (oldDraftChat[p]?.key && !draftChatProfiles[p].key) draftChatProfiles[p].key = oldDraftChat[p].key;
+                if (oldDraftSummary[p]?.key && !draftSummaryProfiles[p].key) draftSummaryProfiles[p].key = oldDraftSummary[p].key;
                 if (oldDraftEmbed[p]?.key && !draftEmbedProfiles[p].key) draftEmbedProfiles[p].key = oldDraftEmbed[p].key;
             }
         }
@@ -8283,6 +8959,18 @@ function bindEvents() {
             base: state.config.geminiBase || draftChatProfiles[activeChatProv].base || PROVIDER_DEFAULTS[activeChatProv].base,
             model: state.config.chatModel || draftChatProfiles[activeChatProv].model || PROVIDER_DEFAULTS[activeChatProv].chatModel
         };
+
+        activeSummaryProv = state.config.summaryProvider || 'same';
+        if (activeSummaryProv !== 'same') {
+            const spKey = normalizeProvider(activeSummaryProv);
+            draftSummaryProfiles[spKey] = {
+                key: (preserveTypedKeys ? oldDraftSummary[spKey]?.key : '') || state.config.summaryKey || draftSummaryProfiles[spKey].key || '',
+                base: state.config.summaryBase || draftSummaryProfiles[spKey].base || PROVIDER_DEFAULTS[spKey].base,
+                model: state.config.summaryModel || draftSummaryProfiles[spKey].model || PROVIDER_DEFAULTS[spKey].chatModel
+            };
+        } else {
+            draftSummaryProfiles[activeChatProv].model = state.config.summaryModel || draftSummaryProfiles[activeChatProv]?.model || draftChatProfiles[activeChatProv].model;
+        }
 
         activeEmbedProv = state.config.embedProvider || 'same';
         if (activeEmbedProv !== 'same') {
@@ -8301,6 +8989,10 @@ function bindEvents() {
         document.getElementById('cfg-api-provider').value = activeChatProv;
         loadDraftChatForm(activeChatProv);
 
+        document.getElementById('cfg-summary-provider').value = activeSummaryProv;
+        toggleSummaryAuthBox(activeSummaryProv);
+        loadDraftSummaryForm(activeSummaryProv);
+
         document.getElementById('cfg-embed-provider').value = activeEmbedProv;
         toggleEmbedAuthBox(activeEmbedProv);
         loadDraftEmbedForm(activeEmbedProv);
@@ -8318,6 +9010,7 @@ function bindEvents() {
         document.getElementById('cfg-custom-cot-tag').value = state.config.customCotTag || 'thinking';
         document.getElementById('cfg-custom-cot-prompt').value = state.config.customCotPrompt || '';
         document.getElementById('cfg-send-timestamps').checked = state.config.sendTimestamps !== false;
+        document.getElementById('cfg-cache-optimized-prompt').checked = state.config.cacheOptimizedPrompt !== false;
         updateTimestampInheritLabels(state.config.sendTimestamps !== false);
         toggleCustomCotBox();
         document.getElementById('cfg-github-pat').value = state.config.githubPat;
@@ -8346,6 +9039,7 @@ function bindEvents() {
 
     const closeSettings = () => {
         abortChatApiTest();
+        abortSummaryApiTest();
         abortEmbedApiTest();
         resetSecretInputsVisibility();
         settingsModal.classList.remove('open');
@@ -8361,8 +9055,10 @@ function bindEvents() {
             return;
         }
         const curFormChatProv = normalizeProvider(document.getElementById('cfg-api-provider').value);
+        const curFormSumProv = document.getElementById('cfg-summary-provider').value || 'same';
         const curFormEmbedProv = document.getElementById('cfg-embed-provider').value || 'same';
         saveDraftChatForm(curFormChatProv);
+        saveDraftSummaryForm(curFormSumProv);
         if (curFormEmbedProv !== 'same') saveDraftEmbedForm(curFormEmbedProv);
         showLoading('CONNECTING GITHUB', '正在验证仓库权限并同步云端配置、隔间与历史对话...');
         try {
@@ -8407,10 +9103,13 @@ function bindEvents() {
         const inputBranchTimestampMode = ['on', 'off'].includes(rawInputTsMode) ? rawInputTsMode : 'inherit';
 
         const provider = normalizeProvider(document.getElementById('cfg-api-provider').value);
+        const summaryProvider = document.getElementById('cfg-summary-provider').value || 'same';
+        const effectiveSumProv = summaryProvider === 'same' ? provider : normalizeProvider(summaryProvider);
         const embedProvider = document.getElementById('cfg-embed-provider').value || 'same';
         const effectiveEmbedProv = embedProvider === 'same' ? provider : normalizeProvider(embedProvider);
 
         saveDraftChatForm(provider);
+        saveDraftSummaryForm(summaryProvider === 'same' ? 'same' : effectiveSumProv);
         if (embedProvider !== 'same') {
             saveDraftEmbedForm(effectiveEmbedProv);
         } else {
@@ -8427,6 +9126,18 @@ function bindEvents() {
             state.config.geminiKey = draftChatProfiles[provider].key;
             state.config.geminiBase = draftChatProfiles[provider].base || PROVIDER_DEFAULTS[provider].base;
             state.config.chatModel = draftChatProfiles[provider].model || PROVIDER_DEFAULTS[provider].chatModel;
+
+            state.config.summaryProvider = summaryProvider;
+            state.config.summaryProfiles = JSON.parse(JSON.stringify(draftSummaryProfiles));
+            if (summaryProvider !== 'same') {
+                state.config.summaryKey = draftSummaryProfiles[effectiveSumProv].key;
+                state.config.summaryBase = draftSummaryProfiles[effectiveSumProv].base || PROVIDER_DEFAULTS[effectiveSumProv].base;
+                state.config.summaryModel = draftSummaryProfiles[effectiveSumProv].model || PROVIDER_DEFAULTS[effectiveSumProv].chatModel;
+            } else {
+                state.config.summaryKey = '';
+                state.config.summaryBase = PROVIDER_DEFAULTS[provider].base;
+                state.config.summaryModel = draftSummaryProfiles[provider].model || state.config.chatModel || PROVIDER_DEFAULTS[provider].chatModel;
+            }
 
             state.config.embedProvider = embedProvider;
             state.config.embedProfiles = JSON.parse(JSON.stringify(draftEmbedProfiles));
@@ -8459,6 +9170,7 @@ function bindEvents() {
             state.config.customCotTag = sanitizeCotTagName(document.getElementById('cfg-custom-cot-tag').value);
             state.config.customCotPrompt = document.getElementById('cfg-custom-cot-prompt').value.trim();
             state.config.sendTimestamps = document.getElementById('cfg-send-timestamps').checked;
+            state.config.cacheOptimizedPrompt = document.getElementById('cfg-cache-optimized-prompt').checked;
         };
 
         state.config.githubPat = document.getElementById('cfg-github-pat').value.trim();
@@ -8489,9 +9201,11 @@ function bindEvents() {
         ensureProviderProfiles(state.config);
         for (const p of ['gemini', 'siliconflow', 'openai']) {
             if (draftChatProfiles[p]?.key) state.config.chatProfiles[p].key = draftChatProfiles[p].key;
+            if (draftSummaryProfiles[p]?.key) state.config.summaryProfiles[p].key = draftSummaryProfiles[p].key;
             if (draftEmbedProfiles[p]?.key) state.config.embedProfiles[p].key = draftEmbedProfiles[p].key;
         }
         state.config.geminiKey = draftChatProfiles[provider]?.key || '';
+        state.config.summaryKey = summaryProvider !== 'same' ? (draftSummaryProfiles[effectiveSumProv]?.key || '') : '';
         state.config.embedKey = embedProvider !== 'same' ? (draftEmbedProfiles[effectiveEmbedProv]?.key || '') : '';
         if (wasAlreadySynced) {
             applyFormNonKeySettingsToConfig();
@@ -8508,6 +9222,12 @@ function bindEvents() {
                 // 云端已有配置，保留本地填写的 API Key 并对齐当前 active provider 的 key 引用
                 const pulledChatProv = normalizeProvider(state.config.apiProvider);
                 state.config.geminiKey = state.config.chatProfiles[pulledChatProv]?.key || state.config.geminiKey || '';
+                if (state.config.summaryProvider !== 'same') {
+                    const pulledSp = normalizeProvider(state.config.summaryProvider);
+                    state.config.summaryKey = state.config.summaryProfiles[pulledSp]?.key || state.config.summaryKey || '';
+                } else {
+                    state.config.summaryKey = '';
+                }
                 if (state.config.embedProvider !== 'same') {
                     const pulledEp = normalizeProvider(state.config.embedProvider);
                     state.config.embedKey = state.config.embedProfiles[pulledEp]?.key || state.config.embedKey || '';
@@ -9034,12 +9754,6 @@ function bindEvents() {
         userInputEl.focus();
     });
     document.getElementById('btn-send-msg').addEventListener('click', handleSendChatMessage);
-    userInputEl.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSendChatMessage();
-        }
-    });
 
     // 附件上传、粘贴截图/文件、拖拽上传、图片预览弹窗
     const chatFileInputEl = document.getElementById('chat-file-input');
