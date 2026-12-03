@@ -1674,6 +1674,14 @@
             text-overflow: ellipsis;
         }
 
+        .dock-filter-wrap {
+            transition: opacity 0.18s ease;
+        }
+
+        .dock-filter-wrap.recall-off {
+            opacity: 0.48;
+        }
+
         .dock-input-row {
             display: flex;
             align-items: flex-end;
@@ -2684,8 +2692,8 @@
                 align-items: center;
                 justify-content: space-between;
                 flex-wrap: nowrap;
-                gap: 6px;
-                font-size: 11.5px;
+                gap: 5px;
+                font-size: 11px;
                 color: var(--color-text-light);
             }
 
@@ -2715,9 +2723,9 @@
             #chat-tag-filter {
                 height: 24px;
                 padding: 0 6px;
-                max-width: 112px;
-                min-width: 70px;
-                font-size: 11.5px !important;
+                max-width: 98px;
+                min-width: 62px;
+                font-size: 11px !important;
             }
 
             #chat-attachment-bar {
@@ -3055,17 +3063,21 @@
     <footer class="bottom-dock">
         <div class="dock-toolbar">
             <div class="dock-toolbar-left">
-                <label class="dock-auto-label" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="开启后，每达到设定轮数将自动增量总结未归档新楼层，按情节拆分为多条记忆切片并入库">
-                    <input type="checkbox" id="chk-auto-archive">
-                    <span>每 <strong id="lbl-auto-turns">5</strong> 轮自动<span class="dock-txt-full">总结入库</span><span class="dock-txt-short">总结</span></span>
+                <label class="dock-auto-label" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="开启后，发消息或重Roll时自动向量检索长期记忆；关闭后跳过召回（省向量费用），需要回忆时再手动勾选">
+                    <input type="checkbox" id="chk-auto-recall">
+                    <span><span class="dock-txt-full">开启</span>召回<span class="dock-txt-full">记忆</span></span>
                 </label>
-                <span class="toolbar-sep" style="opacity:0.4;">|</span>
-                <div class="dock-filter-wrap" style="display:inline-flex;align-items:center;gap:4px;min-width:0;">
-                    <span style="white-space:nowrap;"><span class="dock-txt-full">召回</span>过滤:</span>
+                <div class="dock-filter-wrap" id="dock-recall-filter-wrap" style="display:inline-flex;align-items:center;gap:4px;min-width:0;">
+                    <span style="white-space:nowrap;"><span class="dock-txt-full">标签</span>过滤:</span>
                     <select id="chat-tag-filter" class="chuqing-input">
                         <option value="">全部标签 (Top-5)</option>
                     </select>
                 </div>
+                <span class="toolbar-sep" style="opacity:0.4;">|</span>
+                <label class="dock-auto-label" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="开启后，每达到设定轮数将自动增量总结未归档新楼层，按情节拆分为多条记忆切片并入库">
+                    <input type="checkbox" id="chk-auto-archive">
+                    <span>每 <strong id="lbl-auto-turns">5</strong> 轮自动<span class="dock-txt-full">总结入库</span><span class="dock-txt-short">总结</span></span>
+                </label>
             </div>
 
             <div class="dock-toolbar-right">
@@ -4224,6 +4236,7 @@ const state = {
         summaryPrompt: DEFAULT_SUMMARY_PROMPT,
         recallExcludeRecentFloors: 0,
         contextTurns: 6,
+        autoRecallEnabled: false,
         autoArchiveEnabled: false,
         autoHideAfterArchive: false,
         autoHideKeepFloors: 4,
@@ -5196,6 +5209,7 @@ function buildSyncedConfigPayload() {
         summaryPrompt: typeof state.config.summaryPrompt === 'string' && state.config.summaryPrompt.trim() ? state.config.summaryPrompt : DEFAULT_SUMMARY_PROMPT,
         recallExcludeRecentFloors: (Number.isFinite(Number(state.config.recallExcludeRecentFloors)) && Number(state.config.recallExcludeRecentFloors) >= 0) ? Math.min(500, parseInt(state.config.recallExcludeRecentFloors, 10)) : 0,
         contextTurns: (Number.isFinite(Number(state.config.contextTurns)) && Number(state.config.contextTurns) >= 0) ? parseInt(state.config.contextTurns, 10) : 6,
+        autoRecallEnabled: Boolean(state.config.autoRecallEnabled),
         autoArchiveEnabled: Boolean(state.config.autoArchiveEnabled),
         autoHideAfterArchive: Boolean(state.config.autoHideAfterArchive),
         autoHideKeepFloors: (Number.isFinite(Number(state.config.autoHideKeepFloors)) && Number(state.config.autoHideKeepFloors) >= 0) ? parseInt(state.config.autoHideKeepFloors, 10) : 4,
@@ -5355,6 +5369,7 @@ function applySyncedConfigFromRemote(remoteCfg) {
     if (Number.isFinite(Number(remoteCfg.contextTurns)) && Number(remoteCfg.contextTurns) >= 0) {
         state.config.contextTurns = Math.min(200, parseInt(remoteCfg.contextTurns, 10));
     }
+    if (typeof remoteCfg.autoRecallEnabled === 'boolean') state.config.autoRecallEnabled = remoteCfg.autoRecallEnabled;
     if (typeof remoteCfg.autoArchiveEnabled === 'boolean') state.config.autoArchiveEnabled = remoteCfg.autoArchiveEnabled;
     if (typeof remoteCfg.autoHideAfterArchive === 'boolean') state.config.autoHideAfterArchive = remoteCfg.autoHideAfterArchive;
     if (Number.isFinite(Number(remoteCfg.autoHideKeepFloors)) && Number(remoteCfg.autoHideKeepFloors) >= 0) {
@@ -6797,6 +6812,7 @@ function loadLocalState() {
         state.config.autoHideKeepFloors = (Number.isFinite(Number(state.config.autoHideKeepFloors)) && Number(state.config.autoHideKeepFloors) >= 0)
             ? parseInt(state.config.autoHideKeepFloors, 10)
             : 4;
+        state.config.autoRecallEnabled = Boolean(state.config.autoRecallEnabled);
         state.config.autoHideAfterArchive = Boolean(state.config.autoHideAfterArchive);
         state.config.collapseHiddenBars = Boolean(state.config.collapseHiddenBars);
         state.config.streamingEnabled = state.config.streamingEnabled !== false;
@@ -7818,6 +7834,9 @@ function renderAllUI() {
     renderDrawerSlices();
     renderChatMessages();
     document.getElementById('lbl-auto-turns').textContent = state.config.autoTurns;
+    const recallChk = document.getElementById('chk-auto-recall');
+    if (recallChk) recallChk.checked = Boolean(state.config.autoRecallEnabled);
+    document.getElementById('dock-recall-filter-wrap')?.classList.toggle('recall-off', !state.config.autoRecallEnabled);
     document.getElementById('chk-auto-archive').checked = Boolean(state.config.autoArchiveEnabled);
     document.getElementById('companion-recall-count').textContent = `Top-${state.config.topK} 检索`;
     const modeSelect = document.getElementById('quick-ai-mode');
@@ -8505,8 +8524,9 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
     const cotBodyEl = liveCard.querySelector('#live-cot-body');
     const textEl = liveCard.querySelector('#live-gen-text');
 
+    const shouldRecall = Boolean(state.config.autoRecallEnabled) && Boolean(effectiveRecallQuery);
     const liveState = {
-        phase: 'recalling',
+        phase: shouldRecall ? 'recalling' : 'waiting',
         thinking: '',
         text: '',
         cotLabel: state.config.cotMode === 'custom' ? sanitizeCotTagName(state.config.customCotTag) : '思考过程',
@@ -8541,8 +8561,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
     const filterTag = document.getElementById('chat-tag-filter').value;
     let recalled = [];
     try {
-        // 1. 向量检索 Top-K 记忆（支持在设置中屏蔽最近 N 楼来源切片）
-        recalled = effectiveRecallQuery
+        // 1. 向量检索 Top-K 记忆（仅在手动开启「召回记忆」开关时执行；支持在设置中屏蔽最近 N 楼来源切片）
+        recalled = shouldRecall
             ? await retrieveTopKMemories(effectiveRecallQuery, filterTag, state.config.topK, state.config.minScore, { chatHistory: contextHistory })
             : [];
         if (myGen.stoppedByUser || controller.signal.aborted) {
@@ -11409,6 +11429,18 @@ function bindEvents() {
     });
 
     // 底部聊天控制
+    document.getElementById('chk-auto-recall')?.addEventListener('change', e => {
+        state.config.autoRecallEnabled = e.target.checked;
+        document.getElementById('dock-recall-filter-wrap')?.classList.toggle('recall-off', !state.config.autoRecallEnabled);
+        saveLocalState();
+        scheduleGlobalProfileSync('Toggle auto-recall');
+        showToast(
+            e.target.checked ? '已开启对话记忆召回' : '已关闭对话记忆召回',
+            e.target.checked ? `发送消息时将自动检索 Top-${state.config.topK} 相关长期记忆` : '后续对话将跳过记忆检索直接发送，需要回忆时再勾选开启',
+            'info'
+        );
+    });
+
     document.getElementById('chk-auto-archive').addEventListener('change', e => {
         state.config.autoArchiveEnabled = e.target.checked;
         saveLocalState();
