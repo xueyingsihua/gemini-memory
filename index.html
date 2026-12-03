@@ -2998,7 +2998,12 @@
                             <option value="summarize">✨ AI 智能拆分为多条记忆切片 (推荐)</option>
                             <option value="summarize_single">📄 AI 压成 1 条精简摘要</option>
                         </select>
-                        <input type="text" id="quick-event-input" class="chuqing-input" placeholder="事件类型 (如: 日常/约定)" style="width:140px;height:28px;padding:2px 8px;font-size:12px;">
+                        <span style="display:inline-flex;align-items:center;gap:4px;">
+                            <input type="text" id="quick-event-input" class="chuqing-input" placeholder="事件类型 (如: 日常/约定)" style="width:140px;height:28px;padding:2px 8px;font-size:12px;">
+                            <button type="button" class="btn-chuqing" id="btn-clear-quick-event" style="height:28px;padding:0 8px;font-size:12px;flex-shrink:0;" title="清空事件类型（归档后不会自动清空，方便连续录入同类型事件）">
+                                <i class="fa-solid fa-xmark"></i> 清空
+                            </button>
+                        </span>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                         <button class="btn-chuqing bot-style" id="btn-companion-open-preview" type="button" title="让 AI 拆分为多条切片并在总结工作台里先预览编辑再存入">
@@ -4378,6 +4383,60 @@ function formatTurnTextWithTimestamp(text, sentAt, fallbackTime) {
     return body ? `<!-- ${ts} -->\n${body}` : `<!-- ${ts} -->`;
 }
 
+function isTimestampCommentInner(inner = '') {
+    const s = String(inner || '').trim();
+    if (!s || s.length > 140 || s.includes('<!--')) return false;
+    if (/^(?:当前时间|发送时间|本地时间|回复时间|消息时间|时间戳|时间|日期|time|timestamp|date|sent[\s_-]?at)\s*[:：\-]?\s*\S+/i.test(s)) {
+        return true;
+    }
+    const core = s.replace(/\s*[（(][^()（）]{0,40}[)）]\s*$/, '').trim();
+    if (/^(?:(?:\d{4}[-/.年]\s*\d{1,2}[-/.月]\s*\d{1,2}日?|\d{1,2}[-/.月]\s*\d{1,2}日?)(?:\s*(?:星期|周)[一二三四五六日天]|\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*)?(?:\s*(?:[T\s]|上午|下午|晚上|凌晨|中午|傍晚|深夜)\s*\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM|Z|[+-]\d{2}:?\d{2}))?)?|(?:(?:星期|周)[一二三四五六日天]\s*)?(?:(?:上午|下午|晚上|凌晨|中午|傍晚|深夜)\s*)?\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM))?)$/i.test(core)) {
+        return true;
+    }
+    return false;
+}
+
+function stripTimestampComments(rawText = '', { hideIncomplete = false } = {}) {
+    const src = String(rawText ?? '');
+    if (!src || !src.includes('<!--')) return src;
+
+    const stashed = [];
+    const stash = (m) => {
+        const idx = stashed.length;
+        stashed.push(m);
+        return `\uE002TSCODE_${idx}\uE003`;
+    };
+    let working = src.replace(/```[^\n`]*\n[\s\S]*?(?:```|$)/g, stash);
+    working = working.replace(/`[^`\n]+`/g, stash);
+
+    let removedAny = false;
+    working = working.replace(/(^|\r?\n)[ \t]*<!--([\s\S]*?)-->[ \t]*(?=\r?\n|$)/g, (full, _lead, inner) => {
+        if (!isTimestampCommentInner(inner)) return full;
+        removedAny = true;
+        return '';
+    });
+    working = working.replace(/([ \t]*)<!--([\s\S]*?)-->([ \t]*)/g, (full, preSp, inner, postSp) => {
+        if (!isTimestampCommentInner(inner)) return full;
+        removedAny = true;
+        return (preSp && postSp) ? ' ' : '';
+    });
+
+    if (hideIncomplete) {
+        working = working.replace(/(^|\r?\n)[ \t]*<!--(?:[ \t]*|[ \t]*(?:\d|当前时间|发送时间|本地时间|回复时间|消息时间|时间戳|时间|日期|time|timestamp|date|sent)[^\n]*)$/i, () => {
+            removedAny = true;
+            return '';
+        });
+    }
+
+    if (!removedAny) return src;
+    working = working
+        .replace(/^\r?\n+/, '')
+        .replace(/\r?\n+$/, '')
+        .replace(/(\r?\n){3,}/g, '\n\n');
+    working = working.replace(/\uE002TSCODE_(\d+)\uE003/g, (_, idx) => stashed[Number(idx)] ?? '');
+    return working;
+}
+
 function escapeHtml(str = '') {
     return String(str)
         .replace(/&/g, '&amp;')
@@ -4387,8 +4446,9 @@ function escapeHtml(str = '') {
 }
 
 // XSS 安全且保护颜文字 (*^▽^*)/(`･ω･´)/(>_<) 等不被误判为 Markdown 的轻量渲染器
-function renderMarkdownSafe(rawText = '') {
-    const src = String(rawText ?? '').replace(/\r\n?/g, '\n').replace(/[\uE000\uE001]/g, '');
+function renderMarkdownSafe(rawText = '', options = {}) {
+    const rawNormalized = String(rawText ?? '').replace(/\r\n?/g, '\n').replace(/[\uE000-\uE003]/g, '');
+    const src = stripTimestampComments(rawNormalized, { hideIncomplete: Boolean(options?.hideIncompleteTimestamp) });
     if (!src) return '';
 
     const codeBlocks = [];
@@ -7691,16 +7751,18 @@ function renderChatMessages(preserveScroll = false) {
         mesDiv.querySelector('.btn-card-delete')?.addEventListener('click', () => openDeleteFloorModal(idx));
 
         mesDiv.querySelector('.btn-card-copy')?.addEventListener('click', () => {
-            const copyText = m.text || (Array.isArray(m.attachments) ? m.attachments.map(a => `[${a.name}]`).join(' ') : '');
+            const cleanBody = m.isUser ? (m.text || '') : stripTimestampComments(m.text || '');
+            const copyText = cleanBody || (Array.isArray(m.attachments) ? m.attachments.map(a => `[${a.name}]`).join(' ') : '');
             navigator.clipboard.writeText(copyText);
             showToast('已复制消息', '内容已复制到剪贴板', 'info');
         });
 
         mesDiv.querySelector('.btn-card-archive')?.addEventListener('click', () => {
+            const cleanBody = m.isUser ? (m.text || '') : stripTimestampComments(m.text || '');
             const attNote = Array.isArray(m.attachments) && m.attachments.length
                 ? m.attachments.map(a => `[附件: ${a.name}${a.textExcerpt ? ` - ${a.textExcerpt}` : ''}]`).join(' ')
                 : '';
-            document.getElementById('quick-archive-text').value = [m.text, attNote].filter(Boolean).join('\n');
+            document.getElementById('quick-archive-text').value = [cleanBody, attNote].filter(Boolean).join('\n');
             switchViewMode('companion');
             showToast('已填入伴侣归档台', '确认标签后点击「生成向量并归档 GitHub」即可', 'info');
         });
@@ -8302,7 +8364,7 @@ function buildChatRequestPayload({
     if (cacheOptimized) {
         const staticParts = [
             personaText || '',
-            includeTimestamps ? '<!-- 对话消息可能附带本地时间戳注释，仅作时间参考，回复请勿输出时间标签 -->' : '',
+            includeTimestamps ? '<!-- 用户消息可能附带本地时间戳注释，仅作时间参考，回复请勿输出任何时间注释标签 -->' : '',
             customCotText || ''
         ];
         if (turns.length === 0) {
@@ -8311,14 +8373,15 @@ function buildChatRequestPayload({
         }
         const sysInstruction = staticParts.filter(Boolean).join('\n\n');
         const recentTurns = turns.map((m, idx) => {
-            const baseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
+            const rawBaseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
+            const baseText = m.isUser ? rawBaseText : stripTimestampComments(rawBaseText);
             let turnText = baseText;
             if (idx < turns.length - 1) {
-                turnText = includeTimestamps ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText;
+                turnText = (includeTimestamps && m.isUser) ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText;
             } else {
                 const tailPrefixParts = [];
                 if (recalledBlock) tailPrefixParts.push(recalledBlock);
-                if (includeTimestamps) {
+                if (includeTimestamps && m.isUser) {
                     if (curTag) tailPrefixParts.push(curTag);
                     const origTs = String(m.sentAt || m.time || '').trim();
                     if (origTs && origTs !== curFull) {
@@ -8344,10 +8407,11 @@ function buildChatRequestPayload({
     ].filter(Boolean).join('\n\n');
 
     const recentTurns = turns.map(m => {
-        const baseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
+        const rawBaseText = m.text || (Array.isArray(m.attachments) && m.attachments.length ? '请查看并分析我上传的附件。' : '');
+        const baseText = m.isUser ? rawBaseText : stripTimestampComments(rawBaseText);
         return {
             role: m.isUser ? 'user' : 'assistant',
-            text: includeTimestamps ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText,
+            text: (includeTimestamps && m.isUser) ? formatTurnTextWithTimestamp(baseText, m.sentAt, m.time) : baseText,
             attachments: Array.isArray(m.attachments) ? m.attachments : []
         };
     });
@@ -8531,7 +8595,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                     }
                     cotBodyEl.scrollTop = cotBodyEl.scrollHeight;
                 }
-                textEl.innerHTML = renderMarkdownSafe(liveState.text);
+                textEl.innerHTML = renderMarkdownSafe(liveState.text, { hideIncompleteTimestamp: true });
                 refreshLiveStatus();
                 if (nearBottom) chatEl.scrollTop = chatEl.scrollHeight;
             }
@@ -8545,7 +8609,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         const commitNow = new Date();
         const commitTime = getTimeStr(commitNow);
         const commitSentAt = getFullTimestampStr(commitNow);
-        const commitText = liveState.text || (liveState.thinking ? '（仅输出了思维过程，未返回正文内容）' : '（模型返回为空）');
+        const cleanedReplyText = stripTimestampComments(liveState.text || '').trim();
+        const commitText = cleanedReplyText || (liveState.thinking ? '（仅输出了思维过程，未返回正文内容）' : '（模型返回为空）');
 
         if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
             appendMessageSwipeInHistory(latestHistory, targetAiIndex, {
@@ -8585,13 +8650,14 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         }
     } catch (err) {
         const isAbort = myGen.stoppedByUser || err?.name === 'AbortError';
-        if (isAbort && (liveState.text.trim() || liveState.thinking.trim())) {
+        const cleanedPartial = stripTimestampComments(liveState.text || '').trim();
+        if (isAbort && (cleanedPartial || liveState.thinking.trim())) {
             const latestHistory = getChatHistory(branchAtStart);
             const commitNow = new Date();
             const commitTime = getTimeStr(commitNow);
             const commitSentAt = getFullTimestampStr(commitNow);
-            const partialText = liveState.text.trim()
-                ? liveState.text.trim()
+            const partialText = cleanedPartial
+                ? cleanedPartial
                 : '（已手动停止生成，以上为思维过程）';
             if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
                 appendMessageSwipeInHistory(latestHistory, targetAiIndex, {
@@ -9613,6 +9679,13 @@ function bindEvents() {
 
     document.getElementById('quick-archive-text')?.addEventListener('input', () => {
         updateQuickArchiveCharCounter();
+    });
+
+    document.getElementById('btn-clear-quick-event')?.addEventListener('click', () => {
+        const evInput = document.getElementById('quick-event-input');
+        if (!evInput) return;
+        evInput.value = '';
+        evInput.focus();
     });
 
     document.getElementById('btn-companion-open-preview')?.addEventListener('click', () => {
