@@ -2021,6 +2021,10 @@
             display: flex;
         }
 
+        #tag-manager-modal {
+            z-index: 1100;
+        }
+
         .modal-card {
             background: var(--base-bg-light);
             border: 1px solid var(--color-border);
@@ -2183,6 +2187,196 @@
             gap: 10px;
         }
 
+        /* 记忆卡片来源楼层徽章 */
+        .slice-card-top {
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .slice-card-top-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .slice-floor-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 7px;
+            border-radius: var(--radius-full);
+            background: rgba(var(--rgb-blue-grey), 0.14);
+            color: var(--color-bot-text);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ✨ 总结归档工作台 (选楼层 + 多切片草稿预览) */
+        .summarize-modal-card {
+            max-width: 720px;
+        }
+
+        .sum-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px dashed rgba(var(--rgb-blue-grey), 0.45);
+            background: rgba(var(--rgb-blue-grey), 0.08);
+            font-size: 12px;
+            color: var(--color-bot-text);
+        }
+
+        .sum-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sum-range-inputs {
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sum-range-inputs.active {
+            display: inline-flex;
+        }
+
+        .sum-range-inputs input {
+            width: 72px;
+            height: 32px;
+            padding: 2px 8px;
+        }
+
+        .sum-char-counter {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--color-text-faded);
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .sum-char-counter.warn {
+            color: var(--base-terracotta);
+            font-weight: 700;
+        }
+
+        .sum-options-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sum-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sum-draft-box {
+            background: var(--color-input);
+            border: 1px dashed var(--color-bot-main);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .sum-draft-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sum-draft-meta {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-bot-text);
+            min-width: 0;
+            word-break: break-word;
+        }
+
+        .sum-draft-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .sum-draft-item {
+            background: var(--base-bg-light);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .sum-draft-item-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .sum-draft-idx {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: rgba(var(--rgb-brown-light), 0.16);
+            color: var(--color-text-strong);
+            flex-shrink: 0;
+        }
+
+        .sum-draft-floor-pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--radius-full);
+            background: rgba(var(--rgb-blue-grey), 0.15);
+            color: var(--color-bot-text);
+            flex-shrink: 0;
+        }
+
+        .sum-draft-event,
+        .sum-draft-tags {
+            min-width: 0;
+            flex: 1 1 130px;
+            height: 30px;
+            padding: 2px 8px;
+            font-size: 12.5px;
+        }
+
+        .sum-draft-text {
+            font-size: 13px;
+            line-height: 1.55;
+            padding: 8px 10px;
+        }
+
         /* ================================================
            10. 顶部消息弹窗 (Toast) - 1:1 电影票打孔遮罩风格
            ================================================ */
@@ -2299,6 +2493,30 @@
             transform: translateY(-3px) rotate(0.5deg);
             box-shadow: var(--shadow-hover-lg);
             cursor: pointer;
+        }
+
+        .memory-slice-card.collapsed .slice-card-text,
+        .memory-slice-card.collapsed .slice-card-footer {
+            display: none;
+        }
+
+        .memory-slice-card.collapsed .slice-card-top {
+            cursor: pointer;
+        }
+
+        .drawer-toolbar-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        #loading-cancel-btn {
+            margin-top: 4px;
+            height: 30px;
+            padding: 0 14px;
+            font-size: 12px;
+            border-radius: var(--radius-full);
+            background: rgba(var(--rgb-bg-light), 0.92);
         }
 
         /* ================================================
@@ -2679,6 +2897,15 @@
                 width: calc(100vw - 32px);
                 max-width: 340px;
             }
+
+            .sum-draft-list {
+                max-height: 250px;
+            }
+
+            .sum-draft-event,
+            .sum-draft-tags {
+                flex: 1 1 100%;
+            }
         }
     </style>
 </head>
@@ -2691,6 +2918,7 @@
 <div id="loading-scene-backdrop">
     <div class="loading-scene-box" id="loading-scene-box" data-text="LOADING SCENE"></div>
     <div class="loading-subtext" id="loading-subtext">正在同步向量与记忆档案...</div>
+    <button type="button" class="btn-chuqing" id="loading-cancel-btn" style="display:none;">✕ 取消操作</button>
 </div>
 
 <div class="app-shell">
@@ -2754,6 +2982,7 @@
                 </div>
 
                 <textarea id="quick-archive-text" class="chuqing-textarea" rows="3" placeholder="把官方 Gemini 总结好的内容（或原对话片段）粘贴到这里..."></textarea>
+                <div class="sum-char-counter" id="quick-archive-charcount">建议单次 3~5 轮（约 2000~6000 字），支持长文自动分段提炼多条切片</div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                     <span style="font-size:12px;color:var(--color-text-light);font-weight:700;">点选 #标签（点一下盖印 𝔖）：</span>
@@ -2766,14 +2995,20 @@
                         <select id="quick-ai-mode" class="chuqing-input" style="width:auto;max-width:100%;height:28px;padding:0 8px;font-size:12px;" title="选择归档入库前的 AI 处理模式">
                             <option value="tag_only">🏷️ 仅 AI 打标签/补事件 (保留原文)</option>
                             <option value="raw">📝 原样入库 (不调 AI)</option>
-                            <option value="summarize">✨ AI 提炼 100 字摘要并补标签</option>
+                            <option value="summarize">✨ AI 智能拆分为多条记忆切片 (推荐)</option>
+                            <option value="summarize_single">📄 AI 压成 1 条精简摘要</option>
                         </select>
                         <input type="text" id="quick-event-input" class="chuqing-input" placeholder="事件类型 (如: 日常/约定)" style="width:140px;height:28px;padding:2px 8px;font-size:12px;">
                     </div>
-                    <button class="btn-chuqing primary" id="btn-submit-archive">
-                        <i class="fa-solid fa-box-archive"></i>
-                        <span>生成向量并归档 GitHub</span>
-                    </button>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <button class="btn-chuqing bot-style" id="btn-companion-open-preview" type="button" title="让 AI 拆分为多条切片并在总结工作台里先预览编辑再存入">
+                            <span>📝 预览多切片</span>
+                        </button>
+                        <button class="btn-chuqing primary" id="btn-submit-archive">
+                            <i class="fa-solid fa-box-archive"></i>
+                            <span>生成向量并归档 GitHub</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -2815,7 +3050,7 @@
     <footer class="bottom-dock">
         <div class="dock-toolbar">
             <div class="dock-toolbar-left">
-                <label class="dock-auto-label" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="开启后，每达到设定轮数自动将近期对话提炼为100字摘要并向量化存入GitHub">
+                <label class="dock-auto-label" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="开启后，每达到设定轮数将自动增量总结未归档新楼层，按情节拆分为多条记忆切片并入库">
                     <input type="checkbox" id="chk-auto-archive">
                     <span>每 <strong id="lbl-auto-turns">5</strong> 轮自动<span class="dock-txt-full">总结入库</span><span class="dock-txt-short">总结</span></span>
                 </label>
@@ -2832,8 +3067,8 @@
                 <button type="button" class="mes-action-link dock-tool-btn" id="btn-floor-manager" title="酒馆式楼层隐藏/显示与上下文轮数管理">
                     <span class="dock-btn-icon">👁️</span><span class="dock-btn-label">楼层管理</span><span id="lbl-floor-badge" class="floor-toolbar-badge"></span>
                 </button>
-                <button type="button" class="mes-action-link dock-tool-btn" id="btn-extract-round" title="将最近对话提炼为 100 字摘要 + 向量化入库 GitHub">
-                    <span class="dock-btn-icon">✨</span><span class="dock-btn-label">手动提取当前回合记忆</span>
+                <button type="button" class="mes-action-link dock-tool-btn" id="btn-extract-round" title="选楼层总结、智能拆分为多条记忆切片并预览编辑后入库">
+                    <span class="dock-btn-icon">✨</span><span class="dock-btn-label">总结归档</span>
                 </button>
                 <button type="button" class="mes-action-link dock-tool-btn" id="btn-clear-chat" title="清空当前屏幕对话（不影响已入库的 GitHub 长期记忆）">
                     <span class="dock-btn-icon">🧹</span><span class="dock-btn-label">清空屏幕对话</span>
@@ -2884,13 +3119,17 @@
     <div class="drawer-body">
         <!-- 搜索与标签筛选栏 -->
         <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;gap:8px;">
-                <input type="text" id="drawer-search-input" class="chuqing-input" placeholder="🔍 搜索记忆内容、事件或日期...">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <input type="text" id="drawer-search-input" class="chuqing-input" style="flex:1;min-width:140px;" placeholder="🔍 搜索记忆内容、事件、楼层或日期...">
                 <button class="btn-chuqing" id="btn-export-json" title="导出当前分支 JSON 备份">导出</button>
+                <button class="btn-chuqing" id="btn-import-json" title="从 JSON 文件无损导入记忆切片（兼容酒馆扩展导出格式）">导入</button>
+                <input type="file" id="import-json-file-input" accept=".json,application/json" style="display:none;">
             </div>
-            <div style="display:flex;gap:8px;">
-                <button class="btn-chuqing" id="btn-reembed-branch" style="height:32px;font-size:12.5px;flex:1;" title="更换 Embedding 模型或维度后，使用当前模型重新生成本隔间全部记忆向量并同步 GitHub">
-                    🔄 重算当前隔间向量
+            <div class="drawer-toolbar-row">
+                <button class="btn-chuqing" id="btn-add-manual-slice" style="height:32px;font-size:12.5px;" title="手动新增一条记忆切片">➕ 新增</button>
+                <button class="btn-chuqing" id="btn-toggle-collapse-slices" style="height:32px;font-size:12.5px;" title="一键折叠或展开记忆卡片正文">🗂️ 折叠</button>
+                <button class="btn-chuqing" id="btn-reembed-branch" style="height:32px;font-size:12.5px;flex:1;min-width:120px;" title="更换 Embedding 模型或维度后，使用当前模型重新生成本隔间全部记忆向量并同步 GitHub">
+                    🔄 重算向量
                 </button>
                 <button class="btn-chuqing" id="btn-toggle-batch-mode" style="height:32px;font-size:12.5px;flex-shrink:0;" title="开启多选以批量删除或批量追加标签">
                     ☑️ 批量管理
@@ -3018,6 +3257,25 @@
             </div>
             <div id="summary-api-test-status" class="api-test-status" style="display:none;"></div>
 
+            <div class="form-group">
+                <label class="form-label">总结切片拆分策略</label>
+                <select id="cfg-auto-slice-mode" class="chuqing-input">
+                    <option value="auto">✨ 智能自适应多切片（推荐 · 1~8 条）</option>
+                    <option value="multi_fine">🔪 精细多切片（按细节拆更细）</option>
+                    <option value="single">📄 合并压成 1 条精简摘要</option>
+                </select>
+                <span class="form-hint">决定自动总结与手动总结工作台的默认拆分粒度；在「✨ 总结归档」弹窗内也可随时临时覆盖。</span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    <span>📝 全局记忆切片总结提示词</span>
+                    <button type="button" class="mes-action-link" id="btn-reset-summary-prompt" title="恢复内置默认多切片总结提示词">↩️ 恢复默认提示词</button>
+                </label>
+                <textarea id="cfg-summary-prompt" class="chuqing-textarea" rows="5" placeholder="自定义记忆提炼提示词（保留 {{tags}} 占位符可自动带入标签池）..."></textarea>
+                <span class="form-hint"><code>{{tags}}</code> 会自动替换为你的标签池；系统会自动追加输出 JSON 结构（<code>{"slices":[...]}</code>）与当前隔间人设参考。</span>
+            </div>
+
             <hr style="border:none;border-top:1px dashed var(--color-border);margin:4px 0;">
 
             <div class="form-group">
@@ -3066,16 +3324,19 @@
                     <div style="display:flex;gap:6px;">
                         <input type="number" id="cfg-top-k" class="chuqing-input" min="1" max="20" value="5" title="最多唤醒前 K 条记忆">
                         <input type="number" id="cfg-min-score" class="chuqing-input" min="0" max="0.95" step="0.02" value="0.38" title="最低相关度阈值 (默认 0.38，低于此值视为无关不召回)">
-                        <input type="number" id="cfg-auto-turns" class="chuqing-input" min="2" max="50" value="5" title="每 N 轮自动总结">
+                        <input type="number" id="cfg-auto-turns" class="chuqing-input" min="1" max="50" value="5" title="每 N 轮自动总结">
                     </div>
                 </div>
             </div>
 
             <div class="form-grid-2">
                 <div class="form-group">
-                    <label class="form-label">携带近期上下文轮数 (0=全部未隐藏)</label>
-                    <input type="number" id="cfg-context-turns" class="chuqing-input" min="0" max="200" value="6" title="1轮=2楼（默认6轮=12楼）；填0发送全部未隐藏楼层">
-                    <span class="form-hint">1 轮 = 2 楼（你+AI）；会先排除已隐藏楼层，再取最近 N 轮。</span>
+                    <label class="form-label">携带近期上下文轮数 / 召回屏蔽近几楼</label>
+                    <div style="display:flex;gap:6px;">
+                        <input type="number" id="cfg-context-turns" class="chuqing-input" min="0" max="200" value="6" title="携带近期上下文轮数：1轮=2楼（默认6轮=12楼）；填0发送全部未隐藏楼层">
+                        <input type="number" id="cfg-exclude-recent-floors" class="chuqing-input" min="0" max="500" value="0" title="屏蔽最近 N 楼来源的已归档切片，避免刚聊完又重复召回 (0=不屏蔽)">
+                    </div>
+                    <span class="form-hint">左: 上下文轮数（1轮=2楼）；右: 屏蔽最近几楼已归档记忆（0=不限制，酒馆 导入的记忆不受影响）。</span>
                 </div>
                 <div class="form-group">
                     <label class="form-label checkbox-inline" style="justify-content:flex-start;gap:6px;cursor:pointer;margin-bottom:4px;">
@@ -3255,7 +3516,7 @@
 <div class="modal-overlay" id="edit-slice-modal">
     <div class="modal-card">
         <div class="modal-header">
-            <span class="modal-title">✏️ 编辑记忆切片</span>
+            <span class="modal-title" id="edit-slice-modal-title">✏️ 编辑记忆切片</span>
             <button class="btn-chuqing icon-only" id="btn-close-edit-slice">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -3558,7 +3819,7 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">🎯 指定区间批量隐藏 / 显示（XX ~ XX 楼）</label>
+                <label class="form-label">🎯 指定区间批量隐藏 / 显示 / 总结（XX ~ XX 楼）</label>
                 <div class="floor-action-row">
                     <span style="font-size:12.5px;">第</span>
                     <input type="number" id="fm-range-start" class="chuqing-input" min="1" placeholder="起" style="width:74px;height:32px;">
@@ -3567,11 +3828,112 @@
                     <span style="font-size:12.5px;">楼</span>
                     <button type="button" class="btn-chuqing" id="btn-fm-hide-range" style="height:32px;padding:0 10px;font-size:12px;">🙈 区间隐藏</button>
                     <button type="button" class="btn-chuqing" id="btn-fm-show-range" style="height:32px;padding:0 10px;font-size:12px;">👁️ 区间显示</button>
+                    <button type="button" class="btn-chuqing bot-style" id="btn-fm-summarize-range" style="height:32px;padding:0 10px;font-size:12px;" title="打开总结工作台并抓取这一楼层区间进行多切片归纳">✨ 总结此区间</button>
                 </div>
             </div>
         </div>
         <div class="modal-footer">
             <button class="btn-chuqing primary" id="btn-done-floor-manager">完成</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================
+     ✨ 总结归档工作台 (选楼层 + 多切片智能拆分 + 可编辑草稿预览)
+     ================================================ -->
+<div class="modal-overlay" id="summarize-studio-modal">
+    <div class="modal-card summarize-modal-card">
+        <div class="modal-header">
+            <span class="modal-title">✨ 总结归档工作台 [<span id="sum-modal-branch">main</span>]</span>
+            <button class="btn-chuqing icon-only" id="btn-close-summarize-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="sum-status-bar">
+                <span id="sum-archived-status">共 0 楼 ｜ 可见 0 楼 ｜ 📍 暂未记录归档楼层</span>
+                <button type="button" class="mes-action-link" id="btn-sum-calibrate-floor" title="手动校准当前隔间「未归档新楼层」的起始楼层游标">✏️ 校准楼层</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">📥 1. 选择要归纳总结的楼层范围</label>
+                <div class="sum-controls-row">
+                    <select id="sum-scrape-mode" class="chuqing-input" style="width:auto;min-width:190px;height:32px;padding:0 8px;font-size:12.5px;">
+                        <option value="unarchived">✨ 未归档新楼层（推荐）</option>
+                        <option value="recent3">最近 3 轮 (6楼)</option>
+                        <option value="recent5">最近 5 轮 (10楼)</option>
+                        <option value="recent10">最近 10 轮 (20楼)</option>
+                        <option value="range">🎯 指定楼层区间 (#起 ~ #止)</option>
+                        <option value="all_visible">📄 全部未隐藏楼层</option>
+                    </select>
+                    <div class="sum-range-inputs" id="sum-range-inputs">
+                        <span style="font-size:12px;">#</span>
+                        <input type="number" id="sum-floor-start" class="chuqing-input" min="1" value="1" placeholder="起">
+                        <span style="font-size:12px;">~ #</span>
+                        <input type="number" id="sum-floor-end" class="chuqing-input" min="1" value="10" placeholder="止">
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--color-text-dark);white-space:nowrap;">
+                        <input type="checkbox" id="sum-include-hidden">
+                        <span>含已隐藏楼层</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--color-text-dark);white-space:nowrap;" title="剔除过往记忆标签、思维链标签及时间戳注释等干扰标记">
+                        <input type="checkbox" id="sum-clean-markup" checked>
+                        <span>🧹 清洗注释</span>
+                    </label>
+                    <button type="button" class="btn-chuqing" id="btn-sum-scrape" style="height:32px;padding:0 10px;font-size:12px;">🔍 抓取楼层</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <textarea id="sum-source-text" class="chuqing-textarea" rows="5" placeholder="点击「🔍 抓取楼层」提取对话正文，也可直接粘贴或手动删改后再交给 AI 总结..."></textarea>
+                <div class="sum-char-counter" id="sum-char-counter">建议单次 3~8 轮或 2000~7500 字，跨越较多情节时 AI 会按事件转折拆分成多条独立记忆切片</div>
+            </div>
+
+            <div class="sum-options-row">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span style="font-size:12px;font-weight:700;color:var(--color-text-strong);">切片模式:</span>
+                    <select id="sum-slice-mode" class="chuqing-input" style="width:auto;max-width:100%;height:30px;padding:0 8px;font-size:12px;">
+                        <option value="auto">✨ AI 智能自适应多切片（推荐）</option>
+                        <option value="multi_fine">🔪 AI 精细拆分多条切片</option>
+                        <option value="single">📌 AI 压成 1 条精简摘要</option>
+                        <option value="tag_only">🏷️ 仅 AI 打标签/补事件（保留原文）</option>
+                        <option value="raw">📝 原样直接入库（不调 AI）</option>
+                    </select>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--color-text-dark);" id="sum-hide-after-wrap">
+                    <input type="checkbox" id="sum-hide-after-save">
+                    <span id="sum-hide-after-hint">存入后自动隐藏旧楼层</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    <span>附加参考 #标签（可不选，AI 会按每条切片独立从标签池匹配）</span>
+                    <button type="button" class="mes-action-link" id="btn-sum-manage-tags">🏷️ 管理标签池</button>
+                </label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                    <input type="text" id="sum-quick-tag-input" class="chuqing-input" style="flex:1;min-width:160px;height:28px;padding:2px 8px;font-size:12px;" placeholder="快速添个参考标签，回车或点右侧加入...">
+                    <button type="button" class="btn-chuqing" id="btn-sum-quick-tag" style="height:28px;padding:0 10px;font-size:12px;">➕ 添标签</button>
+                </div>
+                <div class="tag-picker-bar" id="sum-tag-picker"></div>
+            </div>
+
+            <div class="sum-actions-row">
+                <button type="button" class="btn-chuqing bot-style" id="btn-sum-preview" title="先让 AI 总结拆分成草稿切片，你可以逐条编辑、增删后再存入记忆库">📝 先总结预览</button>
+                <button type="button" class="btn-chuqing primary" id="btn-sum-direct" title="一步完成 AI 多切片总结、计算向量并写入记忆库">⚡ 一键总结并入库</button>
+            </div>
+
+            <div class="sum-draft-box" id="sum-draft-box" style="display:none;">
+                <div class="sum-draft-header">
+                    <span class="sum-draft-meta" id="sum-draft-meta">📋 待存入记忆草稿</span>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn-chuqing" id="btn-sum-add-draft" style="height:28px;padding:0 9px;font-size:12px;">➕ 加一条</button>
+                        <button type="button" class="btn-chuqing" id="btn-sum-discard-drafts" style="height:28px;padding:0 9px;font-size:12px;">🗑️ 放弃草稿</button>
+                        <button type="button" class="btn-chuqing primary" id="btn-sum-commit-drafts" style="height:28px;padding:0 11px;font-size:12px;">💾 确认存入记忆库</button>
+                    </div>
+                </div>
+                <div class="sum-draft-list" id="sum-draft-list"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -3740,6 +4102,12 @@ function normalizeProvider(p) {
     return 'gemini';
 }
 
+function normalizeSliceStrategy(mode) {
+    if (mode === 'auto' || mode === 'auto_multi') return 'auto';
+    if (mode === 'multi_fine' || mode === 'single' || mode === 'tag_only' || mode === 'raw') return mode;
+    return 'auto';
+}
+
 function createDefaultChatProfiles() {
     return {
         gemini: { key: '', base: PROVIDER_DEFAULTS.gemini.base, model: PROVIDER_DEFAULTS.gemini.chatModel },
@@ -3815,6 +4183,15 @@ function ensureProviderProfiles(cfg) {
 
 const DEFAULT_TAGS = ['核心设定', '日常点滴', '重要事件', '偏好习惯', '约定待办', '剧情进度', '感情升温'];
 
+const DEFAULT_SUMMARY_PROMPT = `你是一个专业的长期记忆切片归档助手。你的任务是从对话正文中提炼用于向量检索（RAG）的「独立记忆切片」，而不是笼统的全文梗概。
+规则：
+1. 切片数量自适应：若对话仅包含单一简短场景（如 1~6 楼），提炼 1~2 条切片；若对话跨越多层或包含多个情节/场景/设定细节（如 10~30+ 楼），请按事件转折、关键伏笔、人物关系变化、重要约定或核心设定，自主拆分为多条独立切片（通常每 3~6 楼或每个独立事件/关键细节拆为 1 条切片，单批可输出 2~8 条），切勿把长对话强行压缩成单条而丢失重要细节。
+2. 单条切片长度与质量：每条切片正文（text）控制在 100~220 字，需独立成篇、前因后果清晰，保留具体人名、地点、器物、关键台词或伏笔细节。
+3. 独立打标签与标题：每条切片单独拟定 4~12 字的简短事件名（event），并独立从标签池 [{{tags}}] 中挑选 1~3 个最契合该切片的标签（必要时可自拟 1 个 2~4 字简短新标签）。
+4. 客观忠实不回避：本工具服务于创作与陪伴交流，无论对话涉及日常、冲突还是亲密互动，均须保持客观中立，如实提炼关键情节、人物关系与情感进展，绝不回避、不删减、不说教或模糊化处理。
+严格只输出 JSON（不要 markdown 代码块）：
+{"slices":[{"event":"事件简述","text":"100~220字独立切片内容","tags":["标签1","标签2"]}]}`;
+
 // 全局状态
 const state = {
     config: {
@@ -3838,6 +4215,9 @@ const state = {
         topK: 5,
         minScore: 0.38,
         autoTurns: 5,
+        autoSliceMode: 'auto',
+        summaryPrompt: DEFAULT_SUMMARY_PROMPT,
+        recallExcludeRecentFloors: 0,
         contextTurns: 6,
         autoArchiveEnabled: false,
         autoHideAfterArchive: false,
@@ -3862,6 +4242,7 @@ const state = {
         branchPersonas: {},
         branchUserPersonas: {},
         branchSettings: {},
+        branchArchivedFloors: {},
         customTags: [...DEFAULT_TAGS],
         branchList: ['main', 'daily_life', 'story_branch'],
         sha: null
@@ -3871,9 +4252,15 @@ const state = {
     branchCache: {},
     chatShaCache: {},
     selectedQuickTags: new Set(),
+    selectedSummaryTags: new Set(),
     drawerFilterTag: '',
     lastRecalledSlices: [],
     turnCounter: 0,
+    summaryScrapedRange: null,
+    pendingSummaryDrafts: null,
+    isAutoArchiving: false,
+    slicesCollapsed: false,
+    toggledSliceIds: new Set(),
     editSliceSelectedTags: new Set(),
     editSlicePoolTags: [],
     batchManageMode: false,
@@ -3885,6 +4272,8 @@ const state = {
 /* ============================================================================
    1. 工具函数：电影票 Toast、LOADING SCENE 动画、UUID、日期
    ============================================================================ */
+let activeLoadingAbort = null;
+
 function showToast(title, message = '', type = 'success', duration = 3400) {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
@@ -3904,17 +4293,35 @@ function showToast(title, message = '', type = 'success', duration = 3400) {
     }, duration);
 }
 
-function showLoading(sceneText = 'LOADING SCENE', subText = '正在同步向量与记忆档案...') {
+function showLoading(sceneText = 'LOADING SCENE', subText = '正在同步向量与记忆档案...', options = {}) {
     const backdrop = document.getElementById('loading-scene-backdrop');
     const box = document.getElementById('loading-scene-box');
     const sub = document.getElementById('loading-subtext');
-    box.setAttribute('data-text', sceneText);
-    sub.textContent = subText;
-    backdrop.classList.add('active');
+    const cancelBtn = document.getElementById('loading-cancel-btn');
+    activeLoadingAbort = options?.abortController || null;
+    if (box) box.setAttribute('data-text', sceneText);
+    if (sub) sub.textContent = subText;
+    if (cancelBtn) cancelBtn.style.display = activeLoadingAbort ? 'inline-flex' : 'none';
+    if (backdrop) backdrop.classList.add('active');
+}
+
+function updateLoading(sceneText, subText) {
+    const backdrop = document.getElementById('loading-scene-backdrop');
+    const box = document.getElementById('loading-scene-box');
+    const sub = document.getElementById('loading-subtext');
+    if (sceneText && box) box.setAttribute('data-text', sceneText);
+    if (typeof subText === 'string' && sub) sub.textContent = subText;
+    if (backdrop && !backdrop.classList.contains('active')) {
+        backdrop.classList.add('active');
+    }
 }
 
 function hideLoading() {
-    document.getElementById('loading-scene-backdrop').classList.remove('active');
+    activeLoadingAbort = null;
+    const cancelBtn = document.getElementById('loading-cancel-btn');
+    if (cancelBtn) cancelBtn.style.display = 'none';
+    const backdrop = document.getElementById('loading-scene-backdrop');
+    if (backdrop) backdrop.classList.remove('active');
 }
 
 function generateUUID() {
@@ -4257,7 +4664,13 @@ function getEmbedApiConfig() {
 }
 
 // 调用向量 Embedding API (独立使用 getEmbedApiConfig，支持与对话模型拆分；strict=true 时失败抛错而不静默回退)
-async function getEmbeddingVector(text, strict = false) {
+async function getEmbeddingVector(text, strictOrOpts = false) {
+    const opts = (strictOrOpts && typeof strictOrOpts === 'object') ? strictOrOpts : { strict: Boolean(strictOrOpts) };
+    const strict = Boolean(opts.strict);
+    const signal = opts.signal || null;
+    if (signal?.aborted) {
+        throw Object.assign(new Error('操作已取消'), { name: 'AbortError' });
+    }
     const embedCfg = getEmbedApiConfig();
     const key = embedCfg.key;
     if (!key) {
@@ -4277,6 +4690,7 @@ async function getEmbeddingVector(text, strict = false) {
             if (embedCfg.provider === 'siliconflow') bodyPayload.encoding_format = 'float';
             const res = await fetch(url, {
                 method: 'POST',
+                ...(signal ? { signal } : {}),
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${key}`
@@ -4294,6 +4708,7 @@ async function getEmbeddingVector(text, strict = false) {
                 console.warn('SiliconFlow embedding failed:', lastErr);
             }
         } catch (err) {
+            if (err?.name === 'AbortError' || signal?.aborted) throw err;
             lastErr = err.message || String(err);
             console.warn('SiliconFlow embedding error, falling back:', err);
         }
@@ -4310,6 +4725,7 @@ async function getEmbeddingVector(text, strict = false) {
             const url = `${base}/v1beta/models/${modelName}:embedContent?key=${encodeURIComponent(key)}`;
             const res = await fetch(url, {
                 method: 'POST',
+                ...(signal ? { signal } : {}),
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     model: `models/${modelName}`,
@@ -4325,6 +4741,7 @@ async function getEmbeddingVector(text, strict = false) {
                 lastGeminiErr = `HTTP ${res.status}: ${(await res.text()).slice(0, 120)}`;
             }
         } catch (err) {
+            if (err?.name === 'AbortError' || signal?.aborted) throw err;
             lastGeminiErr = err.message || String(err);
             console.warn(`Embedding model ${modelName} failed, trying fallback:`, err);
         }
@@ -4408,14 +4825,49 @@ async function rerankCandidates(queryText, coarseItems, topK, threshold) {
     }
 }
 
-// 检索当前分支 Top-K 记忆切片（余弦相似度 + 字面关键词加分 + 可选 Rerank + 最低相关度过滤）
-async function retrieveTopKMemories(queryText, filterTag = '', topK = state.config.topK, minScore = state.config.minScore) {
+function computeRecentFloorCutoff(history, excludeFloors = 0) {
+    const n = Math.max(0, Number.isFinite(Number(excludeFloors)) ? parseInt(excludeFloors, 10) : 0);
+    if (n <= 0 || !Array.isArray(history) || history.length === 0) return null;
+    const visibleFloors = [];
+    for (let i = 0; i < history.length; i++) {
+        const m = history[i];
+        if (m && !m.isSystemNotice && !m.hidden) {
+            visibleFloors.push(i + 1);
+        }
+    }
+    if (visibleFloors.length === 0) return null;
+    const cutoffFloor = visibleFloors[Math.max(0, visibleFloors.length - n)];
+    const latestFloor = visibleFloors[visibleFloors.length - 1];
+    return { cutoffFloor, latestFloor };
+}
+
+function filterSlicesOutsideRecentFloors(slices, { history = null, excludeFloors = 0 } = {}) {
+    const list = Array.isArray(slices) ? slices : [];
+    const bounds = computeRecentFloorCutoff(history, excludeFloors);
+    if (!bounds) return list;
+    return list.filter(s => {
+        if (!s || s.sourceChatId) return true;
+        const fEnd = Number(s.floorEnd);
+        if (!Number.isFinite(fEnd) || fEnd < 1) return true;
+        return !(fEnd >= bounds.cutoffFloor && fEnd <= bounds.latestFloor);
+    });
+}
+
+// 检索当前分支 Top-K 记忆切片（余弦相似度 + 字面关键词加分 + 可选 Rerank + 最低相关度过滤 + 可选近期楼层屏蔽）
+async function retrieveTopKMemories(queryText, filterTag = '', topK = state.config.topK, minScore = state.config.minScore, options = {}) {
     const branchData = getCurrentBranchData();
     let candidates = branchData.slices || [];
 
     if (filterTag) {
         candidates = candidates.filter(s => Array.isArray(s.tags) && s.tags.includes(filterTag));
     }
+    const excludeFloors = Number.isFinite(Number(options?.excludeRecentFloors))
+        ? parseInt(options.excludeRecentFloors, 10)
+        : (Number.isFinite(Number(state.config.recallExcludeRecentFloors)) ? parseInt(state.config.recallExcludeRecentFloors, 10) : 0);
+    candidates = filterSlicesOutsideRecentFloors(candidates, {
+        history: options?.chatHistory || null,
+        excludeFloors
+    });
     if (candidates.length === 0) return [];
 
     const queryVec = await getEmbeddingVector(queryText);
@@ -4679,13 +5131,16 @@ function buildSyncedConfigPayload() {
         rerankModel: state.config.rerankModel || 'BAAI/bge-reranker-v2-m3',
         topK: Number.isFinite(Number(state.config.topK)) ? Math.max(1, parseInt(state.config.topK, 10)) : 5,
         minScore: Number.isFinite(Number(state.config.minScore)) ? Number(state.config.minScore) : 0.38,
-        autoTurns: Number.isFinite(Number(state.config.autoTurns)) ? Math.max(2, parseInt(state.config.autoTurns, 10)) : 5,
+        autoTurns: Number.isFinite(Number(state.config.autoTurns)) ? Math.max(1, parseInt(state.config.autoTurns, 10)) : 5,
+        autoSliceMode: normalizeSliceStrategy(state.config.autoSliceMode),
+        summaryPrompt: typeof state.config.summaryPrompt === 'string' && state.config.summaryPrompt.trim() ? state.config.summaryPrompt : DEFAULT_SUMMARY_PROMPT,
+        recallExcludeRecentFloors: (Number.isFinite(Number(state.config.recallExcludeRecentFloors)) && Number(state.config.recallExcludeRecentFloors) >= 0) ? Math.min(500, parseInt(state.config.recallExcludeRecentFloors, 10)) : 0,
         contextTurns: (Number.isFinite(Number(state.config.contextTurns)) && Number(state.config.contextTurns) >= 0) ? parseInt(state.config.contextTurns, 10) : 6,
         autoArchiveEnabled: Boolean(state.config.autoArchiveEnabled),
         autoHideAfterArchive: Boolean(state.config.autoHideAfterArchive),
         autoHideKeepFloors: (Number.isFinite(Number(state.config.autoHideKeepFloors)) && Number(state.config.autoHideKeepFloors) >= 0) ? parseInt(state.config.autoHideKeepFloors, 10) : 4,
         collapseHiddenBars: Boolean(state.config.collapseHiddenBars),
-        quickArchiveMode: ['raw', 'tag_only', 'summarize'].includes(state.config.quickArchiveMode) ? state.config.quickArchiveMode : 'tag_only',
+        quickArchiveMode: ['raw', 'tag_only', 'summarize', 'summarize_single'].includes(state.config.quickArchiveMode) ? state.config.quickArchiveMode : 'tag_only',
         streamingEnabled: state.config.streamingEnabled !== false,
         thinkingLevel: ['default', 'off', 'low', 'medium', 'high', 'xhigh'].includes(state.config.thinkingLevel) ? state.config.thinkingLevel : 'default',
         cotMode: ['native', 'custom', 'off'].includes(state.config.cotMode) ? state.config.cotMode : 'native',
@@ -4826,7 +5281,17 @@ function applySyncedConfigFromRemote(remoteCfg) {
     if (typeof remoteCfg.rerankEnabled === 'boolean') state.config.rerankEnabled = remoteCfg.rerankEnabled;
     if (Number.isFinite(Number(remoteCfg.topK))) state.config.topK = Math.max(1, parseInt(remoteCfg.topK, 10));
     if (Number.isFinite(Number(remoteCfg.minScore))) state.config.minScore = Math.min(0.95, Math.max(0, Number(remoteCfg.minScore)));
-    if (Number.isFinite(Number(remoteCfg.autoTurns))) state.config.autoTurns = Math.max(2, parseInt(remoteCfg.autoTurns, 10));
+    if (Number.isFinite(Number(remoteCfg.autoTurns))) state.config.autoTurns = Math.max(1, parseInt(remoteCfg.autoTurns, 10));
+    if (typeof remoteCfg.autoSliceMode === 'string') {
+        const normMode = normalizeSliceStrategy(remoteCfg.autoSliceMode);
+        if (['auto', 'multi_fine', 'single'].includes(normMode)) state.config.autoSliceMode = normMode;
+    }
+    if (typeof remoteCfg.summaryPrompt === 'string' && remoteCfg.summaryPrompt.trim()) {
+        state.config.summaryPrompt = remoteCfg.summaryPrompt;
+    }
+    if (Number.isFinite(Number(remoteCfg.recallExcludeRecentFloors)) && Number(remoteCfg.recallExcludeRecentFloors) >= 0) {
+        state.config.recallExcludeRecentFloors = Math.min(500, parseInt(remoteCfg.recallExcludeRecentFloors, 10));
+    }
     if (Number.isFinite(Number(remoteCfg.contextTurns)) && Number(remoteCfg.contextTurns) >= 0) {
         state.config.contextTurns = Math.min(200, parseInt(remoteCfg.contextTurns, 10));
     }
@@ -4836,7 +5301,7 @@ function applySyncedConfigFromRemote(remoteCfg) {
         state.config.autoHideKeepFloors = Math.min(100, parseInt(remoteCfg.autoHideKeepFloors, 10));
     }
     if (typeof remoteCfg.collapseHiddenBars === 'boolean') state.config.collapseHiddenBars = remoteCfg.collapseHiddenBars;
-    if (['raw', 'tag_only', 'summarize'].includes(remoteCfg.quickArchiveMode)) state.config.quickArchiveMode = remoteCfg.quickArchiveMode;
+    if (['raw', 'tag_only', 'summarize', 'summarize_single'].includes(remoteCfg.quickArchiveMode)) state.config.quickArchiveMode = remoteCfg.quickArchiveMode;
     if (typeof remoteCfg.streamingEnabled === 'boolean') state.config.streamingEnabled = remoteCfg.streamingEnabled;
     if (['default', 'off', 'low', 'medium', 'high', 'xhigh'].includes(remoteCfg.thinkingLevel)) state.config.thinkingLevel = remoteCfg.thinkingLevel;
     if (['native', 'custom', 'off'].includes(remoteCfg.cotMode)) state.config.cotMode = remoteCfg.cotMode;
@@ -4873,6 +5338,7 @@ function buildGlobalProfilePayload() {
         branchPersonas: state.globalProfile.branchPersonas || {},
         branchUserPersonas: state.globalProfile.branchUserPersonas || {},
         branchSettings: state.globalProfile.branchSettings || {},
+        branchArchivedFloors: state.globalProfile.branchArchivedFloors || {},
         customTags: state.globalProfile.customTags,
         branchList: state.globalProfile.branchList,
         syncedConfig: buildSyncedConfigPayload(),
@@ -4908,6 +5374,9 @@ async function syncGlobalProfileFromGithub({ applyRemoteConfig = true } = {}) {
                 branchSettings: (remote.json.branchSettings && typeof remote.json.branchSettings === 'object' && !Array.isArray(remote.json.branchSettings))
                     ? remote.json.branchSettings
                     : (state.globalProfile.branchSettings || {}),
+                branchArchivedFloors: (remote.json.branchArchivedFloors && typeof remote.json.branchArchivedFloors === 'object' && !Array.isArray(remote.json.branchArchivedFloors))
+                    ? remote.json.branchArchivedFloors
+                    : (state.globalProfile.branchArchivedFloors || {}),
                 customTags: Array.isArray(remote.json.customTags) ? remote.json.customTags : state.globalProfile.customTags,
                 branchList: mergedBranches,
                 sha: remote.sha
@@ -5826,7 +6295,7 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
     return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel } : finalObj.text;
 }
 
-async function callGeminiChat(promptText, systemInstruction = '') {
+async function callGeminiChat(promptText, systemInstruction = '', options = {}) {
     const sumCfg = getSummaryApiConfig();
     if (!sumCfg.key) {
         throw new Error('请先点击右上角 ⚙️ 配置总结或对话接口 API Key');
@@ -5835,6 +6304,7 @@ async function callGeminiChat(promptText, systemInstruction = '') {
         apiConfig: sumCfg,
         modelOverride: sumCfg.model,
         stream: false,
+        signal: options?.signal || null,
         thinkingLevel: 'off',
         cotMode: 'off',
         rawResult: false
@@ -5863,44 +6333,212 @@ function extractJsonObject(rawStr) {
     }
 }
 
-// 让模型将对话或长文本提炼为 100-200 字精简总结，并优先从自定义标签池打 2~3 个标签
-async function summarizeAndTagWithAI(rawText) {
-    const tagPoolStr = state.globalProfile.customTags.join('、');
-    const sysPrompt = `你是一个专业的长期记忆归档助手。请将用户提供的对话或文本提炼为一段 100~180 字的精简事件总结（保留关键事实、情感细节、约定或设定），并挑选 2~3 个分类标签。
-优先从以下预设标签池中选择标签：[${tagPoolStr}]；若确实需要，最多可额外自拟 1 个简短标签。
-请严格只输出如下 JSON 格式（不要包含 markdown 代码块符号）：
-{"text": "100-180字精简总结", "tags": ["标签1", "标签2"], "event": "日常/节日/重要事件"}`;
+function cleanArchiveText(rawText, { cleanMarkup = true } = {}) {
+    let text = String(rawText ?? '');
+    if (!cleanMarkup) return text.trim();
+    text = text
+        .replace(/<past_memories>[\s\S]*?<\/past_memories>/gi, '')
+        .replace(/<(?:think|thinking|thought)(?:\s[^>]*)?>[\s\S]*?<\/(?:think|thinking|thought)>/gi, '')
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    return text;
+}
 
-    const reply = await callGeminiChat(rawText, sysPrompt);
-    const cleaned = reply.replace(/```json|```/gi, '').trim();
+function splitSummaryChunks(rawText, maxChunkChars = 7500) {
+    const text = String(rawText || '').trim();
+    if (!text) return [];
+    const directLimit = maxChunkChars === 7500 ? 8500 : maxChunkChars;
+    if (text.length <= directLimit) return [text];
+
+    const blocks = text.split(/\n{2,}/).filter(Boolean);
+    const chunks = [];
+    let current = '';
+
+    for (const block of blocks) {
+        if (!current) {
+            if (block.length > maxChunkChars + 1000) {
+                for (let i = 0; i < block.length; i += maxChunkChars) {
+                    chunks.push(block.slice(i, i + maxChunkChars));
+                }
+            } else {
+                current = block;
+            }
+            continue;
+        }
+        if (current.length + block.length + 2 <= maxChunkChars) {
+            current += '\n\n' + block;
+        } else {
+            chunks.push(current);
+            if (block.length > maxChunkChars + 1000) {
+                for (let i = 0; i < block.length; i += maxChunkChars) {
+                    chunks.push(block.slice(i, i + maxChunkChars));
+                }
+                current = '';
+            } else {
+                current = block;
+            }
+        }
+    }
+    if (current) chunks.push(current);
+    return chunks.length > 0 ? chunks : [text];
+}
+
+function normalizeAiSliceItem(item, fallbackTags = []) {
+    if (!item || typeof item !== 'object') return null;
+    const text = String(item.text || item.summary || item.content || '').trim();
+    if (!text) return null;
+    const rawTags = Array.isArray(item.tags)
+        ? item.tags
+        : (typeof item.tags === 'string' ? item.tags.split(/[,，、;；\s]+/) : []);
+    const cleanTags = Array.from(new Set(
+        rawTags.map(t => String(t).trim().replace(/^#+/, '').trim()).filter(Boolean)
+    ));
+    const fallback = Array.isArray(fallbackTags)
+        ? fallbackTags.map(t => String(t).trim().replace(/^#+/, '').trim()).filter(Boolean)
+        : [];
+    const tags = cleanTags.length ? cleanTags : (fallback.length ? fallback : ['日常点滴']);
+    const event = String(item.event || item.title || '').trim() || '日常记录';
+    return { text, tags, event };
+}
+
+function parseAiSlicesResponse(reply, fallbackText = '', fallbackTags = []) {
+    const cleaned = String(reply || '').replace(/```json|```/gi, '').trim();
+    const fallback = () => {
+        const fbTags = Array.isArray(fallbackTags) ? fallbackTags.filter(Boolean) : [];
+        return [{
+            event: '日常记录',
+            text: (cleaned || String(fallbackText || '').slice(0, 220)).trim(),
+            tags: fbTags.length ? fbTags : ['日常点滴']
+        }].filter(s => s.text);
+    };
+
     try {
-        const parsed = extractJsonObject(cleaned);
-        const cleanTags = Array.isArray(parsed.tags)
-            ? parsed.tags.map(t => String(t).trim().replace(/^#+/, '')).filter(Boolean)
-            : [];
-        return {
-            text: parsed.text || rawText.slice(0, 200),
-            tags: cleanTags.length ? cleanTags : ['日常点滴'],
-            event: parsed.event || '日常记录'
-        };
+        let candidate = cleaned;
+        const arrStart = cleaned.indexOf('[');
+        const arrEnd = cleaned.lastIndexOf(']');
+        const objStart = cleaned.indexOf('{');
+        const objEnd = cleaned.lastIndexOf('}');
+        if (arrStart !== -1 && arrEnd > arrStart && (objStart === -1 || arrStart < objStart)) {
+            candidate = cleaned.slice(arrStart, arrEnd + 1);
+        } else if (objStart !== -1 && objEnd > objStart) {
+            candidate = cleaned.slice(objStart, objEnd + 1);
+        }
+        const parsed = JSON.parse(candidate);
+        let rawList = [];
+        if (Array.isArray(parsed)) rawList = parsed;
+        else if (parsed && Array.isArray(parsed.slices)) rawList = parsed.slices;
+        else if (parsed && typeof parsed === 'object') rawList = [parsed];
+
+        const normalized = rawList.map(it => normalizeAiSliceItem(it, fallbackTags)).filter(Boolean);
+        return normalized.length ? normalized : fallback();
     } catch (e) {
-        return {
-            text: cleaned || rawText.slice(0, 200),
-            tags: Array.from(state.selectedQuickTags),
-            event: '日常记录'
-        };
+        return fallback();
     }
 }
 
+function buildSummarySystemPrompt({ sliceMode = 'auto', branch = state.currentBranch } = {}) {
+    const mode = normalizeSliceStrategy(sliceMode);
+    const tagPoolStr = (state.globalProfile.customTags && state.globalProfile.customTags.length
+        ? state.globalProfile.customTags
+        : DEFAULT_TAGS).join('、');
+    let sys = (typeof state.config.summaryPrompt === 'string' && state.config.summaryPrompt.trim())
+        ? state.config.summaryPrompt.trim()
+        : DEFAULT_SUMMARY_PROMPT;
+
+    if (/\{\{\s*tags\s*\}\}/i.test(sys)) {
+        sys = sys.replace(/\{\{\s*tags\s*\}\}/gi, tagPoolStr);
+    } else {
+        sys += `\n可选分类标签池：[${tagPoolStr}]。`;
+    }
+
+    if (mode === 'single') {
+        sys += '\n\n【本次输出模式：合并单条】\n请将以上对话浓缩合并提炼为严格 1 条 120~240 字精简切片（slices 数组长度必须为 1），突出关键情节、人物决定与重要约定。';
+    } else if (mode === 'multi_fine') {
+        sys += '\n\n【本次输出模式：精细多切片】\n请按情节转折、人物对话重点、设定细节与伏笔推进做更细粒度拆分（通常每 2~4 楼或每个独立关键细节拆为 1 条切片），分别拟定事件名与独立标签，宁细勿漏。';
+    }
+
+    if (!sys.includes('"slices"')) {
+        sys += '\n严格只输出 JSON（不要 markdown 代码块）：\n{"slices":[{"event":"事件简述","text":"100~220字独立切片内容","tags":["标签1","标签2"]}]}';
+    }
+
+    if (typeof getEffectivePersona === 'function') {
+        const personaCtx = (getEffectivePersona(branch) || '').trim();
+        if (personaCtx) {
+            sys += `\n\n【背景与人物称呼参考（用于准确分辨说话人与背景设定，勿照抄设定的全部文本）】\n${personaCtx.slice(0, 1600)}`;
+        }
+    }
+    return sys;
+}
+
+// 让模型将对话或长文本智能拆分为 1~N 条 100~220 字独立切片（支持长文本自动分块，兼容 .slices 与单条字段读取）
+async function summarizeAndTagWithAI(rawText, options = {}) {
+    const {
+        sliceMode = state.config.autoSliceMode || 'auto',
+        branch = state.currentBranch,
+        fallbackTags = [],
+        signal = null,
+        onProgress = null
+    } = (options && typeof options === 'object') ? options : {};
+
+    const mode = normalizeSliceStrategy(sliceMode);
+    const sysPrompt = buildSummarySystemPrompt({ sliceMode: mode, branch });
+    const chunks = splitSummaryChunks(rawText, 7500);
+    if (chunks.length === 0) {
+        return { slices: [], text: '', tags: [], event: '日常记录', chunkCount: 0 };
+    }
+
+    const effectiveFallback = Array.isArray(fallbackTags) && fallbackTags.length
+        ? fallbackTags
+        : Array.from(state.selectedQuickTags || []);
+    const allSlices = [];
+
+    for (let i = 0; i < chunks.length; i++) {
+        if (signal?.aborted) {
+            throw Object.assign(new Error('总结已取消'), { name: 'AbortError' });
+        }
+        if (typeof onProgress === 'function') {
+            onProgress(i + 1, chunks.length);
+        }
+        const reply = await callGeminiChat(chunks[i], sysPrompt, { signal });
+        const parsed = parseAiSlicesResponse(reply, chunks[i], effectiveFallback);
+        allSlices.push(...parsed);
+    }
+
+    let finalSlices = allSlices.length > 0
+        ? allSlices
+        : [{ event: '日常记录', text: String(rawText || '').slice(0, 220), tags: effectiveFallback.length ? effectiveFallback : ['日常点滴'] }];
+
+    if (mode === 'single' && finalSlices.length > 1) {
+        const mergeSource = finalSlices
+            .map((s, idx) => `[片段${idx + 1} · ${s.event}] ${s.text} (标签: ${(s.tags || []).join('、')})`)
+            .join('\n');
+        const mergedReply = await callGeminiChat(mergeSource, sysPrompt, { signal });
+        const merged = parseAiSlicesResponse(mergedReply, mergeSource, effectiveFallback);
+        if (merged.length > 0) {
+            finalSlices = [merged[0]];
+        }
+    }
+
+    const first = finalSlices[0];
+    return {
+        slices: finalSlices,
+        text: first.text,
+        tags: first.tags,
+        event: first.event,
+        chunkCount: chunks.length
+    };
+}
+
 // 仅让 AI 生成分类标签与事件类型，严格保留用户原文一字不改
-async function tagAndClassifyWithAI(rawText) {
+async function tagAndClassifyWithAI(rawText, options = {}) {
     const tagPoolStr = state.globalProfile.customTags.join('、');
     const sysPrompt = `你是一个长期记忆分类助手。请阅读用户提供的原文，绝对不要改写、总结、缩写或复述原文，只需挑选 2~4 个最贴合的分类标签并归纳 1 个简短事件类型。
 请优先参考并复用以下现有标签池中的标签：[${tagPoolStr}]；如果现有标签不足以概括原文关键主题或专有概念，请自主判断并额外补充 1~2 个简短准确的新标签（2~6字为宜，不要带 # 号）。
 请严格只输出如下 JSON 格式（不要包含任何解释或 markdown 代码块）：
 {"tags": ["标签1", "标签2"], "eventType": "日常/节日/约定/重要事件"}`;
 
-    const reply = await callGeminiChat(rawText, sysPrompt);
+    const reply = await callGeminiChat(rawText, sysPrompt, { signal: options?.signal || null });
     try {
         const parsed = extractJsonObject(reply);
         const cleanTags = Array.isArray(parsed.tags)
@@ -5911,6 +6549,156 @@ async function tagAndClassifyWithAI(rawText) {
     } catch (e) {
         return { tags: [], eventType: '' };
     }
+}
+
+// 1-based 楼层归档游标管理与楼层正文抓取
+function getEffectiveArchivedFloor(branch = state.currentBranch) {
+    const map = state.globalProfile.branchArchivedFloors || {};
+    if (Object.prototype.hasOwnProperty.call(map, branch)) {
+        const n = parseInt(map[branch], 10);
+        if (Number.isFinite(n) && n >= 0) return n;
+    }
+    const slices = state.branchCache?.[branch]?.slices || [];
+    let maxEnd = 0;
+    for (const s of slices) {
+        if (!s || s.sourceChatId) continue;
+        const fe = Number(s.floorEnd);
+        if (Number.isFinite(fe) && fe >= 1 && fe > maxEnd) maxEnd = fe;
+    }
+    return maxEnd;
+}
+
+function setArchivedFloorCursor(branch = state.currentBranch, floorNum = 0, { sync = true } = {}) {
+    const val = Math.max(0, Number.isFinite(Number(floorNum)) ? parseInt(floorNum, 10) : 0);
+    state.globalProfile.branchArchivedFloors = state.globalProfile.branchArchivedFloors || {};
+    state.globalProfile.branchArchivedFloors[branch] = val;
+    saveLocalState();
+    if (sync) {
+        scheduleGlobalProfileSync(`Update archived floor cursor (${branch} -> #${val})`);
+    }
+    return val;
+}
+
+function clampArchivedFloorCursor(branch = state.currentBranch, maxFloor = 0) {
+    const cap = Math.max(0, Number.isFinite(Number(maxFloor)) ? parseInt(maxFloor, 10) : 0);
+    const cur = getEffectiveArchivedFloor(branch);
+    if (cur > cap) {
+        return setArchivedFloorCursor(branch, cap);
+    }
+    return cur;
+}
+
+function reconcileArchivedFloorAfterDelete(branch = state.currentBranch, deletedSlices = [], remainingSlices = []) {
+    const prev = getEffectiveArchivedFloor(branch);
+    if (prev <= 0) return prev;
+    let deletedMax = 0;
+    for (const s of (deletedSlices || [])) {
+        if (!s || s.sourceChatId) continue;
+        const fe = Number(s.floorEnd);
+        if (Number.isFinite(fe) && fe > deletedMax) deletedMax = fe;
+    }
+    if (deletedMax >= prev) {
+        let remMax = 0;
+        for (const s of (remainingSlices || [])) {
+            if (!s || s.sourceChatId) continue;
+            const fe = Number(s.floorEnd);
+            if (Number.isFinite(fe) && fe >= 1 && fe > remMax) remMax = fe;
+        }
+        return setArchivedFloorCursor(branch, remMax);
+    }
+    return prev;
+}
+
+function scrapeChatFloorsForSummary({
+    branch = state.currentBranch,
+    mode = 'unarchived',
+    turns = state.config.autoTurns || 5,
+    startFloor = 1,
+    endFloor = 99999,
+    includeHidden = false,
+    cleanMarkup = true,
+    fallbackToRecentWhenUntracked = false
+} = {}) {
+    const history = getChatHistory(branch);
+    const allFloors = history
+        .map((m, idx) => ({ m, floor: idx + 1 }))
+        .filter(({ m }) => m && !m.isSystemNotice);
+    const totalFloors = allFloors.length;
+    const pool = includeHidden ? allFloors : allFloors.filter(({ m }) => !m.hidden);
+    const lastArchived = getEffectiveArchivedFloor(branch);
+
+    let selected = [];
+    let emptyReason = '';
+
+    if (totalFloors === 0) {
+        return { text: '', range: null, emptyReason: 'no_chat', lastArchived, totalFloors: 0 };
+    }
+
+    if (mode === 'range') {
+        const sNum = Math.max(1, parseInt(startFloor, 10) || 1);
+        const eNum = Math.max(sNum, parseInt(endFloor, 10) || sNum);
+        selected = pool.filter(({ floor }) => floor >= sNum && floor <= eNum);
+        if (selected.length === 0) emptyReason = 'empty_range';
+    } else if (mode === 'unarchived') {
+        if (lastArchived > 0) {
+            selected = pool.filter(({ floor }) => floor > lastArchived);
+            if (selected.length === 0) {
+                emptyReason = allFloors.some(({ floor }) => floor > lastArchived) ? 'only_hidden' : 'all_archived';
+            }
+        } else {
+            selected = fallbackToRecentWhenUntracked
+                ? pool.slice(-Math.max(1, (parseInt(turns, 10) || 5) * 2))
+                : pool;
+            if (selected.length === 0) emptyReason = 'only_hidden';
+        }
+    } else if (mode === 'recent3') {
+        selected = pool.slice(-6);
+    } else if (mode === 'recent5') {
+        selected = pool.slice(-10);
+    } else if (mode === 'recent10') {
+        selected = pool.slice(-20);
+    } else if (mode === 'recent') {
+        selected = pool.slice(-Math.max(1, (parseInt(turns, 10) || 5) * 2));
+    } else if (mode === 'all_visible') {
+        selected = allFloors.filter(({ m }) => !m.hidden);
+    } else {
+        selected = pool;
+    }
+
+    if (selected.length === 0 && !emptyReason) {
+        emptyReason = 'only_hidden';
+    }
+
+    const names = getEffectiveDisplayNames(branch);
+    const lines = selected
+        .map(({ m, floor }) => {
+            const speaker = m.isUser ? (names.userName === 'You' ? '我' : names.userName) : names.aiName;
+            const rawBody = cleanArchiveText(m.text || '', { cleanMarkup });
+            const attNote = Array.isArray(m.attachments) && m.attachments.length
+                ? ` [附带文件: ${m.attachments.map(a => a.name).join(', ')}]`
+                : '';
+            const fullBody = `${rawBody}${attNote}`.trim();
+            return fullBody ? `[#${floor}楼] ${speaker}: ${fullBody}` : '';
+        })
+        .filter(Boolean);
+
+    const range = selected.length > 0
+        ? {
+            branch,
+            mode,
+            startFloor: selected[0].floor,
+            endFloor: selected[selected.length - 1].floor,
+            floorCount: selected.length
+        }
+        : null;
+
+    return {
+        text: lines.join('\n\n'),
+        range,
+        emptyReason,
+        lastArchived,
+        totalFloors
+    };
 }
 
 /* ============================================================================
@@ -5928,6 +6716,21 @@ function loadLocalState() {
         const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG) || '{}');
         Object.assign(state.config, cfg);
         ensureProviderProfiles(state.config);
+        state.config.autoTurns = Number.isFinite(Number(state.config.autoTurns))
+            ? Math.max(1, parseInt(state.config.autoTurns, 10))
+            : 5;
+        state.config.autoSliceMode = ['auto', 'multi_fine', 'single'].includes(normalizeSliceStrategy(state.config.autoSliceMode))
+            ? normalizeSliceStrategy(state.config.autoSliceMode)
+            : 'auto';
+        state.config.summaryPrompt = (typeof state.config.summaryPrompt === 'string' && state.config.summaryPrompt.trim())
+            ? state.config.summaryPrompt
+            : DEFAULT_SUMMARY_PROMPT;
+        state.config.recallExcludeRecentFloors = (Number.isFinite(Number(state.config.recallExcludeRecentFloors)) && Number(state.config.recallExcludeRecentFloors) >= 0)
+            ? Math.min(500, parseInt(state.config.recallExcludeRecentFloors, 10))
+            : 0;
+        state.config.quickArchiveMode = ['raw', 'tag_only', 'summarize', 'summarize_single'].includes(state.config.quickArchiveMode)
+            ? state.config.quickArchiveMode
+            : 'tag_only';
         state.config.contextTurns = (Number.isFinite(Number(state.config.contextTurns)) && Number(state.config.contextTurns) >= 0)
             ? parseInt(state.config.contextTurns, 10)
             : 6;
@@ -5961,6 +6764,7 @@ function loadLocalState() {
         if (gp.branchPersonas && typeof gp.branchPersonas === 'object' && !Array.isArray(gp.branchPersonas)) state.globalProfile.branchPersonas = gp.branchPersonas;
         if (gp.branchUserPersonas && typeof gp.branchUserPersonas === 'object' && !Array.isArray(gp.branchUserPersonas)) state.globalProfile.branchUserPersonas = gp.branchUserPersonas;
         if (gp.branchSettings && typeof gp.branchSettings === 'object' && !Array.isArray(gp.branchSettings)) state.globalProfile.branchSettings = gp.branchSettings;
+        if (gp.branchArchivedFloors && typeof gp.branchArchivedFloors === 'object' && !Array.isArray(gp.branchArchivedFloors)) state.globalProfile.branchArchivedFloors = gp.branchArchivedFloors;
         if (Array.isArray(gp.customTags) && gp.customTags.length) state.globalProfile.customTags = gp.customTags;
         if (Array.isArray(gp.branchList) && gp.branchList.length) state.globalProfile.branchList = gp.branchList;
 
@@ -6046,6 +6850,27 @@ function renderTagPickers() {
         quickPicker.appendChild(chip);
     });
 
+    // 1b. 总结归档工作台附加参考标签选择器
+    const sumPicker = document.getElementById('sum-tag-picker');
+    if (sumPicker) {
+        sumPicker.innerHTML = '';
+        tags.forEach(tag => {
+            const chip = document.createElement('span');
+            const isSelected = state.selectedSummaryTags.has(tag);
+            chip.className = `tag-chip ${isSelected ? 'selected' : ''}`;
+            chip.textContent = `#${tag}`;
+            chip.addEventListener('click', () => {
+                if (state.selectedSummaryTags.has(tag)) {
+                    state.selectedSummaryTags.delete(tag);
+                } else {
+                    state.selectedSummaryTags.add(tag);
+                }
+                renderTagPickers();
+            });
+            sumPicker.appendChild(chip);
+        });
+    }
+
     // 2. 底部聊天召回过滤下拉框
     const chatFilter = document.getElementById('chat-tag-filter');
     const prevVal = chatFilter.value;
@@ -6090,7 +6915,10 @@ function getFilteredDrawerSlices() {
     return slices.filter(s => {
         if (state.drawerFilterTag && !(s.tags || []).includes(state.drawerFilterTag)) return false;
         if (searchVal) {
-            const hay = `${s.text} ${(s.tags || []).join(' ')} ${s.event || ''} ${s.date || ''}`.toLowerCase();
+            const floorStr = (Number.isFinite(Number(s.floorStart)) && Number.isFinite(Number(s.floorEnd)) && Number(s.floorStart) >= 1)
+                ? `#${s.floorStart}~#${s.floorEnd}楼 #${s.floorStart}楼`
+                : '';
+            const hay = `${s.text} ${(s.tags || []).join(' ')} ${s.event || ''} ${s.date || ''} ${floorStr}`.toLowerCase();
             if (!hay.includes(searchVal)) return false;
         }
         return true;
@@ -6099,12 +6927,16 @@ function getFilteredDrawerSlices() {
 
 function updateDrawerBatchUI(filteredList = null) {
     const toggleBtn = document.getElementById('btn-toggle-batch-mode');
+    const collapseBtn = document.getElementById('btn-toggle-collapse-slices');
     const barEl = document.getElementById('drawer-batch-bar');
     const countEl = document.getElementById('batch-selected-count');
     const selectAllBtn = document.getElementById('btn-batch-select-all');
     const addTagsBtn = document.getElementById('btn-batch-add-tags');
     const delBtn = document.getElementById('btn-batch-delete');
 
+    if (collapseBtn) {
+        collapseBtn.textContent = state.slicesCollapsed ? '📂 展开' : '🗂️ 折叠';
+    }
     if (toggleBtn) {
         toggleBtn.classList.toggle('btn-batch-active', state.batchManageMode);
         toggleBtn.textContent = state.batchManageMode ? '✅ 退出批量' : '☑️ 批量管理';
@@ -6148,16 +6980,28 @@ function renderDrawerSlices() {
     listEl.innerHTML = '';
     filtered.forEach(s => {
         const isChecked = state.batchManageMode && state.batchSelectedIds.has(s.id);
+        const isCollapsed = !state.batchManageMode && (
+            state.slicesCollapsed ? !state.toggledSliceIds.has(s.id) : state.toggledSliceIds.has(s.id)
+        );
         const card = document.createElement('div');
-        card.className = `memory-slice-card${state.batchManageMode ? ' batch-mode' : ''}${isChecked ? ' batch-selected' : ''}`;
+        card.className = `memory-slice-card${state.batchManageMode ? ' batch-mode' : ''}${isChecked ? ' batch-selected' : ''}${isCollapsed ? ' collapsed' : ''}`;
         const vecDim = Array.isArray(s.vector) ? s.vector.length : 0;
 
+        const hasFloorRange = Number.isFinite(Number(s.floorStart)) && Number.isFinite(Number(s.floorEnd)) && Number(s.floorStart) >= 1;
+        const floorText = hasFloorRange
+            ? (Number(s.floorStart) === Number(s.floorEnd) ? `#${s.floorStart}楼` : `#${s.floorStart}~#${s.floorEnd}楼`)
+            : '';
+        const floorBadgeHtml = floorText
+            ? `<span class="slice-floor-badge" title="归档来源楼层">📍 ${escapeHtml(floorText)}</span>`
+            : '';
+
+        const titleSpanHtml = `<span>📅 ${escapeHtml(s.date || '未知日期')} · ${escapeHtml(s.event || '日常')}</span>`;
         const topLeftHtml = state.batchManageMode
             ? `<label class="slice-batch-check-wrap">
                    <input type="checkbox" class="slice-batch-checkbox" ${isChecked ? 'checked' : ''}>
-                   <span>📅 ${escapeHtml(s.date || '未知日期')} · ${escapeHtml(s.event || '日常')}</span>
+                   <span class="slice-card-top-left">${titleSpanHtml}${floorBadgeHtml}</span>
                </label>`
-            : `<span>📅 ${escapeHtml(s.date || '未知日期')} · ${escapeHtml(s.event || '日常')}</span>`;
+            : `<span class="slice-card-top-left">${titleSpanHtml}${floorBadgeHtml}</span>`;
 
         const footerActionsHtml = state.batchManageMode
             ? `<span style="font-size:11px;color:var(--color-text-faded);">${isChecked ? '已勾选' : '点击卡片勾选'}</span>`
@@ -6166,7 +7010,7 @@ function renderDrawerSlices() {
                <button class="mes-action-link btn-del-single" style="color:var(--color-danger);" title="删除并同步 GitHub">🗑️ 删除</button>`;
 
         card.innerHTML = `
-            <div class="slice-card-top">
+            <div class="slice-card-top" title="${state.batchManageMode ? '' : (isCollapsed ? '点击展开完整内容' : '点击折叠正文')}">
                 ${topLeftHtml}
                 <span title="向量维度: ${vecDim}">◈ VEC-${vecDim}D</span>
             </div>
@@ -6202,6 +7046,12 @@ function renderDrawerSlices() {
             });
             card.addEventListener('click', () => toggleCardSelection());
         } else {
+            card.querySelector('.slice-card-top').addEventListener('click', () => {
+                if (state.toggledSliceIds.has(s.id)) state.toggledSliceIds.delete(s.id);
+                else state.toggledSliceIds.add(s.id);
+                renderDrawerSlices();
+            });
+
             card.querySelector('.btn-copy-single').addEventListener('click', () => {
                 navigator.clipboard.writeText(`【记忆切片 | ${s.date} | #${(s.tags || []).join(' #')}】\n${s.text}`);
                 showToast('已复制切片', '可直接粘贴至官方 Gemini App', 'info');
@@ -6213,6 +7063,7 @@ function renderDrawerSlices() {
                 if (!confirm(`确定删除这条记忆切片吗？\n「${s.text.slice(0, 45)}...」`)) return;
                 const branchData = getCurrentBranchData();
                 branchData.slices = branchData.slices.filter(item => item.id !== s.id);
+                reconcileArchivedFloorAfterDelete(state.currentBranch, [s], branchData.slices);
                 await pushCurrentBranchToGithub('Delete memory slice');
             });
         }
@@ -6879,6 +7730,26 @@ function renderChatMessages(preserveScroll = false) {
     updateFloorToolbarBadge();
 }
 
+function updateQuickArchiveCharCounter() {
+    const input = document.getElementById('quick-archive-text');
+    const counter = document.getElementById('quick-archive-charcount');
+    if (!input || !counter) return;
+    const text = (input.value || '').trim();
+    const len = text.length;
+    counter.classList.remove('warn');
+    if (len === 0) {
+        counter.textContent = '建议单次 3~5 轮（约 2000~6000 字），支持长文自动分段提炼多条切片';
+        return;
+    }
+    const chunks = splitSummaryChunks(text, 7500).length;
+    if (len > 8500 || chunks > 1) {
+        counter.classList.add('warn');
+        counter.textContent = `当前 ${len.toLocaleString()} 字 · 将自动分 ${chunks} 段串联提炼多条切片`;
+    } else {
+        counter.textContent = `当前 ${len.toLocaleString()} 字 · 约 1 段提炼（长度适中）`;
+    }
+}
+
 function renderAllUI() {
     renderBranchSelect();
     renderTagPickers();
@@ -6890,85 +7761,365 @@ function renderAllUI() {
     const modeSelect = document.getElementById('quick-ai-mode');
     if (modeSelect) {
         const savedMode = state.config.quickArchiveMode;
-        modeSelect.value = ['raw', 'tag_only', 'summarize'].includes(savedMode) ? savedMode : 'tag_only';
+        modeSelect.value = ['raw', 'tag_only', 'summarize', 'summarize_single'].includes(savedMode) ? savedMode : 'tag_only';
     }
+    const extractLabel = document.querySelector('#btn-extract-round .dock-btn-label');
+    if (extractLabel) {
+        const pendingCnt = (state.pendingSummaryDrafts && state.pendingSummaryDrafts.branch === state.currentBranch && Array.isArray(state.pendingSummaryDrafts.items))
+            ? state.pendingSummaryDrafts.items.length
+            : 0;
+        extractLabel.textContent = pendingCnt > 0 ? `总结归档 (${pendingCnt}草稿)` : '总结归档';
+    }
+    updateQuickArchiveCharCounter();
 }
 
 /* ============================================================================
-   7. 核心业务交互：快速入库、唤醒打包复制、对话与自动总结、切片编辑
+   7. 核心业务交互：多切片归纳、两段式草稿预览、快速入库与自动总结
    ============================================================================ */
+function assignProportionalFloors(items, scrapedRange) {
+    const list = Array.isArray(items) ? items : [];
+    if (!scrapedRange || !Number.isFinite(Number(scrapedRange.startFloor)) || !Number.isFinite(Number(scrapedRange.endFloor))) {
+        return list;
+    }
+    const rStart = Math.max(1, parseInt(scrapedRange.startFloor, 10));
+    const rEnd = Math.max(rStart, parseInt(scrapedRange.endFloor, 10));
+    const span = Math.max(0, rEnd - rStart);
+    const count = list.length;
+    return list.map((item, i) => {
+        const copy = { ...item };
+        if (count <= 1 || span < count) {
+            copy.floorStart = rStart;
+            copy.floorEnd = rEnd;
+        } else {
+            const fStart = rStart + Math.floor((i * (span + 1)) / count);
+            const fEnd = (i === count - 1)
+                ? rEnd
+                : Math.max(fStart, rStart + Math.floor(((i + 1) * (span + 1)) / count) - 1);
+            copy.floorStart = fStart;
+            copy.floorEnd = fEnd;
+        }
+        return copy;
+    });
+}
 
-// 新增一条记忆切片并推送到 GitHub (支持 raw 原样 / tag_only 仅打标签补事件 / summarize 提炼摘要)
+async function summarizeTextToDraftSlices({
+    rawText,
+    sliceMode = 'auto',
+    tags = [],
+    eventName = '',
+    defaultEvent = '对话归档',
+    branch = state.currentBranch,
+    scrapedRange = null,
+    signal = null,
+    onStage = null
+} = {}) {
+    const cleanRaw = String(rawText || '').trim();
+    if (!cleanRaw) {
+        throw new Error('没有可用于归纳的对话内容');
+    }
+
+    const mode = normalizeSliceStrategy(sliceMode);
+    const manualTags = Array.isArray(tags)
+        ? Array.from(new Set(tags.map(t => String(t || '').trim().replace(/^#+/, '')).filter(Boolean)))
+        : [];
+    const manualEvent = String(eventName || '').trim();
+    const today = getTodayDate();
+    const t0 = Date.now();
+    let chunkCount = 1;
+    let rawItems = [];
+
+    if (mode === 'raw') {
+        rawItems = [{
+            text: cleanRaw,
+            tags: manualTags.length ? manualTags : ['日常点滴'],
+            event: manualEvent || defaultEvent || '日常记录'
+        }];
+    } else if (mode === 'tag_only') {
+        if (typeof onStage === 'function') {
+            onStage('SUMMARIZING', '正在让 AI 识别分类标签与事件（保留原文一字不改）...');
+        }
+        const tagObj = await tagAndClassifyWithAI(cleanRaw, { signal });
+        const mergedTags = Array.from(new Set([...manualTags, ...(tagObj.tags || [])]));
+        rawItems = [{
+            text: cleanRaw,
+            tags: mergedTags.length ? mergedTags : ['日常点滴'],
+            event: manualEvent || tagObj.eventType || defaultEvent || '日常记录'
+        }];
+    } else {
+        const sumRes = await summarizeAndTagWithAI(cleanRaw, {
+            sliceMode: mode,
+            branch,
+            fallbackTags: manualTags,
+            signal,
+            onProgress: (idx, total) => {
+                if (typeof onStage === 'function') {
+                    onStage('SUMMARIZING', total > 1
+                        ? `正在 AI 总结提炼第 ${idx}/${total} 段对话...`
+                        : '正在让 AI 拆分独立记忆切片...');
+                }
+            }
+        });
+        chunkCount = sumRes.chunkCount || 1;
+        const sliceList = Array.isArray(sumRes.slices) && sumRes.slices.length
+            ? sumRes.slices
+            : [{ text: sumRes.text || cleanRaw.slice(0, 220), tags: sumRes.tags || manualTags, event: sumRes.event || defaultEvent }];
+        const isMulti = sliceList.length > 1;
+        rawItems = sliceList.map(item => {
+            const aiTags = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
+            const itemTags = isMulti
+                ? (aiTags.length ? aiTags : (manualTags.length ? manualTags : ['日常点滴']))
+                : Array.from(new Set([...manualTags, ...aiTags]));
+            return {
+                text: String(item.text || '').trim() || cleanRaw.slice(0, 220),
+                tags: itemTags.length ? itemTags : ['日常点滴'],
+                event: manualEvent || String(item.event || '').trim() || defaultEvent || '对话归档'
+            };
+        });
+    }
+
+    const newTagsToAdd = [];
+    if (mode !== 'raw') {
+        for (const it of rawItems) {
+            for (const t of (it.tags || [])) {
+                if (t && !state.globalProfile.customTags.includes(t) && !newTagsToAdd.includes(t)) {
+                    newTagsToAdd.push(t);
+                }
+            }
+        }
+    }
+
+    let items = rawItems.map(it => ({
+        id: generateUUID(),
+        event: it.event,
+        text: it.text,
+        tags: it.tags,
+        date: today
+    }));
+    if (scrapedRange && Number.isFinite(Number(scrapedRange.startFloor)) && Number.isFinite(Number(scrapedRange.endFloor))) {
+        items = assignProportionalFloors(items, scrapedRange);
+    }
+
+    return {
+        items,
+        newTagsToAdd,
+        elapsedMs: Math.max(0, Date.now() - t0),
+        chunkCount
+    };
+}
+
+async function saveDraftSlicesToCurrentBranch(draftItems, {
+    branch = state.currentBranch,
+    scrapedRange = null,
+    autoHideFloors = false,
+    commitLabel = '',
+    silentToast = false,
+    signal = null,
+    onStage = null
+} = {}) {
+    const rawList = Array.isArray(draftItems) ? draftItems : [];
+    const cleaned = rawList
+        .map(item => {
+            const text = String(item?.text || '').trim();
+            if (!text) return null;
+            const rawTags = Array.isArray(item?.tags)
+                ? item.tags
+                : String(item?.tags || '').split(/[,，、;；\s]+/);
+            const cleanTags = Array.from(new Set(rawTags.map(t => String(t || '').trim().replace(/^#+/, '').trim()).filter(Boolean)));
+            const out = {
+                id: item?.id || generateUUID(),
+                text,
+                date: String(item?.date || '').trim() || getTodayDate(),
+                event: String(item?.event || '').trim() || '对话归档',
+                tags: cleanTags.length ? cleanTags : ['日常点滴']
+            };
+            const fs = Number(item?.floorStart);
+            const fe = Number(item?.floorEnd);
+            if (Number.isFinite(fs) && Number.isFinite(fe) && fs >= 1 && fe >= fs) {
+                out.floorStart = parseInt(fs, 10);
+                out.floorEnd = parseInt(fe, 10);
+            }
+            if (typeof item?.sourceChatId === 'string' && item.sourceChatId) {
+                out.sourceChatId = item.sourceChatId;
+            }
+            return out;
+        })
+        .filter(Boolean);
+
+    if (cleaned.length === 0) {
+        throw new Error('没有可保存的有效记忆内容');
+    }
+
+    const allocated = assignProportionalFloors(cleaned, scrapedRange);
+    const validItems = cleaned.map((item, idx) => {
+        if (!Number.isFinite(item.floorStart) && Number.isFinite(allocated[idx]?.floorStart)) {
+            item.floorStart = allocated[idx].floorStart;
+            item.floorEnd = allocated[idx].floorEnd;
+        }
+        return item;
+    });
+
+    let hasNewPoolTag = false;
+    for (const item of validItems) {
+        for (const t of item.tags) {
+            if (t && !state.globalProfile.customTags.includes(t)) {
+                state.globalProfile.customTags.push(t);
+                hasNewPoolTag = true;
+            }
+        }
+    }
+
+    const embedT0 = Date.now();
+    const createdSlices = [];
+    for (let i = 0; i < validItems.length; i++) {
+        if (signal?.aborted) {
+            throw Object.assign(new Error('操作已取消'), { name: 'AbortError' });
+        }
+        const item = validItems[i];
+        if (typeof onStage === 'function') {
+            onStage('EMBEDDING', `正在计算第 ${i + 1}/${validItems.length} 条记忆向量...`);
+        }
+        const vec = await getEmbeddingVector(`${item.event} ${item.tags.join(' ')} ${item.text}`, { strict: false, signal });
+        const nextSlice = {
+            id: item.id,
+            text: item.text,
+            date: item.date,
+            tags: item.tags,
+            event: item.event,
+            vector: vec
+        };
+        if (Number.isFinite(item.floorStart) && Number.isFinite(item.floorEnd)) {
+            nextSlice.floorStart = item.floorStart;
+            nextSlice.floorEnd = item.floorEnd;
+        }
+        if (item.sourceChatId) {
+            nextSlice.sourceChatId = item.sourceChatId;
+        }
+        createdSlices.push(nextSlice);
+    }
+    const embedMs = Math.max(0, Date.now() - embedT0);
+
+    if (!state.branchCache[branch]) {
+        state.branchCache[branch] = { slices: [], sha: null };
+    }
+    state.branchCache[branch].slices.push(...createdSlices);
+
+    let cursorUpdated = false;
+    if (scrapedRange && scrapedRange.branch === branch && Number.isFinite(Number(scrapedRange.endFloor)) && Number(scrapedRange.endFloor) > 0) {
+        const endF = parseInt(scrapedRange.endFloor, 10);
+        const prevCursor = getEffectiveArchivedFloor(branch);
+        if (endF > prevCursor) {
+            state.globalProfile.branchArchivedFloors = state.globalProfile.branchArchivedFloors || {};
+            state.globalProfile.branchArchivedFloors[branch] = endF;
+            cursorUpdated = true;
+        }
+    }
+
+    if (typeof onStage === 'function') {
+        onStage('SAVING', isGithubConfigured() ? `正在将 ${createdSlices.length} 条切片同步至 GitHub...` : '正在保存记忆档案到本地...');
+    }
+
+    if (branch === state.currentBranch) {
+        await pushCurrentBranchToGithub(commitLabel || `Archive ${createdSlices.length} memory slice(s) [${branch}]`, { silentToast: true });
+    } else {
+        saveLocalState();
+        if (isGithubConfigured()) {
+            const bData = state.branchCache[branch];
+            bData.sha = await githubPutFile(`branches/${branch}.json`, bData.slices, bData.sha, commitLabel || `Archive ${createdSlices.length} memory slice(s) [${branch}]`);
+            saveLocalState();
+        }
+    }
+
+    if ((hasNewPoolTag || cursorUpdated) && isGithubConfigured()) {
+        try {
+            const newProfileSha = await githubPutFile('global_profile.json', buildGlobalProfilePayload(), state.globalProfile.sha, 'Sync tags and archived cursor');
+            state.globalProfile.sha = newProfileSha;
+            saveLocalState();
+        } catch (syncErr) {
+            console.warn('Sync global_profile.json after archive failed:', syncErr);
+        }
+    }
+
+    let newlyHiddenCount = 0;
+    if (autoHideFloors && scrapedRange && scrapedRange.branch === branch && Number(scrapedRange.endFloor) > 0) {
+        const latestHistory = getChatHistory(branch);
+        if (scrapedRange.mode === 'range' && scrapedRange.endFloor < latestHistory.length) {
+            const hideRes = setFloorRangeHidden(latestHistory, scrapedRange.startFloor, scrapedRange.endFloor, true);
+            newlyHiddenCount = hideRes.changedCount || 0;
+        } else {
+            const hideRes = hideOlderThanRecentFloors(latestHistory, state.config.autoHideKeepFloors, scrapedRange.endFloor);
+            newlyHiddenCount = hideRes.newlyHiddenCount || 0;
+        }
+        if (newlyHiddenCount > 0) {
+            saveChatHistory(latestHistory, branch, true);
+            if (branch === state.currentBranch) {
+                renderChatMessages(true);
+            }
+        }
+    }
+
+    if (!silentToast) {
+        const cloudNote = isGithubConfigured() ? '已同步 GitHub' : '本地保存';
+        const floorNote = (scrapedRange?.startFloor && scrapedRange?.endFloor)
+            ? ` · #${scrapedRange.startFloor}~#${scrapedRange.endFloor}楼`
+            : '';
+        const hideNote = newlyHiddenCount > 0 ? ` · 已自动隐藏 ${newlyHiddenCount} 个旧楼层` : '';
+        showToast(
+            createdSlices.length > 1 ? `已拆分为 ${createdSlices.length} 条记忆切片` : '记忆切片已归档',
+            `已存入 [${branch}]${floorNote} (${cloudNote}${hideNote})`,
+            'success'
+        );
+    }
+
+    renderAllUI();
+    return {
+        createdSlices,
+        totalCount: createdSlices.length,
+        newlyHiddenCount,
+        embedMs
+    };
+}
+
+// 伴侣台快速入库 (支持 raw 原样 / tag_only 仅打标签 / summarize 自适应多切片 / summarize_single 合并单条)
 async function createAndPushMemorySlice({ rawText, aiMode = '', useAiSummary = false, tags = [], eventName = '' }) {
     if (!rawText || !rawText.trim()) {
         showToast('内容为空', '请先粘贴或输入要归档的记忆内容', 'warning');
         return false;
     }
-    const mode = ['raw', 'tag_only', 'summarize'].includes(aiMode)
+    const mode = ['raw', 'tag_only', 'summarize', 'summarize_single'].includes(aiMode)
         ? aiMode
         : (useAiSummary ? 'summarize' : 'raw');
-    const loadingHint = mode === 'summarize'
-        ? '正在让 AI 提炼摘要、打标签并生成向量...'
+    const sliceMode = mode === 'summarize_single' ? 'single' : (mode === 'summarize' ? 'auto' : mode);
+    const loadingHint = (mode === 'summarize' || mode === 'summarize_single')
+        ? '正在让 AI 智能总结拆分并生成向量...'
         : (mode === 'tag_only'
             ? '正在让 AI 识别分类标签与事件（保留原文一字不改）...'
             : '正在计算文本向量并归档至 GitHub...');
-    showLoading('VECTORIZING', loadingHint);
+    const abortController = new AbortController();
+    showLoading('VECTORIZING', loadingHint, { abortController });
     try {
-        let finalText = rawText.trim();
-        let finalTags = Array.isArray(tags) ? tags.filter(Boolean) : [];
-        const manualEvent = (eventName || '').trim();
-        let finalEvent = manualEvent;
-
-        if (mode === 'summarize') {
-            const summaryObj = await summarizeAndTagWithAI(finalText);
-            finalText = summaryObj.text;
-            finalTags = Array.from(new Set([...finalTags, ...(summaryObj.tags || [])]));
-            if (!finalEvent && summaryObj.event) finalEvent = summaryObj.event;
-        } else if (mode === 'tag_only') {
-            const tagObj = await tagAndClassifyWithAI(finalText);
-            finalTags = Array.from(new Set([...finalTags, ...(tagObj.tags || [])]));
-            if (!finalEvent && tagObj.eventType) finalEvent = tagObj.eventType;
-        }
-
-        let hasNewPoolTag = false;
-        if (mode !== 'raw') {
-            finalTags.forEach(t => {
-                if (t && !state.globalProfile.customTags.includes(t)) {
-                    state.globalProfile.customTags.push(t);
-                    hasNewPoolTag = true;
-                }
-            });
-        }
-
-        if (finalTags.length === 0) finalTags = ['日常点滴'];
-        if (!finalEvent) finalEvent = '日常记录';
-
-        const vector = await getEmbeddingVector(`${finalEvent} ${finalTags.join(' ')} ${finalText}`);
-        const newSlice = {
-            id: generateUUID(),
-            text: finalText,
-            date: getTodayDate(),
-            tags: finalTags,
-            event: finalEvent,
-            vector: vector
-        };
-
-        const branchData = getCurrentBranchData();
-        branchData.slices.push(newSlice);
-
-        await pushCurrentBranchToGithub(`Archive memory [${finalEvent}]`);
-        if (hasNewPoolTag && isGithubConfigured()) {
-            try {
-                const newProfileSha = await githubPutFile('global_profile.json', buildGlobalProfilePayload(), state.globalProfile.sha, 'Sync AI-generated custom tags');
-                state.globalProfile.sha = newProfileSha;
-                saveLocalState();
-            } catch (syncErr) {
-                console.warn('Sync new custom tags to global_profile.json failed:', syncErr);
-            }
-        }
-        document.getElementById('quick-archive-text').value = '';
+        const draftRes = await summarizeTextToDraftSlices({
+            rawText: rawText.trim(),
+            sliceMode,
+            tags,
+            eventName,
+            defaultEvent: '日常记录',
+            branch: state.currentBranch,
+            signal: abortController.signal,
+            onStage: (scene, msg) => updateLoading(scene || 'SUMMARIZING', msg)
+        });
+        await saveDraftSlicesToCurrentBranch(draftRes.items, {
+            branch: state.currentBranch,
+            commitLabel: `Archive ${draftRes.items.length} memory slice(s)`,
+            silentToast: false,
+            signal: abortController.signal,
+            onStage: (scene, msg) => updateLoading(scene || 'VECTORIZING', msg)
+        });
+        const quickBox = document.getElementById('quick-archive-text');
+        if (quickBox) quickBox.value = '';
+        updateQuickArchiveCharCounter();
         return true;
     } catch (err) {
+        if (err?.name === 'AbortError') return false;
         console.error(err);
         showToast('归档出错', err.message, 'error');
         return false;
@@ -7326,9 +8477,9 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
     const filterTag = document.getElementById('chat-tag-filter').value;
     let recalled = [];
     try {
-        // 1. 向量检索 Top-K 记忆
+        // 1. 向量检索 Top-K 记忆（支持在设置中屏蔽最近 N 楼来源切片）
         recalled = effectiveRecallQuery
-            ? await retrieveTopKMemories(effectiveRecallQuery, filterTag, state.config.topK)
+            ? await retrieveTopKMemories(effectiveRecallQuery, filterTag, state.config.topK, state.config.minScore, { chatHistory: contextHistory })
             : [];
         if (myGen.stoppedByUser || controller.signal.aborted) {
             throw Object.assign(new Error('生成已中止'), { name: 'AbortError' });
@@ -7551,59 +8702,308 @@ async function handleSendChatMessage() {
     await runAiReplyGeneration({ targetAiIndex: null, recallQuery });
 }
 
-// 提取当前回合/近期对话记忆入库
-async function triggerRoundMemoryExtraction(isSilentAuto = false) {
-    const history = getChatHistory();
-    if (history.length === 0) {
-        if (!isSilentAuto) showToast('暂无对话可提取', '请先进行对话或使用上方伴侣台直接粘贴归档', 'warning');
-        return;
+function refreshSumModalStatusBar() {
+    const branch = state.currentBranch;
+    const stats = getFloorStats(getChatHistory(branch));
+    const cursor = getEffectiveArchivedFloor(branch);
+    const unarchivedCnt = Math.max(0, stats.total - cursor);
+    const branchEl = document.getElementById('sum-modal-branch');
+    const statusEl = document.getElementById('sum-archived-status');
+    const hideHintEl = document.getElementById('sum-hide-after-hint');
+    if (branchEl) branchEl.textContent = branch;
+    if (hideHintEl) {
+        hideHintEl.textContent = `存入后自动隐藏旧楼层（通常仅留最近 ${state.config.autoHideKeepFloors ?? 4} 楼；指定早先区间时仅隐藏该区间）`;
     }
-    const visibleMessages = history.filter(m => !m.isSystemNotice && !m.hidden);
-    if (visibleMessages.length === 0) {
-        if (!isSilentAuto) showToast('暂无可见对话可提取', '当前没有未隐藏的对话楼层，请先恢复或进行新对话', 'warning');
-        return;
-    }
-    const snapshotLen = history.length;
-    const names = getEffectiveDisplayNames();
-    const recentText = visibleMessages.slice(-Math.max(state.config.autoTurns * 2, 4))
-        .map(m => {
-            const speaker = m.isUser ? (names.userName === 'You' ? '我' : names.userName) : names.aiName;
-            const attNote = Array.isArray(m.attachments) && m.attachments.length
-                ? ` [附带文件: ${m.attachments.map(a => a.name).join(', ')}]`
-                : '';
-            return `${speaker}: ${m.text || ''}${attNote}`.trim();
-        })
-        .join('\n');
-
-    if (!isSilentAuto) {
-        showLoading('SUMMARIZING', '正在将近期对话提炼为 100 字摘要并生成向量...');
-    }
-    try {
-        const archivedOk = await createAndPushMemorySlice({
-            rawText: recentText,
-            useAiSummary: true,
-            tags: [],
-            eventName: '对话归档'
-        });
-        if (archivedOk && state.config.autoHideAfterArchive) {
-            const latestHistory = getChatHistory();
-            const { newlyHiddenCount } = hideOlderThanRecentFloors(
-                latestHistory,
-                state.config.autoHideKeepFloors,
-                snapshotLen
-            );
-            if (newlyHiddenCount > 0) {
-                saveChatHistory(latestHistory);
-                renderChatMessages(true);
-                showToast(
-                    '已自动隐藏旧楼层',
-                    `归档完成，已自动隐藏 ${newlyHiddenCount} 个旧楼层（仅留最近 ${state.config.autoHideKeepFloors} 楼）`,
-                    'info'
-                );
-            }
+    if (!statusEl) return;
+    if (cursor > 0) {
+        if (cursor > stats.total) {
+            statusEl.textContent = `共 ${stats.total} 楼 ｜ 可见 ${stats.visibleCount} 楼 ｜ ⚠️ 游标 (#${cursor}) 超出总楼数，可点「校准楼层」`;
+        } else {
+            statusEl.textContent = `共 ${stats.total} 楼 ｜ 可见 ${stats.visibleCount} 楼 ｜ 📍 已归档至 #${cursor} 楼（未归档 ${unarchivedCnt} 楼）`;
         }
+    } else {
+        statusEl.textContent = `共 ${stats.total} 楼 ｜ 可见 ${stats.visibleCount} 楼 ｜ 📍 暂未记录归档楼层`;
+    }
+}
+
+function updateSumCharCounter(extraNote = '') {
+    const input = document.getElementById('sum-source-text');
+    const counter = document.getElementById('sum-char-counter');
+    if (!input || !counter) return;
+    const text = (input.value || '').trim();
+    const len = text.length;
+    counter.classList.remove('warn');
+    if (len === 0) {
+        counter.textContent = extraNote || '建议单次 3~8 轮或 2000~7500 字，跨越较多情节时 AI 会按事件转折拆分成多条独立记忆切片';
+        return;
+    }
+    const chunks = splitSummaryChunks(text, 7500).length;
+    const noteSuffix = extraNote ? `（${extraNote}）` : '';
+    if (len > 8500 || chunks > 1) {
+        counter.classList.add('warn');
+        counter.textContent = `当前 ${len.toLocaleString()} 字 · 将拆成 ${chunks} 段串联归纳${noteSuffix}`;
+    } else {
+        counter.textContent = `当前 ${len.toLocaleString()} 字 · 约 1 段归纳${noteSuffix}`;
+    }
+}
+
+function renderPendingSummaryDrafts() {
+    const box = document.getElementById('sum-draft-box');
+    const meta = document.getElementById('sum-draft-meta');
+    const list = document.getElementById('sum-draft-list');
+    if (!box || !list) return;
+
+    const drafts = state.pendingSummaryDrafts;
+    if (!drafts || !Array.isArray(drafts.items) || drafts.items.length === 0) {
+        box.style.display = 'none';
+        list.innerHTML = '';
+        return;
+    }
+
+    box.style.display = 'flex';
+    if (meta) {
+        const rangeTxt = (drafts.range?.startFloor && drafts.range?.endFloor)
+            ? ` · #${drafts.range.startFloor}~#${drafts.range.endFloor}楼`
+            : '';
+        const secTxt = drafts.elapsedMs ? ` · ${(drafts.elapsedMs / 1000).toFixed(1)}s` : '';
+        const diffBranch = (drafts.branch && drafts.branch !== state.currentBranch)
+            ? ` · ⚠️ 原属 [${drafts.branch}]`
+            : '';
+        meta.textContent = `📋 待存入切片草稿 ${drafts.items.length} 条${rangeTxt}${secTxt}${diffBranch}`;
+    }
+
+    list.innerHTML = '';
+    drafts.items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'sum-draft-item';
+        const tagsStr = Array.isArray(item.tags) ? item.tags.join(', ') : String(item.tags || '');
+        const hasFloors = Number.isFinite(Number(item.floorStart)) && Number.isFinite(Number(item.floorEnd)) && Number(item.floorStart) >= 1;
+        const floorPill = hasFloors
+            ? `<span class="sum-draft-floor-pill">📍 ${item.floorStart === item.floorEnd ? `#${item.floorStart}楼` : `#${item.floorStart}~#${item.floorEnd}楼`}</span>`
+            : '';
+        const mergeBtnHtml = idx < drafts.items.length - 1
+            ? `<button type="button" class="btn-chuqing sum-draft-merge" style="height:28px;padding:0 8px;font-size:11.5px;" title="将本条与下一条草稿合并为 1 条">🔗 合并下条</button>`
+            : '';
+
+        card.innerHTML = `
+            <div class="sum-draft-item-head">
+                <span class="sum-draft-idx">#${idx + 1}</span>
+                ${floorPill}
+                <input type="text" class="chuqing-input sum-draft-event" value="${escapeHtml(item.event || '')}" placeholder="事件标题">
+                <input type="text" class="chuqing-input sum-draft-tags" value="${escapeHtml(tagsStr)}" placeholder="标签（逗号分隔）">
+                ${mergeBtnHtml}
+                <button type="button" class="btn-chuqing sum-draft-del" style="height:28px;padding:0 8px;font-size:12px;color:var(--color-danger);" title="移除此条草稿">🗑️</button>
+            </div>
+            <textarea class="chuqing-textarea sum-draft-text" rows="3" placeholder="记忆切片正文...">${escapeHtml(item.text || '')}</textarea>
+        `;
+
+        card.querySelector('.sum-draft-event').addEventListener('input', e => {
+            if (drafts.items[idx]) drafts.items[idx].event = e.target.value;
+        });
+        card.querySelector('.sum-draft-tags').addEventListener('input', e => {
+            if (drafts.items[idx]) {
+                drafts.items[idx].tags = parseNormalizedTags(e.target.value);
+            }
+        });
+        card.querySelector('.sum-draft-text').addEventListener('input', e => {
+            if (drafts.items[idx]) drafts.items[idx].text = e.target.value;
+        });
+        card.querySelector('.sum-draft-del').addEventListener('click', () => {
+            drafts.items.splice(idx, 1);
+            if (drafts.items.length === 0) state.pendingSummaryDrafts = null;
+            renderPendingSummaryDrafts();
+            renderAllUI();
+        });
+        card.querySelector('.sum-draft-merge')?.addEventListener('click', () => {
+            const cur = drafts.items[idx];
+            const nxt = drafts.items[idx + 1];
+            if (!cur || !nxt) return;
+            const mergedEvent = (cur.event && nxt.event && cur.event !== nxt.event)
+                ? `${cur.event} / ${nxt.event}`
+                : (cur.event || nxt.event || '对话归档');
+            const mergedTags = Array.from(new Set([...(cur.tags || []), ...(nxt.tags || [])]));
+            const mergedText = [String(cur.text || '').trim(), String(nxt.text || '').trim()].filter(Boolean).join('\n');
+            cur.event = mergedEvent;
+            cur.tags = mergedTags;
+            cur.text = mergedText;
+            if (Number.isFinite(Number(cur.floorStart)) && Number.isFinite(Number(nxt.floorEnd))) {
+                cur.floorStart = Math.min(Number(cur.floorStart), Number(nxt.floorStart || cur.floorStart));
+                cur.floorEnd = Math.max(Number(cur.floorEnd || nxt.floorEnd), Number(nxt.floorEnd));
+            }
+            drafts.items.splice(idx + 1, 1);
+            renderPendingSummaryDrafts();
+            renderAllUI();
+        });
+
+        list.appendChild(card);
+    });
+}
+
+function runStudioScrape({ silentToast = false } = {}) {
+    const modeSel = document.getElementById('sum-scrape-mode');
+    const startEl = document.getElementById('sum-floor-start');
+    const endEl = document.getElementById('sum-floor-end');
+    const incHiddenEl = document.getElementById('sum-include-hidden');
+    const cleanEl = document.getElementById('sum-clean-markup');
+    const sourceEl = document.getElementById('sum-source-text');
+    if (!modeSel || !sourceEl) return { text: '', range: null, emptyReason: 'no_dom', lastArchived: 0, totalFloors: 0 };
+
+    const mode = modeSel.value || 'unarchived';
+    const res = scrapeChatFloorsForSummary({
+        branch: state.currentBranch,
+        mode,
+        turns: state.config.autoTurns || 5,
+        startFloor: parseInt(startEl?.value || '1', 10) || 1,
+        endFloor: parseInt(endEl?.value || '99999', 10) || 99999,
+        includeHidden: Boolean(incHiddenEl?.checked),
+        cleanMarkup: cleanEl ? Boolean(cleanEl.checked) : true,
+        fallbackToRecentWhenUntracked: false
+    });
+
+    sourceEl.value = res.text;
+    state.summaryScrapedRange = res.range;
+
+    let note = '';
+    if (res.range) {
+        note = `已抓取 #${res.range.startFloor}~#${res.range.endFloor} 楼 · 共 ${res.range.floorCount} 楼`;
+    } else if (res.emptyReason === 'all_archived') {
+        note = `当前已全部归档至 #${res.lastArchived} 楼（可切到「指定楼层区间」补总结或点「校准楼层」）`;
+        if (!silentToast) showToast('暂无未归档新楼层', note, 'info');
+    } else if (res.emptyReason === 'only_hidden') {
+        note = '所选范围均已隐藏，请勾选「含已隐藏楼层」后重新抓取';
+        if (!silentToast) showToast('仅含隐藏楼层', note, 'info');
+    } else if (res.emptyReason === 'empty_range') {
+        note = '指定楼层区间内暂无可用消息，请检查起止楼层号';
+        if (!silentToast) showToast('区间暂无对话', note, 'warning');
+    } else {
+        note = '当前隔间暂无对话记录（也可直接粘贴文本进行多切片总结）';
+        if (!silentToast) showToast('暂无对话记录', note, 'warning');
+    }
+
+    updateSumCharCounter(note);
+    return res;
+}
+
+function openSummarizeStudioModal(opts = {}) {
+    const {
+        presetMode = '',
+        startFloor = null,
+        endFloor = null,
+        includeHidden = null,
+        initialText = null,
+        presetSliceMode = '',
+        initialTags = null,
+        autoPreview = false
+    } = (opts && typeof opts === 'object') ? opts : {};
+
+    const modal = document.getElementById('summarize-studio-modal');
+    if (!modal) return;
+
+    const stats = getFloorStats(getChatHistory(state.currentBranch));
+    const cursor = getEffectiveArchivedFloor(state.currentBranch);
+    const modeSel = document.getElementById('sum-scrape-mode');
+    const rangeBox = document.getElementById('sum-range-inputs');
+    const startEl = document.getElementById('sum-floor-start');
+    const endEl = document.getElementById('sum-floor-end');
+    const incHiddenEl = document.getElementById('sum-include-hidden');
+    const sliceModeEl = document.getElementById('sum-slice-mode');
+    const hideAfterEl = document.getElementById('sum-hide-after-save');
+    const sourceEl = document.getElementById('sum-source-text');
+
+    if (Array.isArray(initialTags)) {
+        state.selectedSummaryTags = new Set(initialTags);
+    }
+    renderTagPickers();
+    refreshSumModalStatusBar();
+
+    if (sliceModeEl) {
+        sliceModeEl.value = presetSliceMode || state.config.autoSliceMode || 'auto';
+    }
+    if (hideAfterEl) {
+        hideAfterEl.checked = Boolean(state.config.autoHideAfterArchive);
+    }
+
+    if (initialText !== null) {
+        state.summaryScrapedRange = null;
+        if (sourceEl) sourceEl.value = String(initialText);
+        if (rangeBox) rangeBox.classList.remove('active');
+        updateSumCharCounter('来自外部粘贴文本 · 支持多切片拆分');
+    } else {
+        const mode = presetMode || 'unarchived';
+        if (modeSel) modeSel.value = mode;
+        if (rangeBox) rangeBox.classList.toggle('active', mode === 'range');
+        if (incHiddenEl) {
+            incHiddenEl.checked = typeof includeHidden === 'boolean' ? includeHidden : (mode === 'range');
+        }
+        if (mode === 'range') {
+            const defStart = Number.isFinite(Number(startFloor)) && Number(startFloor) >= 1
+                ? parseInt(startFloor, 10)
+                : Math.min(Math.max(1, stats.total), cursor + 1);
+            const defEnd = Number.isFinite(Number(endFloor)) && Number(endFloor) >= 1
+                ? parseInt(endFloor, 10)
+                : Math.max(defStart, stats.total);
+            if (startEl) startEl.value = defStart;
+            if (endEl) endEl.value = defEnd;
+        }
+        runStudioScrape({ silentToast: true });
+    }
+
+    renderPendingSummaryDrafts();
+    modal.classList.add('open');
+
+    if (autoPreview && sourceEl?.value?.trim()) {
+        setTimeout(() => document.getElementById('btn-sum-preview')?.click(), 30);
+    }
+}
+
+// 总结归档入口：手动打开总结归档工作台，自动模式静默增量多切片归档未归档新楼层
+async function triggerRoundMemoryExtraction(isSilentAuto = false) {
+    if (!isSilentAuto) {
+        openSummarizeStudioModal();
+        return;
+    }
+
+    if (state.isAutoArchiving) return;
+    const branch = state.currentBranch;
+    const scraped = scrapeChatFloorsForSummary({
+        branch,
+        mode: 'unarchived',
+        turns: state.config.autoTurns || 5,
+        includeHidden: false,
+        cleanMarkup: true,
+        fallbackToRecentWhenUntracked: true
+    });
+    if (!scraped.text || !scraped.range) return;
+
+    state.isAutoArchiving = true;
+    try {
+        const draftRes = await summarizeTextToDraftSlices({
+            rawText: scraped.text,
+            sliceMode: state.config.autoSliceMode || 'auto',
+            tags: [],
+            eventName: '',
+            defaultEvent: '对话归档',
+            branch,
+            scrapedRange: scraped.range
+        });
+        const saved = await saveDraftSlicesToCurrentBranch(draftRes.items, {
+            branch,
+            scrapedRange: scraped.range,
+            autoHideFloors: Boolean(state.config.autoHideAfterArchive),
+            commitLabel: `Auto archive #${scraped.range.startFloor}-#${scraped.range.endFloor} (${draftRes.items.length} slices)`,
+            silentToast: true
+        });
+        const hidePart = saved.newlyHiddenCount > 0 ? `，自动隐藏 ${saved.newlyHiddenCount} 楼` : '';
+        showToast(
+            `自动归档完成：#${scraped.range.startFloor}~#${scraped.range.endFloor}楼`,
+            `[${branch}] 已拆分为 ${saved.createdSlices.length} 条记忆切片${hidePart}`,
+            'success'
+        );
+    } catch (err) {
+        console.warn('Auto summarize failed:', err);
+        showToast('自动总结跳过', err.message || String(err), 'warning');
     } finally {
-        if (!isSilentAuto) hideLoading();
+        state.isAutoArchiving = false;
     }
 }
 
@@ -7629,8 +9029,10 @@ function renderEditSliceTagPicker() {
     });
 }
 
-// 打开单条记忆编辑弹窗
+// 打开单条记忆编辑 / 手动新增弹窗
 function openEditSliceModal(slice) {
+    const titleEl = document.getElementById('edit-slice-modal-title');
+    if (titleEl) titleEl.textContent = '✏️ 编辑记忆切片';
     document.getElementById('edit-slice-id').value = slice.id;
     document.getElementById('edit-slice-text').value = slice.text || '';
     document.getElementById('edit-slice-date').value = slice.date || getTodayDate();
@@ -7638,6 +9040,20 @@ function openEditSliceModal(slice) {
     const existingTags = Array.isArray(slice.tags) ? slice.tags.filter(Boolean) : [];
     state.editSliceSelectedTags = new Set(existingTags);
     state.editSlicePoolTags = Array.from(new Set([...state.globalProfile.customTags, ...existingTags]));
+    document.getElementById('edit-slice-tags').value = '';
+    renderEditSliceTagPicker();
+    document.getElementById('edit-slice-modal').classList.add('open');
+}
+
+function openCreateSliceModal() {
+    const titleEl = document.getElementById('edit-slice-modal-title');
+    if (titleEl) titleEl.textContent = '➕ 手动新增记忆切片';
+    document.getElementById('edit-slice-id').value = '';
+    document.getElementById('edit-slice-text').value = '';
+    document.getElementById('edit-slice-date').value = getTodayDate();
+    document.getElementById('edit-slice-event').value = '日常记录';
+    state.editSliceSelectedTags = new Set();
+    state.editSlicePoolTags = [...state.globalProfile.customTags];
     document.getElementById('edit-slice-tags').value = '';
     renderEditSliceTagPicker();
     document.getElementById('edit-slice-modal').classList.add('open');
@@ -7670,6 +9086,20 @@ function switchViewMode(mode) {
 }
 
 function bindEvents() {
+    // 顶部加载取消按钮
+    const loadingCancelBtn = document.getElementById('loading-cancel-btn');
+    if (loadingCancelBtn) {
+        loadingCancelBtn.addEventListener('click', () => {
+            if (state.activeLoadingAbort) {
+                const controller = state.activeLoadingAbort;
+                state.activeLoadingAbort = null;
+                try { controller.abort(); } catch {}
+            }
+            hideLoading();
+            showToast('操作已取消', '已中止当前进行中的操作', 'info');
+        });
+    }
+
     // 顶部模式互斥切换
     const tabCompanion = document.getElementById('tab-toggle-companion');
     const tabChat = document.getElementById('tab-focus-chat');
@@ -7682,8 +9112,15 @@ function bindEvents() {
         state.currentBranch = e.target.value;
         state.batchManageMode = false;
         state.batchSelectedIds.clear();
+        state.slicesCollapsed = false;
+        state.toggledSliceIds.clear();
+        state.summaryScrapedRange = null;
         saveLocalState();
         await loadBranchFromGithub(state.currentBranch, true);
+        const sumModal = document.getElementById('summarize-studio-modal');
+        if (sumModal && sumModal.classList.contains('open')) {
+            refreshSumModalStatusBar();
+        }
         showToast('已切换分支隔间', `当前处于 [${state.currentBranch}] 独立记忆库`, 'info');
     });
 
@@ -7770,6 +9207,13 @@ function bindEvents() {
                         state.globalProfile.branchSettings[newName] = state.globalProfile.branchSettings[bName];
                         delete state.globalProfile.branchSettings[bName];
                     }
+                    if (state.globalProfile.branchArchivedFloors && state.globalProfile.branchArchivedFloors[bName] !== undefined) {
+                        state.globalProfile.branchArchivedFloors[newName] = state.globalProfile.branchArchivedFloors[bName];
+                        delete state.globalProfile.branchArchivedFloors[bName];
+                    }
+                    if (state.pendingSummaryDrafts && state.pendingSummaryDrafts.branch === bName) {
+                        state.pendingSummaryDrafts.branch = newName;
+                    }
                     if (state.currentBranch === bName) state.currentBranch = newName;
 
                     if (isGithubConfigured()) {
@@ -7814,6 +9258,13 @@ function bindEvents() {
                     }
                     if (state.globalProfile.branchSettings) {
                         delete state.globalProfile.branchSettings[bName];
+                    }
+                    if (state.globalProfile.branchArchivedFloors) {
+                        delete state.globalProfile.branchArchivedFloors[bName];
+                    }
+                    if (state.pendingSummaryDrafts && state.pendingSummaryDrafts.branch === bName) {
+                        state.pendingSummaryDrafts = null;
+                        if (typeof renderPendingSummaryDrafts === 'function') renderPendingSummaryDrafts();
                     }
                     if (state.currentBranch === bName) {
                         state.currentBranch = state.globalProfile.branchList[0];
@@ -8013,6 +9464,7 @@ function bindEvents() {
                 return;
             }
             document.getElementById('quick-archive-text').value = clipText;
+            updateQuickArchiveCharCounter();
             showToast('已读取剪贴板', `成功填入 ${clipText.length} 字，点选标签后即可归档`, 'info');
         } catch (err) {
             showToast('需要剪贴板权限', '请直接在输入框内长按粘贴', 'warning');
@@ -8067,6 +9519,10 @@ function bindEvents() {
                         state.selectedQuickTags.delete(tagName);
                         state.selectedQuickTags.add(newName);
                     }
+                    if (state.selectedSummaryTags && state.selectedSummaryTags.has(tagName)) {
+                        state.selectedSummaryTags.delete(tagName);
+                        state.selectedSummaryTags.add(newName);
+                    }
                     if (state.drawerFilterTag === tagName) state.drawerFilterTag = newName;
 
                     let currentBranchChanged = false;
@@ -8100,6 +9556,7 @@ function bindEvents() {
                 try {
                     state.globalProfile.customTags = state.globalProfile.customTags.filter(t => t !== tagName);
                     state.selectedQuickTags.delete(tagName);
+                    if (state.selectedSummaryTags) state.selectedSummaryTags.delete(tagName);
                     if (state.drawerFilterTag === tagName) state.drawerFilterTag = '';
                     await saveGlobalProfileListToGithub(`Delete custom tag ${tagName}`);
                     renderTagManagerList();
@@ -8147,11 +9604,26 @@ function bindEvents() {
         if (e.key === 'Enter') handleConfirmAddTag();
     });
 
-    // 伴侣台：AI 入库模式持久化与生成向量并归档 GitHub
+    // 伴侣台：AI 入库模式持久化、字数统计与多切片预览跳转
     document.getElementById('quick-ai-mode').addEventListener('change', (e) => {
         const mode = e.target.value;
-        state.config.quickArchiveMode = ['raw', 'tag_only', 'summarize'].includes(mode) ? mode : 'tag_only';
+        state.config.quickArchiveMode = ['raw', 'tag_only', 'summarize', 'summarize_single'].includes(mode) ? mode : 'tag_only';
         saveLocalState();
+    });
+
+    document.getElementById('quick-archive-text')?.addEventListener('input', () => {
+        updateQuickArchiveCharCounter();
+    });
+
+    document.getElementById('btn-companion-open-preview')?.addEventListener('click', () => {
+        const initialText = document.getElementById('quick-archive-text')?.value || '';
+        const quickMode = document.getElementById('quick-ai-mode')?.value || 'summarize';
+        openSummarizeStudioModal({
+            initialText,
+            presetSliceMode: quickMode === 'summarize_single' ? 'single' : 'auto',
+            initialTags: Array.from(state.selectedQuickTags),
+            autoPreview: Boolean(initialText.trim())
+        });
     });
 
     document.getElementById('btn-submit-archive').addEventListener('click', async () => {
@@ -8264,7 +9736,10 @@ function bindEvents() {
         showLoading('BATCH DELETING', `正在批量删除 ${count} 条记忆并同步云端...`);
         try {
             const branchData = getCurrentBranchData();
-            branchData.slices = (branchData.slices || []).filter(s => !state.batchSelectedIds.has(s.id));
+            const existingSlices = Array.isArray(branchData.slices) ? branchData.slices : [];
+            const deletedSlices = existingSlices.filter(s => state.batchSelectedIds.has(s.id));
+            branchData.slices = existingSlices.filter(s => !state.batchSelectedIds.has(s.id));
+            reconcileArchivedFloorAfterDelete(state.currentBranch, deletedSlices, branchData.slices);
             exitBatchManageMode();
             await pushCurrentBranchToGithub(`Batch delete ${count} memory slices`, { silentToast: true });
             showToast('批量删除完成', `已删除 ${count} 条记忆切片${isGithubConfigured() ? '并同步 GitHub' : '（本地）'}`, 'success');
@@ -8356,6 +9831,178 @@ function bindEvents() {
         a.click();
         URL.revokeObjectURL(url);
         showToast('已导出 JSON', `分支 [${state.currentBranch}] 备份已下载`, 'info');
+    });
+
+    // 抽屉：一键折叠/展开、手动新增切片、导入 JSON
+    document.getElementById('btn-toggle-collapse-slices')?.addEventListener('click', () => {
+        state.slicesCollapsed = !state.slicesCollapsed;
+        state.toggledSliceIds.clear();
+        renderDrawerSlices();
+    });
+
+    document.getElementById('btn-add-manual-slice')?.addEventListener('click', () => {
+        openCreateSliceModal();
+    });
+
+    const importJsonInput = document.getElementById('import-json-file-input');
+    document.getElementById('btn-import-json')?.addEventListener('click', () => {
+        if (!importJsonInput) return;
+        importJsonInput.value = '';
+        importJsonInput.click();
+    });
+
+    importJsonInput?.addEventListener('change', async (e) => {
+        const file = e.target?.files?.[0];
+        if (!file) return;
+        e.target.value = '';
+        let parsed;
+        try {
+            const rawStr = await file.text();
+            parsed = JSON.parse(rawStr);
+        } catch (err) {
+            showToast('JSON 解析失败', err.message || '请检查文件内容是否为合法 JSON', 'error');
+            return;
+        }
+        const rawList = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.slices) ? parsed.slices : null);
+        if (!rawList) {
+            showToast('JSON 格式不支持', '请选择记忆切片数组（或含 slices 数组字段的对象）', 'warning');
+            return;
+        }
+
+        const branch = state.currentBranch;
+        const branchData = getCurrentBranchData(branch);
+        if (!Array.isArray(branchData.slices)) branchData.slices = [];
+
+        const existingIds = new Set(branchData.slices.map(s => s?.id).filter(Boolean));
+        const existingContentKeys = new Set(
+            branchData.slices.map(s => `${String(s?.text || '').trim()}|${s?.floorStart || ''}|${s?.floorEnd || ''}`)
+        );
+        const existingDim = branchData.slices.find(s => Array.isArray(s?.vector) && s.vector.length > 0)?.vector.length || 0;
+
+        const candidates = [];
+        let skippedDup = 0;
+        let skippedEmpty = 0;
+        let preservedDimMismatch = false;
+
+        for (const item of rawList) {
+            if (!item || typeof item !== 'object') {
+                skippedEmpty++;
+                continue;
+            }
+            const text = String(item.text || '').trim();
+            if (!text) {
+                skippedEmpty++;
+                continue;
+            }
+            const rawId = typeof item.id === 'string' ? item.id.trim() : '';
+            const fs = Number(item.floorStart);
+            const fe = Number(item.floorEnd);
+            const hasFloors = Number.isFinite(fs) && Number.isFinite(fe) && fs >= 1 && fe >= fs;
+            const contentKey = `${text}|${hasFloors ? parseInt(fs, 10) : ''}|${hasFloors ? parseInt(fe, 10) : ''}`;
+            if ((rawId && existingIds.has(rawId)) || existingContentKeys.has(contentKey)) {
+                skippedDup++;
+                continue;
+            }
+            const nextId = rawId || generateUUID();
+            existingIds.add(nextId);
+            existingContentKeys.add(contentKey);
+
+            const rawTags = Array.isArray(item.tags)
+                ? item.tags
+                : String(item.tags || '').split(/[,，、;；\s]+/);
+            const cleanTags = Array.from(new Set(rawTags.map(t => String(t || '').trim().replace(/^#+/, '').trim()).filter(Boolean)));
+            const hasValidVec = Array.isArray(item.vector) && item.vector.length > 0 && item.vector.every(v => Number.isFinite(Number(v)));
+            const vec = hasValidVec ? item.vector.map(v => Number(v)) : null;
+            if (vec && existingDim && vec.length !== existingDim) {
+                preservedDimMismatch = true;
+            }
+
+            const sliceObj = {
+                id: nextId,
+                text,
+                date: String(item.date || '').trim() || getTodayDate(),
+                event: String(item.event || '').trim() || '对话归档',
+                tags: cleanTags.length ? cleanTags : ['日常点滴'],
+                vector: vec
+            };
+            if (hasFloors) {
+                sliceObj.floorStart = parseInt(fs, 10);
+                sliceObj.floorEnd = parseInt(fe, 10);
+            }
+            if (typeof item.sourceChatId === 'string' && item.sourceChatId) {
+                sliceObj.sourceChatId = item.sourceChatId;
+            }
+            candidates.push(sliceObj);
+        }
+
+        if (candidates.length === 0) {
+            showToast('没有新记忆可导入', `已跳过重复 ${skippedDup} 条，空内容 ${skippedEmpty} 条`, 'info');
+            return;
+        }
+
+        const needEmbedCount = candidates.filter(s => !s.vector).length;
+        const abortController = new AbortController();
+        showLoading(
+            'IMPORTING SLICES',
+            needEmbedCount > 0
+                ? `准备导入 ${candidates.length} 条记忆（需计算 ${needEmbedCount} 条向量）...`
+                : `正在导入 ${candidates.length} 条记忆并同步云端...`,
+            { abortController }
+        );
+        try {
+            let embeddedIdx = 0;
+            let computedDimMismatch = false;
+            for (const s of candidates) {
+                if (abortController.signal.aborted) {
+                    throw Object.assign(new Error('操作已取消'), { name: 'AbortError' });
+                }
+                if (!s.vector) {
+                    embeddedIdx++;
+                    updateLoading('EMBEDDING', `正在生成导入向量 (${embeddedIdx}/${needEmbedCount})...`);
+                    const vec = await getEmbeddingVector(`${s.event} ${s.tags.join(' ')} ${s.text}`, { strict: false, signal: abortController.signal });
+                    if (existingDim && Array.isArray(vec) && vec.length !== existingDim) {
+                        computedDimMismatch = true;
+                    }
+                    s.vector = vec;
+                }
+            }
+
+            let hasNewTags = false;
+            for (const s of candidates) {
+                for (const t of s.tags) {
+                    if (t && !state.globalProfile.customTags.includes(t)) {
+                        state.globalProfile.customTags.push(t);
+                        hasNewTags = true;
+                    }
+                }
+            }
+
+            branchData.slices.push(...candidates);
+            if (hasNewTags && isGithubConfigured()) {
+                await saveGlobalProfileListToGithub(`Import tags from ${candidates.length} slices`);
+            } else {
+                saveLocalState();
+            }
+            updateLoading('SYNCING GITHUB', `正在将导入的 ${candidates.length} 条记忆同步至云端...`);
+            await pushCurrentBranchToGithub(`Import ${candidates.length} memory slices`, { silentToast: true });
+            renderAllUI();
+
+            const hasDimWarn = preservedDimMismatch || computedDimMismatch;
+            const detailParts = [`已导入 ${candidates.length} 条记忆`];
+            if (skippedDup > 0) detailParts.push(`跳过重复 ${skippedDup} 条`);
+            if (hasDimWarn) detailParts.push('⚠️ 检测到向量维度与现有切片不一致，建议点击「重算向量」');
+            showToast(hasDimWarn ? '导入完成（含维度提醒）' : 'JSON 导入完成', detailParts.join('；'), hasDimWarn ? 'warning' : 'success');
+        } catch (err) {
+            if (err?.name === 'AbortError') {
+                showToast('导入已取消', '已中止 JSON 导入，未写入未完成数据', 'info');
+            } else {
+                showToast('JSON 导入失败', err.message, 'error');
+            }
+        } finally {
+            hideLoading();
+        }
     });
 
     // 一键批量重算当前隔间全部记忆向量 (切换 Embedding 模型/维度迁移用)
@@ -9304,6 +10951,12 @@ function bindEvents() {
         document.getElementById('cfg-top-k').value = state.config.topK;
         document.getElementById('cfg-min-score').value = state.config.minScore ?? 0.38;
         document.getElementById('cfg-auto-turns').value = state.config.autoTurns;
+        const autoSliceEl = document.getElementById('cfg-auto-slice-mode');
+        if (autoSliceEl) autoSliceEl.value = normalizeSliceStrategy(state.config.autoSliceMode || 'auto');
+        const sumPromptEl = document.getElementById('cfg-summary-prompt');
+        if (sumPromptEl) sumPromptEl.value = state.config.summaryPrompt || DEFAULT_SUMMARY_PROMPT;
+        const excludeRecentEl = document.getElementById('cfg-exclude-recent-floors');
+        if (excludeRecentEl) excludeRecentEl.value = state.config.recallExcludeRecentFloors ?? 0;
         document.getElementById('cfg-context-turns').value = state.config.contextTurns ?? 6;
         document.getElementById('cfg-auto-hide-archive').checked = Boolean(state.config.autoHideAfterArchive);
         document.getElementById('cfg-auto-hide-keep').value = state.config.autoHideKeepFloors ?? 4;
@@ -9349,6 +11002,11 @@ function bindEvents() {
     };
     document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
     document.getElementById('btn-cancel-settings').addEventListener('click', closeSettings);
+    document.getElementById('btn-reset-summary-prompt')?.addEventListener('click', () => {
+        const el = document.getElementById('cfg-summary-prompt');
+        if (el) el.value = DEFAULT_SUMMARY_PROMPT;
+        showToast('已恢复默认提示词', '点击「保存配置」后将生效并同步云端', 'info');
+    });
 
     document.getElementById('btn-test-github').addEventListener('click', async () => {
         state.config.githubPat = document.getElementById('cfg-github-pat').value.trim();
@@ -9461,7 +11119,13 @@ function bindEvents() {
             state.config.topK = Math.max(1, parseInt(document.getElementById('cfg-top-k').value, 10) || 5);
             const parsedMinScore = parseFloat(document.getElementById('cfg-min-score').value);
             state.config.minScore = Number.isFinite(parsedMinScore) ? Math.min(0.95, Math.max(0, parsedMinScore)) : 0.38;
-            state.config.autoTurns = Math.max(2, parseInt(document.getElementById('cfg-auto-turns').value, 10) || 5);
+            state.config.autoTurns = Math.max(1, parseInt(document.getElementById('cfg-auto-turns').value, 10) || 5);
+            const rawAutoSlice = document.getElementById('cfg-auto-slice-mode')?.value;
+            state.config.autoSliceMode = normalizeSliceStrategy(rawAutoSlice || 'auto');
+            const rawSumPrompt = document.getElementById('cfg-summary-prompt')?.value;
+            state.config.summaryPrompt = (rawSumPrompt || '').trim() || DEFAULT_SUMMARY_PROMPT;
+            const rawExcludeRecent = parseInt(document.getElementById('cfg-exclude-recent-floors')?.value, 10);
+            state.config.recallExcludeRecentFloors = (Number.isFinite(rawExcludeRecent) && rawExcludeRecent >= 0) ? Math.min(500, rawExcludeRecent) : 0;
             const rawCtxTurns = parseInt(document.getElementById('cfg-context-turns').value, 10);
             state.config.contextTurns = (Number.isFinite(rawCtxTurns) && rawCtxTurns >= 0) ? Math.min(200, rawCtxTurns) : 6;
             state.config.autoHideAfterArchive = document.getElementById('cfg-auto-hide-archive').checked;
@@ -9616,22 +11280,56 @@ function bindEvents() {
         const manualTags = parseNormalizedTags(document.getElementById('edit-slice-tags').value);
         const newTags = Array.from(new Set([...state.editSliceSelectedTags, ...manualTags]));
 
-        if (!newText) return;
+        if (!newText) {
+            showToast('内容不能为空', '请输入记忆正文内容', 'warning');
+            return;
+        }
+        const isCreating = !String(id || '').trim();
         closeEditModal();
-        showLoading('UPDATING SLICE', '正在重新计算切片向量并同步至 GitHub...');
+        showLoading(
+            isCreating ? 'CREATING SLICE' : 'UPDATING SLICE',
+            isCreating ? '正在计算新切片向量并同步至 GitHub...' : '正在重新计算切片向量并同步至 GitHub...'
+        );
         try {
             const branchData = getCurrentBranchData();
-            const target = branchData.slices.find(s => s.id === id);
-            if (target) {
-                target.text = newText;
-                target.date = newDate || getTodayDate();
-                target.event = newEvent || '日常';
-                target.tags = newTags.length ? newTags : ['日常点滴'];
-                target.vector = await getEmbeddingVector(`${target.event} ${target.tags.join(' ')} ${target.text}`);
-                await pushCurrentBranchToGithub('Edit memory slice');
+            if (!Array.isArray(branchData.slices)) branchData.slices = [];
+            const cleanDate = newDate || getTodayDate();
+            const cleanEvent = newEvent || '日常';
+            const cleanTags = newTags.length ? newTags : ['日常点滴'];
+            if (isCreating) {
+                const vec = await getEmbeddingVector(`${cleanEvent} ${cleanTags.join(' ')} ${newText}`);
+                branchData.slices.push({
+                    id: generateUUID(),
+                    text: newText,
+                    date: cleanDate,
+                    event: cleanEvent,
+                    tags: cleanTags,
+                    vector: vec
+                });
+                let hasNewTag = false;
+                for (const t of cleanTags) {
+                    if (t && !state.globalProfile.customTags.includes(t)) {
+                        state.globalProfile.customTags.push(t);
+                        hasNewTag = true;
+                    }
+                }
+                if (hasNewTag && isGithubConfigured()) {
+                    await saveGlobalProfileListToGithub('Add tag from manual slice');
+                }
+                await pushCurrentBranchToGithub('Create manual memory slice');
+            } else {
+                const target = branchData.slices.find(s => s.id === id);
+                if (target) {
+                    target.text = newText;
+                    target.date = cleanDate;
+                    target.event = cleanEvent;
+                    target.tags = cleanTags;
+                    target.vector = await getEmbeddingVector(`${target.event} ${target.tags.join(' ')} ${target.text}`);
+                    await pushCurrentBranchToGithub('Edit memory slice');
+                }
             }
         } catch (err) {
-            showToast('更新失败', err.message, 'error');
+            showToast(isCreating ? '创建失败' : '更新失败', err.message, 'error');
         } finally {
             hideLoading();
         }
@@ -9650,6 +11348,294 @@ function bindEvents() {
     });
 
     document.getElementById('btn-extract-round').addEventListener('click', () => triggerRoundMemoryExtraction(false));
+
+    // 🧠 智能总结与多切片预览工坊 (#summarize-studio-modal)
+    const sumStudioModal = document.getElementById('summarize-studio-modal');
+    const closeSummarizeModal = () => {
+        sumStudioModal?.classList.remove('open');
+        renderAllUI();
+    };
+    document.getElementById('btn-close-summarize-modal')?.addEventListener('click', closeSummarizeModal);
+    sumStudioModal?.addEventListener('click', (e) => {
+        if (e.target === sumStudioModal) closeSummarizeModal();
+    });
+
+    const syncSumRangeVisibility = () => {
+        const modeVal = document.getElementById('sum-scrape-mode')?.value || 'unarchived';
+        const rangeBox = document.getElementById('sum-range-inputs');
+        if (rangeBox) {
+            rangeBox.classList.toggle('active', modeVal === 'range');
+        }
+        if (modeVal === 'range') {
+            const startEl = document.getElementById('sum-floor-start');
+            const endEl = document.getElementById('sum-floor-end');
+            const stats = getFloorStats(getChatHistory(state.currentBranch));
+            const cursor = getEffectiveArchivedFloor(state.currentBranch);
+            const defStart = Math.min(Math.max(1, stats.total), cursor + 1);
+            const defEnd = Math.max(defStart, stats.total);
+            if (startEl && !String(startEl.value || '').trim()) startEl.value = defStart;
+            if (endEl && !String(endEl.value || '').trim()) endEl.value = defEnd;
+        }
+    };
+
+    document.getElementById('sum-scrape-mode')?.addEventListener('change', () => {
+        syncSumRangeVisibility();
+        runStudioScrape({ silentToast: true });
+    });
+    const onRangeBoundChange = () => {
+        if (document.getElementById('sum-scrape-mode')?.value === 'range') {
+            runStudioScrape({ silentToast: true });
+        }
+    };
+    document.getElementById('sum-floor-start')?.addEventListener('change', onRangeBoundChange);
+    document.getElementById('sum-floor-end')?.addEventListener('change', onRangeBoundChange);
+    document.getElementById('sum-include-hidden')?.addEventListener('change', () => {
+        runStudioScrape({ silentToast: true });
+    });
+    document.getElementById('sum-clean-markup')?.addEventListener('change', () => {
+        runStudioScrape({ silentToast: true });
+    });
+    document.getElementById('btn-sum-scrape')?.addEventListener('click', () => {
+        runStudioScrape({ silentToast: false });
+    });
+
+    document.getElementById('btn-sum-calibrate-floor')?.addEventListener('click', () => {
+        const branch = state.currentBranch;
+        const maxFloor = getChatHistory(branch).length;
+        const curCursor = getEffectiveArchivedFloor(branch);
+        const raw = prompt(
+            `请输入分支 [${branch}] 的「已归档至楼层」游标（0 表示尚未归档，当前共 ${maxFloor} 楼）：`,
+            String(curCursor)
+        );
+        if (raw === null) return;
+        const parsed = parseInt(String(raw).trim(), 10);
+        if (!Number.isFinite(parsed) || parsed < 0) {
+            showToast('输入无效', '请输入大于等于 0 的整数楼层号', 'warning');
+            return;
+        }
+        const nextCursor = Math.min(maxFloor, parsed);
+        setArchivedFloorCursor(branch, nextCursor, { sync: true });
+        refreshSumModalStatusBar();
+        if (document.getElementById('sum-scrape-mode')?.value === 'unarchived') {
+            runStudioScrape({ silentToast: true });
+        }
+        showToast('游标已校准', `[${branch}] 已设置为归档至 #${nextCursor} 楼`, 'success');
+    });
+
+    document.getElementById('sum-source-text')?.addEventListener('input', (e) => {
+        if (!String(e?.target?.value || '').trim()) {
+            state.summaryScrapedRange = null;
+        }
+        updateSumCharCounter();
+    });
+
+    const handleSumQuickTagAdd = () => {
+        const inputEl = document.getElementById('sum-quick-tag-input');
+        const clean = String(inputEl?.value || '').trim().replace(/^#+/, '').trim();
+        if (!clean) {
+            showToast('请输入标签名', '例如：主线、约定、心理描写', 'warning');
+            return;
+        }
+        if (!state.globalProfile.customTags.includes(clean)) {
+            state.globalProfile.customTags.push(clean);
+            saveLocalState();
+            scheduleGlobalProfileSync(`Add custom tag ${clean}`);
+        }
+        state.selectedSummaryTags.add(clean);
+        if (inputEl) inputEl.value = '';
+        renderTagPickers();
+        showToast('已加入并选中标签', `#${clean}`, 'success');
+    };
+    document.getElementById('btn-sum-quick-tag')?.addEventListener('click', handleSumQuickTagAdd);
+    document.getElementById('sum-quick-tag-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSumQuickTagAdd();
+        }
+    });
+    document.getElementById('btn-sum-manage-tags')?.addEventListener('click', openTagModal);
+
+    document.getElementById('btn-sum-preview')?.addEventListener('click', async () => {
+        const rawText = document.getElementById('sum-source-text')?.value || '';
+        if (!rawText.trim()) {
+            showToast('没有待总结文本', '请先抓取对话楼层或粘贴文本内容', 'warning');
+            return;
+        }
+        const branch = state.currentBranch;
+        const sliceMode = document.getElementById('sum-slice-mode')?.value || 'auto';
+        const tags = Array.from(state.selectedSummaryTags);
+        const scrapedRange = state.summaryScrapedRange ? { ...state.summaryScrapedRange } : null;
+        const abortController = new AbortController();
+
+        showLoading('SUMMARIZING PREVIEW', '正在调用总结模型生成多切片预览...', { abortController });
+        try {
+            const res = await summarizeTextToDraftSlices({
+                rawText,
+                sliceMode,
+                tags,
+                branch,
+                scrapedRange,
+                signal: abortController.signal,
+                onStage: (scene, sub) => updateLoading(scene, sub)
+            });
+            state.pendingSummaryDrafts = {
+                branch,
+                items: res.items,
+                range: scrapedRange,
+                elapsedMs: res.elapsedMs
+            };
+            renderPendingSummaryDrafts();
+            renderAllUI();
+            const draftBox = document.getElementById('sum-draft-box');
+            draftBox?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+            showToast('预览切片已生成', `共切分出 ${res.items.length} 条记忆草稿，可微调后确认入库`, 'success');
+        } catch (err) {
+            if (err?.name === 'AbortError') {
+                showToast('已取消生成', '预览总结已中止', 'info');
+            } else {
+                showToast('生成预览失败', err.message, 'error');
+            }
+        } finally {
+            hideLoading();
+        }
+    });
+
+    document.getElementById('btn-sum-add-draft')?.addEventListener('click', () => {
+        const branch = state.currentBranch;
+        if (!state.pendingSummaryDrafts || state.pendingSummaryDrafts.branch !== branch) {
+            state.pendingSummaryDrafts = {
+                branch,
+                items: [],
+                range: state.summaryScrapedRange ? { ...state.summaryScrapedRange } : null
+            };
+        }
+        if (!Array.isArray(state.pendingSummaryDrafts.items)) {
+            state.pendingSummaryDrafts.items = [];
+        }
+        const draftTags = state.selectedSummaryTags.size > 0
+            ? Array.from(state.selectedSummaryTags)
+            : ['日常点滴'];
+        const nextDraft = {
+            id: generateUUID(),
+            event: '手动补充',
+            text: '',
+            tags: draftTags,
+            date: getTodayDate()
+        };
+        const sr = state.pendingSummaryDrafts.range || state.summaryScrapedRange;
+        if (sr && Number.isFinite(Number(sr.startFloor)) && Number.isFinite(Number(sr.endFloor))) {
+            nextDraft.floorStart = parseInt(sr.startFloor, 10);
+            nextDraft.floorEnd = parseInt(sr.endFloor, 10);
+        }
+        state.pendingSummaryDrafts.items.push(nextDraft);
+        renderPendingSummaryDrafts();
+        renderAllUI();
+    });
+
+    document.getElementById('btn-sum-discard-drafts')?.addEventListener('click', () => {
+        const count = state.pendingSummaryDrafts?.items?.length || 0;
+        if (count > 0 && !confirm(`确定清空当前 ${count} 条未入库的切片草稿吗？`)) return;
+        state.pendingSummaryDrafts = null;
+        renderPendingSummaryDrafts();
+        renderAllUI();
+        showToast('已清空草稿', '预览切片草稿已丢弃', 'info');
+    });
+
+    document.getElementById('btn-sum-commit-drafts')?.addEventListener('click', async () => {
+        const branch = state.currentBranch;
+        const items = state.pendingSummaryDrafts?.items || [];
+        const validItems = items.filter(it => String(it?.text || '').trim());
+        if (validItems.length === 0) {
+            showToast('没有可入库的草稿', '请先生成预览或填写非空草稿正文', 'warning');
+            return;
+        }
+        const scrapedRange = state.pendingSummaryDrafts?.range || state.summaryScrapedRange || null;
+        const autoHideFloors = Boolean(document.getElementById('sum-hide-after-save')?.checked);
+        const abortController = new AbortController();
+
+        showLoading('COMMITTING DRAFTS', `正在将 ${validItems.length} 条草稿切片向量化并同步至云端...`, { abortController });
+        try {
+            await saveDraftSlicesToCurrentBranch(validItems, {
+                branch,
+                scrapedRange,
+                autoHideFloors,
+                commitLabel: `Archive ${validItems.length} summary slices via Studio`,
+                silentToast: false,
+                signal: abortController.signal,
+                onStage: (scene, sub) => updateLoading(scene, sub)
+            });
+            state.pendingSummaryDrafts = null;
+            const srcEl = document.getElementById('sum-source-text');
+            if (srcEl) srcEl.value = '';
+            state.summaryScrapedRange = null;
+            updateSumCharCounter();
+            refreshSumModalStatusBar();
+            renderPendingSummaryDrafts();
+            closeSummarizeModal();
+        } catch (err) {
+            if (err?.name === 'AbortError') {
+                showToast('入库已取消', '预览草稿仍已保留，可稍后继续确认入库', 'info');
+            } else {
+                showToast('草稿入库失败', err.message, 'error');
+            }
+        } finally {
+            hideLoading();
+        }
+    });
+
+    document.getElementById('btn-sum-direct')?.addEventListener('click', async () => {
+        const rawText = document.getElementById('sum-source-text')?.value || '';
+        if (!rawText.trim()) {
+            showToast('没有待总结文本', '请先抓取对话楼层或粘贴文本内容', 'warning');
+            return;
+        }
+        const branch = state.currentBranch;
+        const sliceMode = document.getElementById('sum-slice-mode')?.value || 'auto';
+        const tags = Array.from(state.selectedSummaryTags);
+        const scrapedRange = state.summaryScrapedRange ? { ...state.summaryScrapedRange } : null;
+        const autoHideFloors = Boolean(document.getElementById('sum-hide-after-save')?.checked);
+        const abortController = new AbortController();
+
+        showLoading('DIRECT ARCHIVING', '正在总结切分并直接向量化入库...', { abortController });
+        try {
+            const sumRes = await summarizeTextToDraftSlices({
+                rawText,
+                sliceMode,
+                tags,
+                branch,
+                scrapedRange,
+                signal: abortController.signal,
+                onStage: (scene, sub) => updateLoading(scene, sub)
+            });
+            await saveDraftSlicesToCurrentBranch(sumRes.items, {
+                branch,
+                scrapedRange,
+                autoHideFloors,
+                commitLabel: `Direct archive ${sumRes.items.length} slices via Studio`,
+                silentToast: false,
+                signal: abortController.signal,
+                onStage: (scene, sub) => updateLoading(scene, sub)
+            });
+            if (state.pendingSummaryDrafts?.branch === branch) {
+                state.pendingSummaryDrafts = null;
+            }
+            const srcEl = document.getElementById('sum-source-text');
+            if (srcEl) srcEl.value = '';
+            state.summaryScrapedRange = null;
+            updateSumCharCounter();
+            refreshSumModalStatusBar();
+            renderPendingSummaryDrafts();
+            closeSummarizeModal();
+        } catch (err) {
+            if (err?.name === 'AbortError') {
+                showToast('直接入库已取消', '已中止总结与写入操作', 'info');
+            } else {
+                showToast('直接入库失败', err.message, 'error');
+            }
+        } finally {
+            hideLoading();
+        }
+    });
 
     // 👁️ 楼层隐藏与上下文管理弹窗
     const floorModal = document.getElementById('floor-manager-modal');
@@ -9841,6 +11827,10 @@ function bindEvents() {
                 ? JSON.parse(JSON.stringify(getCurrentBranchData().slices || []))
                 : [];
             state.branchCache[newName] = { slices: clonedSlices, sha: null };
+            state.globalProfile.branchArchivedFloors = state.globalProfile.branchArchivedFloors || {};
+            state.globalProfile.branchArchivedFloors[newName] = copyMemories
+                ? Math.min(getEffectiveArchivedFloor(srcBranch), slicedHistory.length)
+                : 0;
             state.currentBranch = newName;
             saveChatHistory(slicedHistory, newName, false);
             saveLocalState();
@@ -9882,6 +11872,7 @@ function bindEvents() {
         history.splice(pendingDeleteFloorIdx, 1);
         renumberChatHistory(history);
         saveChatHistory(history);
+        clampArchivedFloorCursor(state.currentBranch, history.length);
         closeDeleteFloorModal();
         renderChatMessages(true);
         showToast('已删除楼层', `已删除原 #${floorNum} 楼并自动同步`, 'info');
@@ -9895,6 +11886,7 @@ function bindEvents() {
         const nextHistory = history.slice(0, pendingDeleteFloorIdx);
         renumberChatHistory(nextHistory);
         saveChatHistory(nextHistory);
+        clampArchivedFloorCursor(state.currentBranch, nextHistory.length);
         closeDeleteFloorModal();
         renderChatMessages(true);
         showToast('已回档删除', `已删除 #${floorNum} 楼及之后的 ${removedCount} 条对话`, 'info');
@@ -10040,10 +12032,31 @@ function bindEvents() {
     };
     document.getElementById('btn-fm-hide-range').addEventListener('click', () => handleRangeAction(true));
     document.getElementById('btn-fm-show-range').addEventListener('click', () => handleRangeAction(false));
+    document.getElementById('btn-fm-summarize-range')?.addEventListener('click', () => {
+        const history = getChatHistory();
+        if (history.length === 0) {
+            showToast('暂无对话楼层', '当前隔间还没有聊天记录', 'warning');
+            return;
+        }
+        const s = parseInt(document.getElementById('fm-range-start').value, 10);
+        const e = parseInt(document.getElementById('fm-range-end').value, 10);
+        if (!Number.isFinite(s) || !Number.isFinite(e) || s < 1 || e < 1) {
+            showToast('请输入有效区间', '起止楼层均需为正整数（从 1 开始）', 'warning');
+            return;
+        }
+        closeFloorModal();
+        openSummarizeStudioModal({
+            presetMode: 'range',
+            startFloor: Math.min(s, e),
+            endFloor: Math.max(s, e),
+            includeHidden: true
+        });
+    });
 
     document.getElementById('btn-clear-chat').addEventListener('click', () => {
         if (!confirm('确定清空当前屏幕上的对话记录吗？（已归档入 GitHub 的记忆切片不会受影响）')) return;
         saveChatHistory([]);
+        setArchivedFloorCursor(state.currentBranch, 0);
         renderChatMessages();
         showToast('屏幕对话已清空', '长期记忆库完好保留在抽屉与 GitHub 中', 'info');
     });
