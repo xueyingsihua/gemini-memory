@@ -691,6 +691,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         #chat .mes[is_user="true"] .ch_name {
@@ -731,6 +733,45 @@
             color: var(--color-border-bot);
             animation: pulse-soft var(--duration-pulse) infinite ease-in-out;
             text-shadow: 0 0 5px rgba(var(--rgb-bot-main), 0.4);
+        }
+
+        .ch-name-right {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .token-usage-pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0;
+            color: var(--color-text-faded);
+            background: rgba(var(--rgb-bot-main), 0.08);
+            border: 1px solid rgba(var(--rgb-bot-main), 0.22);
+            border-radius: var(--radius-xs);
+            padding: 1px 6px;
+            line-height: 1.5;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.16s ease, color 0.16s ease;
+        }
+
+        .token-usage-pill:hover {
+            background: rgba(var(--rgb-bot-main), 0.16);
+            color: var(--color-bot-text);
+        }
+
+        .token-usage-pill .token-cache-hit {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .token-usage-pill .token-think-part {
+            opacity: 0.85;
         }
 
         /* 记忆召回小胶囊 (复用 .mes_reasoning_header) */
@@ -2630,6 +2671,15 @@
                 line-height: 1.35;
             }
 
+            .ch-name-right {
+                gap: 5px;
+            }
+
+            .token-usage-pill {
+                font-size: 10px;
+                padding: 1px 5px;
+            }
+
             #companion-panel {
                 margin: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
                 padding: 14px;
@@ -4450,6 +4500,123 @@ function stripTimestampComments(rawText = '', { hideIncomplete = false } = {}) {
     return working;
 }
 
+function normalizeTokenUsage(raw, { model = '', isGemini = false } = {}) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const pickInt = (...vals) => {
+        for (const v of vals) {
+            if (v === null || v === undefined || v === '') continue;
+            const n = Number(v);
+            if (Number.isFinite(n) && n >= 0) return Math.round(n);
+        }
+        return null;
+    };
+
+    const inputRaw = pickInt(raw.input, raw.promptTokenCount, raw.prompt_tokens, raw.input_tokens);
+    const outputRaw = pickInt(raw.output, raw.candidatesTokenCount, raw.completion_tokens, raw.output_tokens);
+    const cachedRaw = pickInt(
+        raw.cached,
+        raw.cachedContentTokenCount,
+        raw.prompt_tokens_details?.cached_tokens,
+        raw.prompt_cache_hit_tokens,
+        raw.cache_read_input_tokens
+    );
+    const thinkingRaw = pickInt(
+        raw.thinking,
+        raw.thoughtsTokenCount,
+        raw.completion_tokens_details?.reasoning_tokens,
+        raw.output_tokens_details?.reasoning_tokens,
+        raw.reasoning_tokens
+    );
+    const totalRaw = pickInt(raw.total, raw.totalTokenCount, raw.total_tokens);
+
+    if (inputRaw === null && outputRaw === null && totalRaw === null) return null;
+
+    const input = inputRaw !== null ? inputRaw : Math.max(0, (totalRaw ?? 0) - (outputRaw ?? 0));
+    const output = outputRaw !== null ? outputRaw : Math.max(0, (totalRaw ?? 0) - input);
+    const cached = (cachedRaw !== null && cachedRaw > 0) ? cachedRaw : 0;
+    const thinking = (thinkingRaw !== null && thinkingRaw > 0) ? thinkingRaw : 0;
+    const total = totalRaw !== null ? totalRaw : (input + output + (isGemini && thinking ? thinking : 0));
+    const modelStr = String(raw.model || model || '').trim();
+
+    const clean = { input, output, total };
+    if (cached > 0) clean.cached = cached;
+    if (thinking > 0) clean.thinking = thinking;
+    if (modelStr) clean.model = modelStr;
+    if (raw.estimated) clean.estimated = true;
+    return clean;
+}
+
+function estimateTokenCount(str = '') {
+    const s = String(str ?? '');
+    if (!s) return 0;
+    const cjkMatches = s.match(/[\u4E00-\u9FFF\u3400-\u4DBF\uF900-\uFAFF\u3040-\u30FF\uAC00-\uD7AF]/g);
+    const cjkCount = cjkMatches ? cjkMatches.length : 0;
+    const nonCjkCount = Math.max(0, s.length - cjkCount);
+    return Math.max(1, Math.round(cjkCount * 0.72 + nonCjkCount * 0.28));
+}
+
+function buildEstimatedTokenUsage({ systemInstruction = '', turns = [], answerText = '', thinkingText = '', model = '' } = {}) {
+    let input = estimateTokenCount(systemInstruction);
+    for (const t of (Array.isArray(turns) ? turns : [])) {
+        input += estimateTokenCount(t?.text || '') + 4;
+        if (Array.isArray(t?.attachments) && t.attachments.length > 0) {
+            input += t.attachments.length * 64;
+        }
+    }
+    const output = estimateTokenCount(answerText);
+    const thinking = estimateTokenCount(thinkingText);
+    const total = input + output + thinking;
+    const cleanModel = String(model || '').trim();
+    return {
+        input,
+        output,
+        ...(thinking > 0 ? { thinking } : {}),
+        total,
+        ...(cleanModel ? { model: cleanModel } : {}),
+        estimated: true
+    };
+}
+
+function formatCompactTokenNum(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v) || v < 0) return '0';
+    if (v < 1000) return String(Math.round(v));
+    if (v < 1000000) return `${(v / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+    return `${(v / 1000000).toFixed(2).replace(/\.?0+$/, '')}M`;
+}
+
+function buildTokenUsageDisplay(usage) {
+    const u = normalizeTokenUsage(usage);
+    if (!u) return null;
+
+    const prefix = u.estimated ? '~' : '';
+    const cacheBadge = u.cached > 0
+        ? `<span class="token-cache-hit">(⚡${formatCompactTokenNum(u.cached)})</span>`
+        : '';
+    const thinkBadge = u.thinking > 0
+        ? `<span class="token-think-part">+思${formatCompactTokenNum(u.thinking)}</span>`
+        : '';
+    const badgeHtml = `${prefix}入 ${formatCompactTokenNum(u.input)}${cacheBadge} · 出 ${formatCompactTokenNum(u.output)}${thinkBadge}`;
+
+    const cachePct = (u.cached > 0 && u.input > 0)
+        ? ` (${((u.cached / u.input) * 100).toFixed(1)}%)`
+        : '';
+    const parts = [
+        `输入: ${u.input.toLocaleString()} tokens`,
+        ...(u.cached > 0 ? [`缓存命中: ${u.cached.toLocaleString()} tokens${cachePct}`] : []),
+        `输出: ${u.output.toLocaleString()} tokens`,
+        ...(u.thinking > 0 ? [`思考: ${u.thinking.toLocaleString()} tokens`] : []),
+        `总计: ${u.total.toLocaleString()} tokens`,
+        ...(u.model ? [`模型: ${u.model}`] : []),
+        ...(u.estimated ? ['接口未返回用量，此为本地估算'] : [])
+    ];
+    return {
+        badgeHtml,
+        tooltipText: parts.join('\n'),
+        toastDetail: parts.join(' ｜ ')
+    };
+}
+
 function escapeHtml(str = '') {
     return String(str)
         .replace(/&/g, '&amp;')
@@ -5538,6 +5705,8 @@ function sanitizeChatHistoryForCloud(messages, depth = 0) {
         if (m.hidden) clean.hidden = true;
         if (typeof m.thinking === 'string' && m.thinking) clean.thinking = m.thinking;
         if (typeof m.cotLabel === 'string' && m.cotLabel) clean.cotLabel = m.cotLabel;
+        const cleanUsage = normalizeTokenUsage(m.usage);
+        if (cleanUsage) clean.usage = cleanUsage;
         const cleanAtts = sanitizeAttachments(m.attachments);
         if (cleanAtts) clean.attachments = cleanAtts;
         if (Array.isArray(m.swipes) && m.swipes.length > 0) {
@@ -5550,6 +5719,8 @@ function sanitizeChatHistoryForCloud(messages, depth = 0) {
                     ...(typeof sw?.sentAt === 'string' && sw.sentAt ? { sentAt: sw.sentAt } : {}),
                     recalled: sanitizeRecalled(sw?.recalled)
                 };
+                const swUsage = normalizeTokenUsage(sw?.usage);
+                if (swUsage) cleanSw.usage = swUsage;
                 const swAtts = sanitizeAttachments(sw?.attachments);
                 if (swAtts) cleanSw.attachments = swAtts;
                 if (Array.isArray(sw?.tail) && sw.tail.length > 0) {
@@ -6248,8 +6419,13 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
         const messages = buildOpenAIMessages(windowedTurns, systemInstruction, true);
         const thinkExtra = buildThinkingParams(chatCfg.provider, true, model, thinkingLevel, cotMode);
 
-        const doFetchOpenAI = async (useThinkExtra) => {
-            const bodyObj = { model, messages, ...(stream ? { stream: true } : {}), ...(useThinkExtra ? thinkExtra : {}) };
+        const doFetchOpenAI = async (useThinkExtra, includeStreamUsage) => {
+            const bodyObj = {
+                model,
+                messages,
+                ...(stream ? { stream: true, ...(includeStreamUsage ? { stream_options: { include_usage: true } } : {}) } : {}),
+                ...(useThinkExtra ? thinkExtra : {})
+            };
             return fetch(url, {
                 method: 'POST',
                 ...(signal ? { signal } : {}),
@@ -6261,11 +6437,20 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
             });
         };
 
-        let res = await doFetchOpenAI(true);
-        if (!res.ok && res.status === 400 && Object.keys(thinkExtra).length > 0) {
+        let useThink = Object.keys(thinkExtra).length > 0;
+        let useStreamUsage = Boolean(stream);
+        let res = await doFetchOpenAI(useThink, useStreamUsage);
+        if (!res.ok && res.status === 400 && (useThink || useStreamUsage)) {
             const firstErrText = await res.text();
-            if (/reasoning_effort|unknown|invalid|unrecognized|unsupported/i.test(firstErrText)) {
-                res = await doFetchOpenAI(false);
+            const dropThink = useThink && /reasoning_effort|thinking|thought|unknown|invalid|unrecognized|unsupported/i.test(firstErrText);
+            const dropStreamUsage = useStreamUsage && /stream_options|include_usage|unknown|invalid|unrecognized|unsupported/i.test(firstErrText);
+            if (dropThink || dropStreamUsage) {
+                useThink = useThink && !dropThink;
+                useStreamUsage = useStreamUsage && !dropStreamUsage;
+                res = await doFetchOpenAI(useThink, useStreamUsage);
+                if (!res.ok && res.status === 400 && (useThink || useStreamUsage)) {
+                    res = await doFetchOpenAI(false, false);
+                }
             } else {
                 throw new Error(`硅基流动/OpenAI 接口调用失败 (${res.status}): ${firstErrText}`);
             }
@@ -6277,9 +6462,15 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
 
         let nativeThought = '';
         let rawAnswer = '';
+        let rawUsage = null;
+        let lastNormalizedUsage = null;
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         if (stream && !ct.includes('application/json')) {
             await readSseStream(res, (chunk) => {
+                if (chunk?.usage && typeof chunk.usage === 'object') {
+                    rawUsage = chunk.usage;
+                    lastNormalizedUsage = normalizeTokenUsage(rawUsage, { model, isGemini: false });
+                }
                 const choice = chunk?.choices?.[0];
                 const delta = choice?.delta || choice?.message || {};
                 if (typeof delta.reasoning_content === 'string') nativeThought += delta.reasoning_content;
@@ -6289,13 +6480,19 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
             });
         } else {
             const data = await res.json();
+            if (data?.usage && typeof data.usage === 'object') {
+                rawUsage = data.usage;
+            }
             const msg = data?.choices?.[0]?.message || {};
             nativeThought = msg.reasoning_content || msg.reasoning || '';
             rawAnswer = msg.content || '';
         }
         const finalObj = resolveCotDisplay(nativeThought, rawAnswer, true);
-        if (typeof onUpdate === 'function') onUpdate(finalObj);
-        return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel } : finalObj.text;
+        const finalUsage = lastNormalizedUsage
+            || normalizeTokenUsage(rawUsage, { model, isGemini: false })
+            || buildEstimatedTokenUsage({ systemInstruction, turns: windowedTurns, answerText: finalObj.text, thinkingText: finalObj.thinking, model });
+        if (typeof onUpdate === 'function') onUpdate({ ...finalObj, usage: finalUsage });
+        return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel, usage: finalUsage } : finalObj.text;
     }
 
     const base = chatCfg.base;
@@ -6345,7 +6542,11 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
 
     let nativeThought = '';
     let rawAnswer = '';
+    let rawUsage = null;
     const consumeGeminiChunk = (chunk) => {
+        if (chunk?.usageMetadata && typeof chunk.usageMetadata === 'object') {
+            rawUsage = chunk.usageMetadata;
+        }
         const parts = chunk?.candidates?.[0]?.content?.parts || [];
         for (const p of parts) {
             if (typeof p?.text !== 'string' || !p.text) continue;
@@ -6366,8 +6567,10 @@ async function callGeminiChatMessages(turnMessages, systemInstruction = '', opti
     }
 
     const finalObj = resolveCotDisplay(nativeThought, rawAnswer, true);
-    if (typeof onUpdate === 'function') onUpdate(finalObj);
-    return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel } : finalObj.text;
+    const finalUsage = normalizeTokenUsage(rawUsage, { model, isGemini: true })
+        || buildEstimatedTokenUsage({ systemInstruction, turns: windowedTurns, answerText: finalObj.text, thinkingText: finalObj.thinking, model });
+    if (typeof onUpdate === 'function') onUpdate({ ...finalObj, usage: finalUsage });
+    return rawResult ? { text: finalObj.text, thinking: finalObj.thinking, cotLabel: finalObj.cotLabel, usage: finalUsage } : finalObj.text;
 }
 
 async function callGeminiChat(promptText, systemInstruction = '', options = {}) {
@@ -7272,6 +7475,9 @@ function ensureMessageSwipes(m) {
         if (Array.isArray(m.attachments) && m.attachments.length > 0) {
             baseSwipe.attachments = m.attachments;
         }
+        if (m.usage && typeof m.usage === 'object') {
+            baseSwipe.usage = m.usage;
+        }
         m.swipes = [baseSwipe];
         m.activeSwipe = 0;
     } else {
@@ -7296,6 +7502,11 @@ function applyActiveSwipeToMessage(m) {
     } else if ('attachments' in sw || m.swipes.some(x => Array.isArray(x?.attachments) && x.attachments.length > 0)) {
         delete m.attachments;
     }
+    if (sw.usage && typeof sw.usage === 'object') {
+        m.usage = sw.usage;
+    } else {
+        delete m.usage;
+    }
     return m;
 }
 
@@ -7313,6 +7524,9 @@ function appendMessageSwipe(m, swipeObj) {
     };
     if (Array.isArray(swipeObj?.attachments) && swipeObj.attachments.length > 0) {
         nextSwipe.attachments = swipeObj.attachments;
+    }
+    if (swipeObj?.usage && typeof swipeObj.usage === 'object') {
+        nextSwipe.usage = swipeObj.usage;
     }
     m.swipes.push(nextSwipe);
     m.activeSwipe = m.swipes.length - 1;
@@ -7350,6 +7564,9 @@ function appendMessageSwipeInHistory(history, idx, swipeObj) {
     };
     if (Array.isArray(swipeObj?.attachments) && swipeObj.attachments.length > 0) {
         nextSwipe.attachments = swipeObj.attachments;
+    }
+    if (swipeObj?.usage && typeof swipeObj.usage === 'object') {
+        nextSwipe.usage = swipeObj.usage;
     }
     m.swipes.push(nextSwipe);
     m.activeSwipe = m.swipes.length - 1;
@@ -7691,10 +7908,22 @@ function renderChatMessages(preserveScroll = false) {
             ? `<span>${escapeHtml(displayName)}</span>`
             : `<span class="ch-name-left"><span class="floor-badge">#${floorNum}</span><span>${escapeHtml(displayName)}</span></span>`;
 
+        let usageDisplay = null;
+        let usageHtml = '';
+        if (!m.isUser && !m.isSystemNotice && m.usage) {
+            usageDisplay = buildTokenUsageDisplay(m.usage);
+            if (usageDisplay) {
+                usageHtml = `<span class="token-usage-pill" title="${escapeHtml(usageDisplay.tooltipText)}">${usageDisplay.badgeHtml}</span>`;
+            }
+        }
+
         mesDiv.innerHTML = `
             <div class="ch_name">
                 ${nameLeftHtml}
-                <span class="timestamp" title="${escapeHtml(m.sentAt || m.time || '')}">${escapeHtml(m.time || '')}</span>
+                <span class="ch-name-right">
+                    ${usageHtml}
+                    <span class="timestamp" title="${escapeHtml(m.sentAt || m.time || '')}">${escapeHtml(m.time || '')}</span>
+                </span>
             </div>
             ${recallHtml}
             ${cotHtml}
@@ -7704,6 +7933,13 @@ function renderChatMessages(preserveScroll = false) {
                 ${actionsHtml}
             </div>
         `;
+
+        if (usageDisplay) {
+            mesDiv.querySelector('.token-usage-pill')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showToast('本轮 Token 用量明细', usageDisplay.toastDetail, 'info');
+            });
+        }
 
         // 绑定附件图片点击查看大图
         mesDiv.querySelectorAll('.mes-att-img-wrap').forEach(el => {
@@ -8531,7 +8767,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         text: '',
         cotLabel: state.config.cotMode === 'custom' ? sanitizeCotTagName(state.config.customCotTag) : '思考过程',
         cotUserToggled: false,
-        cotAutoCollapsed: false
+        cotAutoCollapsed: false,
+        usage: null
     };
 
     liveCard.querySelector('#btn-live-stop-card')?.addEventListener('click', () => stopActiveChatGeneration());
@@ -8599,6 +8836,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                 liveState.thinking = prog.thinking || '';
                 liveState.text = prog.text || '';
                 if (prog.cotLabel) liveState.cotLabel = prog.cotLabel;
+                if (prog.usage) liveState.usage = prog.usage;
                 liveState.phase = prog.phase || (liveState.text ? 'answering' : (liveState.thinking ? 'thinking' : 'waiting'));
 
                 if (wantShowCot && liveState.thinking.trim()) {
@@ -8624,6 +8862,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         liveState.thinking = resultObj.thinking || liveState.thinking;
         liveState.text = resultObj.text || liveState.text;
         liveState.cotLabel = resultObj.cotLabel || liveState.cotLabel;
+        if (resultObj.usage) liveState.usage = resultObj.usage;
 
         const latestHistory = getChatHistory(branchAtStart);
         const commitNow = new Date();
@@ -8631,6 +8870,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
         const commitSentAt = getFullTimestampStr(commitNow);
         const cleanedReplyText = stripTimestampComments(liveState.text || '').trim();
         const commitText = cleanedReplyText || (liveState.thinking ? '（仅输出了思维过程，未返回正文内容）' : '（模型返回为空）');
+        const commitUsage = resultObj.usage || liveState.usage || null;
 
         if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
             appendMessageSwipeInHistory(latestHistory, targetAiIndex, {
@@ -8639,7 +8879,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                 cotLabel: liveState.cotLabel,
                 time: commitTime,
                 sentAt: commitSentAt,
-                recalled
+                recalled,
+                ...(commitUsage ? { usage: commitUsage } : {})
             });
         } else {
             const botMsg = {
@@ -8651,7 +8892,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                 text: commitText,
                 thinking: liveState.thinking,
                 cotLabel: liveState.cotLabel,
-                recalled
+                recalled,
+                ...(commitUsage ? { usage: commitUsage } : {})
             };
             ensureMessageSwipes(botMsg);
             latestHistory.push(botMsg);
@@ -8679,6 +8921,7 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
             const partialText = cleanedPartial
                 ? cleanedPartial
                 : '（已手动停止生成，以上为思维过程）';
+            const partialUsage = liveState.usage || null;
             if (isReroll && latestHistory[targetAiIndex] && !latestHistory[targetAiIndex].isUser) {
                 appendMessageSwipeInHistory(latestHistory, targetAiIndex, {
                     text: partialText,
@@ -8686,7 +8929,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                     cotLabel: liveState.cotLabel,
                     time: commitTime,
                     sentAt: commitSentAt,
-                    recalled
+                    recalled,
+                    ...(partialUsage ? { usage: partialUsage } : {})
                 });
             } else {
                 const botMsg = {
@@ -8698,7 +8942,8 @@ async function runAiReplyGeneration({ targetAiIndex = null, recallQuery = '' } =
                     text: partialText,
                     thinking: liveState.thinking.trim(),
                     cotLabel: liveState.cotLabel,
-                    recalled
+                    recalled,
+                    ...(partialUsage ? { usage: partialUsage } : {})
                 };
                 ensureMessageSwipes(botMsg);
                 latestHistory.push(botMsg);
